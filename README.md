@@ -311,6 +311,8 @@ The configuration on Windows is slightly different compared to Linux or macOS. U
 | `DOKPLOY_TOOL_PRESET` | No | Predefined toolset to load: `all` (default), `minimal`, `core`, `deploy`, `databases`, or `git`. Useful for clients/providers that struggle with very large tool lists. |
 | `DOKPLOY_ENABLED_TAGS` | No | Comma-separated list of tags to filter which tools are loaded (e.g., `project,application,postgres`) |
 | `DOKPLOY_DISABLED_TAGS` | No | Comma-separated list of tags to exclude from the selected toolset. Applied after `DOKPLOY_TOOL_PRESET` or `DOKPLOY_ENABLED_TAGS`. |
+| `DOKPLOY_READ_ONLY` | No | Set to `true` to expose only read-only tools (Dokploy `GET` endpoints and read-only workflow tools). Create, update, deploy, and delete tools are not registered, so the model cannot call them. Combines with presets, tag filters, and dynamic loading (default: `false`). |
+| `DOKPLOY_DYNAMIC_TOOLS` | No | When a preset or tag filter leaves tools unloaded, the server adds a `dokploy-loadTools` tool that loads more tool groups during the session. Set to `false` to turn it off (default: `true`). |
 | `DOKPLOY_TIMEOUT` | No | Request timeout in milliseconds (default: `30000`) |
 | `DOKPLOY_RETRY_ATTEMPTS` | No | Number of retry attempts (default: `3`) |
 | `DOKPLOY_RETRY_DELAY` | No | Delay between retries in milliseconds (default: `1000`) |
@@ -492,7 +494,46 @@ DOKPLOY_DISABLED_TAGS=postgres,redis
 
 If `DOKPLOY_ENABLED_TAGS` is set, it takes precedence over `DOKPLOY_TOOL_PRESET`. `DOKPLOY_DISABLED_TAGS` is applied last.
 
-All tools include semantic annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`) to help MCP clients understand their behavior and safety characteristics.
+#### Read-only mode
+
+To let an agent inspect your Dokploy instance without being able to change it, set `DOKPLOY_READ_ONLY`:
+
+```bash
+DOKPLOY_READ_ONLY=true
+```
+
+Only read-only tools (backed by `GET` endpoints, plus read-only workflow tools like `deployment-latest`) are registered. Every tool that creates, updates, deploys, stops, or deletes a resource is left out and cannot be called. The filter combines with presets, tag filters, and on-demand loading, so `DOKPLOY_TOOL_PRESET=deploy` with `DOKPLOY_READ_ONLY=true` gives the read-only subset of the deploy tools. Any value other than `false`, `0`, `no`, `off`, or empty enables it.
+
+Read-only mode limits what the MCP server exposes; it does not restrict the API key itself.
+
+#### Loading more tools during a session
+
+A preset or tag filter is chosen before the session starts, but you do not have to restart your client when you need something outside it. Whenever some tools are left unloaded, the server lists one extra tool, `dokploy-loadTools`:
+
+```jsonc
+// Load the backup and postgres tool groups
+{ "tags": ["backup", "postgres"] }
+
+// List the groups that can still be loaded
+{ "tags": [] }
+```
+
+The loaded tools are registered immediately and the server sends `notifications/tools/list_changed`, so clients that support it refresh their tool list. The result also lists the name and description of every tool that was loaded.
+
+Tags in `DOKPLOY_DISABLED_TAGS` can never be loaded this way, and when `DOKPLOY_READ_ONLY` is active only read-only tools are loaded. To keep the toolset fixed for the whole session, set `DOKPLOY_DYNAMIC_TOOLS=false`. With the default `all` preset nothing is left to load, so the tool is not listed.
+
+All tools include semantic annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`) to help MCP clients understand their behaviour and safety characteristics.
+
+### Workflow Tools
+
+Most tools map one-to-one to a Dokploy API endpoint. Two hand-written workflow tools combine several calls for tasks that otherwise take a model multiple steps and polling:
+
+| Tool | What it does |
+|------|--------------|
+| `deployment-deployAndWait` | Deploys (or redeploys) an application or Docker Compose service, waits until the deployment finishes or `waitSeconds` elapses (default `120`, max `900`), and returns the final status with the end of the build log. |
+| `deployment-latest` | Returns the most recent deployment of an application or Docker Compose service with its status, error message, and the end of its build log. Read-only. |
+
+Both take either `applicationId` or `composeId`. They carry the `deployment` tag, so they follow the same preset, tag, read-only, and dynamic-loading rules as the generated tools. Keep `waitSeconds` below your MCP client's tool timeout; if a deployment outlasts it, the tool returns status `running` and you can follow up with `deployment-latest`.
 
 ## Architecture
 
