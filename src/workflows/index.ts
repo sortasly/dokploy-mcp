@@ -1,4 +1,6 @@
-import { deploymentWorkflowTools } from "./deployment.js";
-import type { WorkflowToolDefinition } from "./types.js";
+import type { WorkflowToolDefinition } from "../types.ts";
+import { deploymentWorkflowTools } from "./deployment.ts";
 
-export const workflowTools: WorkflowToolDefinition[] = [...deploymentWorkflowTools];
+export const workflowTools: WorkflowToolDefinition[] = [
+	...deploymentWorkflowTools,
+];

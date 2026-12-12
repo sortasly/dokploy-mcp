@@ -1,53 +1,48 @@
 # Contributing to Dokploy MCP
 
-First off, thank you for considering contributing to Dokploy MCP! Your help is greatly appreciated.
+This project runs exclusively on **Bun** (`>= 1.4.5`) with TypeScript, Elysia, Zod v4, and `bun:sqlite`.
 
-## How Can I Contribute?
+## Development Workflow
 
-There are many ways you can contribute to the project:
+1. Install dependencies:
 
-*   **Reporting Bugs**: If you find a bug, please open an issue and describe it in detail, including steps to reproduce it.
-*   **Suggesting Enhancements**: If you have ideas for new features or improvements to existing ones, feel free to open an issue to discuss them.
-*   **Writing Code**: You can help by fixing bugs or implementing new features.
-*   **Improving Documentation**: If you find any part of the documentation unclear or incomplete, please let us know or submit a pull request with your improvements.
-*   **Providing Feedback**: General feedback on the project is always welcome.
+   ```bash
+   bun install
+   ```
 
-## Getting Started
+2. Run the server locally during development:
 
-1.  **Fork the Repository**: Click the "Fork" button at the top right of the [Dokploy MCP GitHub page](https://github.com/Dokploy/mcp).
-2.  **Clone Your Fork**:
-    ```sh
-    git clone https://github.com/Dokploy/mcp.git
-    cd dokploy-mcp
-    ```
-3.  **Set Upstream Remote**:
-    ```sh
-    git remote add upstream https://github.com/Dokploy/mcp.git
-    ```
-4.  **Create a New Branch**:
-    ```sh
-    git checkout -b feature/your-feature-name  # For new features
-    # or
-    git checkout -b bugfix/issue-number-or-description # For bug fixes
-    ```
-5.  **Make Your Changes**: Write your code, add tests, and ensure all existing tests pass.
-6.  **Commit Your Changes**: Follow good commit message practices.
-    ```sh
-    git commit -m "feat: Add new amazing feature"
-    # or
-    git commit -m "fix: Resolve issue #123 by doing X"
-    ```
-7.  **Push to Your Fork**:
-    ```sh
-    git push origin feature/your-feature-name
-    ```
-8.  **Open a Pull Request (PR)**: Go to the original Dokploy MCP repository and open a pull request from your forked branch. Provide a clear description of your changes.
+   ```bash
+   # Stdio transport
+   bun run start:stdio
 
-## Coding Guidelines
+   # Streamable HTTP transport with file watching
+   bun run dev:http
+   ```
 
-*   Follow the existing code style.
-*   Write clear and concise comments where necessary.
-*   Ensure your code is well-tested.
-*   Update documentation if your changes affect it.
+3. Regenerate tool definitions when updating the OpenAPI specification:
 
-Thank you for your contribution!
+   ```bash
+   # Fetch the latest OpenAPI spec and regenerate src/generated/tools.ts and TOOLS.md
+   bun run generate:all
+
+   # Or regenerate from the local openapi.json only
+   bun run generate
+   ```
+
+4. Run all verification checks before wrapping up any change:
+
+   ```bash
+   bun run verify
+   ```
+
+   `bun run verify` runs `bun fmt --check`, `bun run check`, `bun run generate:check`, and `bun test`.
+
+## Coding Standards
+
+- Use native Bun and Web APIs (`Bun.file`, `Bun.write`, `Bun.CryptoHasher`, `Bun.CSRF`, `bun:sqlite`, Web `fetch`, `Uint8Array.fromBase64`) across runtime, scripts, and tests.
+- Write operational logs exclusively to `stderr` via `src/logger.ts` so `stdio` JSON-RPC framing is never corrupted.
+- Use Australian English spelling in documentation and comments (`authorise`, `behaviour`, `catalogue`, `organise`, `prioritise`, `sanitise`).
+- Avoid Unicode em dash characters in prose, comments, and generated docs.
+- Format changes with `bun fmt` and verify `bun run check` passes with zero errors.
+- Keep generated files (`src/generated/tools.ts` and `TOOLS.md`) in sync with `openapi.json`; `bun run generate:check` must pass cleanly.

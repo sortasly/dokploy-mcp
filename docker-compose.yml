@@ -5,9 +5,26 @@ services:
     ports:
       - "${EXTERNAL_PORT:-3000}:3000"
     environment:
-      - MCP_TRANSPORT=${MCP_TRANSPORT:-http}
-      - DOKPLOY_URL=${DOKPLOY_URL:-https://your-dokploy-server.com}
-      - DOKPLOY_API_KEY=${DOKPLOY_API_KEY:-your_token_here}
+      - MCP_TRANSPORT=http
+      - PORT=3000
+      - HOST=0.0.0.0
+      - OAUTH_DB_PATH=/app/data/oauth.sqlite
+      - MCP_PUBLIC_URL=${MCP_PUBLIC_URL:-}
+      - MCP_BEARER_TOKEN=${MCP_BEARER_TOKEN:-}
+      - SESSION_SECRET=${SESSION_SECRET:-}
+      - DISCORD_CLIENT_ID=${DISCORD_CLIENT_ID:-}
+      - DISCORD_CLIENT_SECRET=${DISCORD_CLIENT_SECRET:-}
+      - DISCORD_ALLOWED_USER_IDS=${DISCORD_ALLOWED_USER_IDS:-}
+      - OAUTH_DYNAMIC_REGISTRATION=${OAUTH_DYNAMIC_REGISTRATION:-true}
+      - OAUTH_CLIENT_ID=${OAUTH_CLIENT_ID:-}
+      - OAUTH_REDIRECT_URI=${OAUTH_REDIRECT_URI:-}
+      - OAUTH_APPROVED_SCOPES=${OAUTH_APPROVED_SCOPES:-}
+      - DOKPLOY_URL=${DOKPLOY_URL:-}
+      - DOKPLOY_API_KEY=${DOKPLOY_API_KEY:-}
+      - DOKPLOY_TOOL_PRESET=${DOKPLOY_TOOL_PRESET:-all}
+      - DOKPLOY_READ_ONLY=${DOKPLOY_READ_ONLY:-false}
+    volumes:
+      - dokploy-mcp-data:/app/data
     restart: unless-stopped
     networks:
       - mcp-network
@@ -16,13 +33,19 @@ services:
     build: .
     container_name: dokploy-mcp-stdio
     environment:
-      - DOKPLOY_URL=${DOKPLOY_URL:-https://your-dokploy-server.com}
-      - DOKPLOY_API_KEY=${DOKPLOY_API_KEY:-your_token_here}
+      - MCP_TRANSPORT=stdio
+      - DOKPLOY_URL=${DOKPLOY_URL:-}
+      - DOKPLOY_API_KEY=${DOKPLOY_API_KEY:-}
+      - DOKPLOY_TOOL_PRESET=${DOKPLOY_TOOL_PRESET:-all}
+      - DOKPLOY_READ_ONLY=${DOKPLOY_READ_ONLY:-false}
     restart: "no"
     stdin_open: true
     tty: true
     networks:
       - mcp-network
+
+volumes:
+  dokploy-mcp-data:
 
 networks:
   mcp-network:

@@ -1,0 +1,14 @@
+[run]
+bun = true
+shell = "bun"
+silent = false
+
+[install]
+linker = "hoisted"
+exact = false
+lockfile = { save = true }
+saveTextLockfile = true
+
+[fmt]
+useTabs = true
+tabWidth = 2

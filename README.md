@@ -1,617 +1,265 @@
 # Dokploy MCP Server
 
-[![npm version](https://img.shields.io/npm/v/@dokploy/mcp.svg)](https://www.npmjs.com/package/@dokploy/mcp) [<img alt="Install in VS Code (npx)" src="https://img.shields.io/badge/VS_Code-VS_Code?style=flat-square&label=Install%20Dokploy%20MCP&color=0098FF">](https://insiders.vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%7B%22name%22%3A%22dokploy-mcp%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40dokploy%2Fmcp%40latest%22%5D%7D)
+Dokploy MCP Server exposes the Dokploy API as tools over the Model Context Protocol (MCP), built on Bun, Elysia, and Zod v4. It covers the full Dokploy API catalogue alongside composite deployment workflow tools, with configurable presets, tag filtering, read-only enforcement, secret redaction, and fail-closed HTTP authentication via Discord OAuth 2.1 or a static bearer token.
 
-Dokploy MCP Server exposes **all Dokploy API endpoints** as tools consumable via the Model Context Protocol (MCP). It allows MCP-compatible clients (e.g., AI models, other applications) to interact with your Dokploy server programmatically.
+See [TOOLS.md](TOOLS.md) for the complete generated tool and parameter reference.
 
-With **700 tools** across **64 categories**, this server provides complete coverage of the Dokploy API, from project and application management to databases, cloud servers, sandboxes, notifications, SSO, Docker, backups, and more.
+## Requirements
+
+- [Bun](https://bun.sh) 1.4.5 or newer (or Docker)
+- A running Dokploy server instance and API key
+- An MCP client supporting stdio or Streamable HTTP
 
 ## Getting Started
 
-### Requirements
-
-- Node.js >= v18.0.0 (or Docker)
-- Cursor, VS Code, Claude Desktop, or another MCP Client
-- A running Dokploy server instance
-
-### Install in Cursor
-
-Go to: `Settings` -> `Cursor Settings` -> `MCP` -> `Add new global MCP server`
-
-Add this to your Cursor `~/.cursor/mcp.json` file. You may also install in a specific project by creating `.cursor/mcp.json` in your project folder. See [Cursor MCP docs](https://docs.cursor.com/context/model-context-protocol) for more info.
-
-```json
-{
-  "mcpServers": {
-    "dokploy-mcp": {
-      "command": "npx",
-      "args": ["-y", "@dokploy/mcp"],
-      "env": {
-        "DOKPLOY_URL": "https://your-dokploy-server.com",
-        "DOKPLOY_API_KEY": "your-dokploy-api-token"
-      }
-    }
-  }
-}
-```
-
-<details>
-<summary>Alternative: Use Bun</summary>
-
-```json
-{
-  "mcpServers": {
-    "dokploy-mcp": {
-      "command": "bunx",
-      "args": ["-y", "@dokploy/mcp"],
-      "env": {
-        "DOKPLOY_URL": "https://your-dokploy-server.com",
-        "DOKPLOY_API_KEY": "your-dokploy-api-token"
-      }
-    }
-  }
-}
-```
-
-</details>
-
-<details>
-<summary>Alternative: Use Deno</summary>
-
-```json
-{
-  "mcpServers": {
-    "dokploy-mcp": {
-      "command": "deno",
-      "args": ["run", "--allow-env", "--allow-net", "npm:@dokploy/mcp"],
-      "env": {
-        "DOKPLOY_URL": "https://your-dokploy-server.com",
-        "DOKPLOY_API_KEY": "your-dokploy-api-token"
-      }
-    }
-  }
-}
-```
-
-</details>
-
-### Install in Windsurf
-
-Add this to your Windsurf MCP config file. See [Windsurf MCP docs](https://docs.windsurf.com/windsurf/mcp) for more info.
-
-```json
-{
-  "mcpServers": {
-    "dokploy-mcp": {
-      "command": "npx",
-      "args": ["-y", "@dokploy/mcp"],
-      "env": {
-        "DOKPLOY_URL": "https://your-dokploy-server.com",
-        "DOKPLOY_API_KEY": "your-dokploy-api-token"
-      }
-    }
-  }
-}
-```
-
-### Install in VS Code
-
-[<img alt="Install in VS Code (npx)" src="https://img.shields.io/badge/VS_Code-VS_Code?style=flat-square&label=Install%20Dokploy%20MCP&color=0098FF">](https://insiders.vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%7B%22name%22%3A%22dokploy-mcp%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40dokploy%2Fmcp%40latest%22%5D%7D)
-[<img alt="Install in VS Code Insiders (npx)" src="https://img.shields.io/badge/VS_Code_Insiders-VS_Code_Insiders?style=flat-square&label=Install%20Dokploy%20MCP&color=24bfa5">](https://insiders.vscode.dev/redirect?url=vscode-insiders%3Amcp%2Finstall%3F%7B%22name%22%3A%22dokploy-mcp%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22%40dokploy%2Fmcp%40latest%22%5D%7D)
-
-Add this to your VS Code MCP config file. See [VS Code MCP docs](https://code.visualstudio.com/docs/copilot/chat/mcp-servers) for more info.
-
-```json
-{
-  "servers": {
-    "dokploy-mcp": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "@dokploy/mcp"],
-      "env": {
-        "DOKPLOY_URL": "https://your-dokploy-server.com",
-        "DOKPLOY_API_KEY": "your-dokploy-api-token"
-      }
-    }
-  }
-}
-```
-
-### Install in Claude Code
-
-Add the MCP server to Claude Code using the CLI:
+### Local Setup
 
 ```bash
-claude mcp add dokploy-mcp -- npx -y @dokploy/mcp
+bun install
+cp .env.example .env
 ```
 
-Then set the environment variables in your `.claude/settings.json` or pass them inline:
+Set `DOKPLOY_URL` and `DOKPLOY_API_KEY` in `.env`, then start the server in stdio mode (default) or HTTP mode:
 
 ```bash
-DOKPLOY_URL=https://your-dokploy-server.com DOKPLOY_API_KEY=your-token claude
+# Stdio transport (default)
+bun run start:stdio
+
+# Streamable HTTP transport on /mcp
+bun run start:http
 ```
 
-### Install in Zed
+### Stdio Client Configuration
 
-Add this to your Zed `settings.json`. See [Zed Context Server docs](https://zed.dev/docs/assistant/context-servers) for more info.
+Configure your MCP client (Cursor, Claude Desktop, Claude Code, VS Code, Windsurf, Zed, or Opencode) to launch `bun` directly against `src/index.ts`:
 
 ```json
 {
-  "context_servers": {
-    "dokploy-mcp": {
-      "command": "npx",
-      "args": ["-y", "@dokploy/mcp"],
-      "env": {
-        "DOKPLOY_URL": "https://your-dokploy-server.com",
-        "DOKPLOY_API_KEY": "your-dokploy-api-token"
-      }
-    }
-  }
+	"mcpServers": {
+		"dokploy-mcp": {
+			"command": "bun",
+			"args": ["run", "/path/to/dokploy-mcp/src/index.ts"],
+			"env": {
+				"DOKPLOY_URL": "https://your-dokploy-server.com",
+				"DOKPLOY_API_KEY": "your-dokploy-api-token"
+			}
+		}
+	}
 }
 ```
 
-### Install in Claude Desktop
-
-Add this to your Claude Desktop `claude_desktop_config.json` file. See [Claude Desktop MCP docs](https://modelcontextprotocol.io/quickstart/user) for more info.
+For VS Code (`mcp.json`):
 
 ```json
 {
-  "mcpServers": {
-    "dokploy-mcp": {
-      "command": "npx",
-      "args": ["-y", "@dokploy/mcp"],
-      "env": {
-        "DOKPLOY_URL": "https://your-dokploy-server.com",
-        "DOKPLOY_API_KEY": "your-dokploy-api-token"
-      }
-    }
-  }
-}
-```
-
-### Install in BoltAI
-
-Open the "Settings" page of the app, navigate to "Plugins," and enter the following JSON:
-
-```json
-{
-  "mcpServers": {
-    "dokploy-mcp": {
-      "command": "npx",
-      "args": ["-y", "@dokploy/mcp"],
-      "env": {
-        "DOKPLOY_URL": "https://your-dokploy-server.com",
-        "DOKPLOY_API_KEY": "your-dokploy-api-token"
-      }
-    }
-  }
-}
-```
-
-### Install in Opencode
-
-Add this to your OpenCode configuration (located by default in ~/.config/opencode/opencode.json or opencode.json for local/project config). See [Opencode MCP config](https://opencode.ai/docs/mcp-servers/) for more info.
-
-```json
-{
-  "mcp": {
-    "dokploy": {
-      "type": "local",
-      "command": ["npx", "-y", "@dokploy/mcp"],
-      "environment": {
-        "DOKPLOY_URL": "https://your-dokploy-server.com",
-        "DOKPLOY_API_KEY": "your-dokploy-api-token"
-      },
-      "enabled": true
-    }
-  }
+	"servers": {
+		"dokploy-mcp": {
+			"type": "stdio",
+			"command": "bun",
+			"args": ["run", "/path/to/dokploy-mcp/src/index.ts"],
+			"env": {
+				"DOKPLOY_URL": "https://your-dokploy-server.com",
+				"DOKPLOY_API_KEY": "your-dokploy-api-token"
+			}
+		}
+	}
 }
 ```
 
 ### Using Docker
 
-The Docker container supports both **stdio** and **HTTP** transport modes, making it flexible for different deployment scenarios.
-
-1.  **Build the Docker Image:**
-
-    ```bash
-    git clone https://github.com/Dokploy/mcp.git
-    cd mcp
-    docker build -t dokploy-mcp .
-    ```
-
-2.  **Manual Docker Commands:**
-
-    **Stdio Mode (for MCP clients):**
-
-    ```bash
-    docker run -it --rm \
-      -e DOKPLOY_URL=https://your-dokploy-server.com \
-      -e DOKPLOY_API_KEY=your_token_here \
-      dokploy-mcp
-    ```
-
-    **HTTP Mode (for web applications):**
-
-    ```bash
-    docker run -it --rm \
-      -p 8080:3000 \
-      -e MCP_TRANSPORT=http \
-      -e DOKPLOY_URL=https://your-dokploy-server.com \
-      -e DOKPLOY_API_KEY=your_token_here \
-      dokploy-mcp
-    ```
-
-3.  **Docker Compose:**
-
-    Use the provided `docker-compose.yml` for production deployments:
-
-    ```bash
-    # Start HTTP service
-    docker-compose up -d dokploy-mcp-http
-
-    # View logs
-    docker-compose logs -f dokploy-mcp-http
-    ```
-
-4.  **MCP Client Configuration:**
-
-    **For stdio mode (Claude Desktop, VS Code, etc.):**
-
-    ```json
-    {
-      "mcpServers": {
-        "dokploy-mcp": {
-          "command": "docker",
-          "args": [
-            "run",
-            "-i",
-            "--rm",
-            "-e",
-            "DOKPLOY_URL=https://your-dokploy-server.com",
-            "-e",
-            "DOKPLOY_API_KEY=your_token_here",
-            "dokploy-mcp"
-          ]
-        }
-      }
-    }
-    ```
-
-    **For HTTP mode (web applications):**
-
-    Start the HTTP server first, then configure your client to connect to `http://localhost:3000/mcp`.
-
-### Install in Windows
-
-The configuration on Windows is slightly different compared to Linux or macOS. Use `cmd` as the command wrapper:
-
-```json
-{
-  "mcpServers": {
-    "dokploy-mcp": {
-      "command": "cmd",
-      "args": ["/c", "npx", "-y", "@dokploy/mcp"],
-      "env": {
-        "DOKPLOY_URL": "https://your-dokploy-server.com",
-        "DOKPLOY_API_KEY": "your-dokploy-api-token"
-      }
-    }
-  }
-}
-```
-
-### Environment Variables
-
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `DOKPLOY_URL` | Yes | Your Dokploy server URL (e.g., `https://your-dokploy-server.com`) |
-| `DOKPLOY_API_KEY` | Yes | Your Dokploy API authentication token |
-| `DOKPLOY_CUSTOM_HEADERS` | No | JSON object of additional upstream request headers. Header names and values must be strings. Reserved headers cannot be set here: `x-api-key`, `content-type`, `accept`. |
-| `DOKPLOY_TOOL_PRESET` | No | Predefined toolset to load: `all` (default), `minimal`, `core`, `deploy`, `databases`, or `git`. Useful for clients/providers that struggle with very large tool lists. |
-| `DOKPLOY_ENABLED_TAGS` | No | Comma-separated list of tags to filter which tools are loaded (e.g., `project,application,postgres`) |
-| `DOKPLOY_DISABLED_TAGS` | No | Comma-separated list of tags to exclude from the selected toolset. Applied after `DOKPLOY_TOOL_PRESET` or `DOKPLOY_ENABLED_TAGS`. |
-| `DOKPLOY_READ_ONLY` | No | Set to `true` to expose only read-only tools (Dokploy `GET` endpoints and read-only workflow tools). Create, update, deploy, and delete tools are not registered, so the model cannot call them. Combines with presets, tag filters, and dynamic loading (default: `false`). |
-| `DOKPLOY_DYNAMIC_TOOLS` | No | When a preset or tag filter leaves tools unloaded, the server adds a `dokploy-loadTools` tool that loads more tool groups during the session. Set to `false` to turn it off (default: `true`). |
-| `DOKPLOY_TIMEOUT` | No | Request timeout in milliseconds (default: `30000`) |
-| `DOKPLOY_RETRY_ATTEMPTS` | No | Number of retry attempts (default: `3`) |
-| `DOKPLOY_RETRY_DELAY` | No | Delay between retries in milliseconds (default: `1000`) |
-| `DOKPLOY_REDACT_ENV` | No | Redacts secret-bearing fields (env vars, compose files, passwords, tokens, keys) from API responses before they reach the MCP client (default: `true`). Set to `false` only if you explicitly need raw secret values in LLM context. |
-| `DOKPLOY_REDACT_FIELDS` | No | Comma-separated list of response field names to redact when `DOKPLOY_REDACT_ENV=true`. Matched case-insensitively at any nesting depth. Defaults to: `env`, `buildArgs`, `composeFile`, `dockerCompose`, `environment`, `buildSecrets`, `previewBuildSecrets`, `password`, `currentPassword`, `appPassword`, `databasePassword`, `databaseRootPassword`, `redisPassword`, `mariadbPassword`, `mongoPassword`, `mysqlPassword`, `postgresPassword`, `registryPassword`, `token`, `accessToken`, `appToken`, `apiToken`, `botToken`, `refreshToken`, `secret`, `clientSecret`, `apiKey`, `secretAccessKey`, `accessKey`, `licenseKey`, `userKey`, `privateKey`, `privateKeyPass`, `encPrivateKey`, `encPrivateKeyPass`, `sshKey`, `sshPrivateKey`, `customGitSSHKey`, `dockerAuth`. |
-
-For Dokploy instances behind Cloudflare Access or a similar reverse proxy, pass service-token headers with placeholder values like this:
+Build the image (based on `oven/bun:1.4.5-alpine`):
 
 ```bash
-DOKPLOY_CUSTOM_HEADERS='{"CF-Access-Client-Id":"your-client-id.access","CF-Access-Client-Secret":"your-client-secret"}'
+docker build -t dokploy-mcp .
 ```
+
+Run in stdio mode:
+
+```bash
+docker run -i --rm \
+	-e DOKPLOY_URL=https://your-dokploy-server.com \
+	-e DOKPLOY_API_KEY=your-dokploy-api-token \
+	dokploy-mcp
+```
+
+Run with Docker Compose in HTTP mode (persists OAuth SQLite state in the `dokploy-mcp-data` volume mounted at `/app/data`):
+
+```bash
+docker compose up -d dokploy-mcp-http
+docker compose logs -f dokploy-mcp-http
+```
+
+For HTTP clients, point your client to `<MCP_PUBLIC_URL>/mcp` (for example `http://localhost:3000/mcp` during local testing) after configuring authentication.
 
 ## Transport Modes
 
-This MCP server supports multiple transport modes to suit different use cases:
-
 ### Stdio Mode (Default)
 
-The default mode uses stdio for direct process communication, ideal for desktop applications and command-line usage.
+Stdio mode communicates via JSON-RPC over standard input and output. All operational logs are written exclusively to `stderr` so standard output remains clean for MCP protocol frames.
 
 ```bash
-# Run with stdio (default)
-npx -y @dokploy/mcp
+bun src/index.ts
 ```
 
-### HTTP Mode (Streamable HTTP + Legacy SSE)
+### Streamable HTTP Mode
 
-Modern HTTP mode exposes the server via HTTP/HTTPS supporting **both modern and legacy protocols** for maximum compatibility:
-
-- **Streamable HTTP (MCP 2025-03-26)** - Modern protocol with session management
-- **Legacy SSE (MCP 2024-11-05)** - Backwards compatibility for older clients
+HTTP mode uses Elysia to expose Streamable HTTP on `/mcp`:
 
 ```bash
-# Run with HTTP mode
-npx -y @dokploy/mcp --http
-# or via environment variable
-MCP_TRANSPORT=http npx -y @dokploy/mcp
+bun src/index.ts --http
+# or
+MCP_TRANSPORT=http bun src/index.ts
 ```
 
-**Modern Streamable HTTP Endpoints:**
+Only Streamable HTTP on `/mcp` is supported for HTTP transport; legacy transport flags are rejected at startup.
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/mcp` | POST | Client-to-server requests |
-| `/mcp` | GET | Server-to-client notifications (SSE) |
-| `/mcp` | DELETE | Session termination |
-| `/health` | GET | Health check |
+| Endpoint  | Method   | Description                          |
+| --------- | -------- | ------------------------------------ |
+| `/mcp`    | `POST`   | Client-to-server JSON-RPC requests   |
+| `/mcp`    | `GET`    | Server-to-client notification stream |
+| `/mcp`    | `DELETE` | Session termination                  |
+| `/health` | `GET`    | Health status and enabled auth modes |
 
-**Legacy SSE Endpoints (Backwards Compatibility):**
+Each `mcp-session-id` is bound to the authenticated principal (`{ mode, userId, grantId }`). Requests from a different principal or revoked OAuth grant cannot reuse an existing session, and idle sessions expire automatically.
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/sse` | GET | SSE stream initialization |
-| `/messages` | POST | Client message posting |
+## Authentication and Security
 
-## Available Tools (700)
+HTTP mode is **fail-closed**: `/mcp` rejects all requests unless at least one authentication mode is configured (`MCP_BEARER_TOKEN` or Discord OAuth 2.1). Origin headers are validated against the server's configured origin.
 
-This MCP server provides **700 tools** covering the entire Dokploy API, organised into **64 categories** (see [TOOLS.md](TOOLS.md) for the complete parameter reference):
+### Option 1: Discord OAuth 2.1 (Recommended for Remote Clients)
 
-### Core Resources
+Discord OAuth 2.1 provides per-user authorisation, browser consent, PKCE (`S256`), scope enforcement, token rotation with replay detection, and grant management backed by SQLite (`bun:sqlite` at `OAUTH_DB_PATH`).
 
-| Category | Tools | Description |
-|----------|-------|-------------|
-| **Project** | 13 | Create, list, update, duplicate, reassign, search, onboarding, and delete projects |
-| **Project Export / Import** | 3 | Encrypted project bundle export, preview, and import |
-| **Application** | 36 | Full application lifecycle, high availability, git providers, build types, environment, Traefik config |
-| **Compose** | 31 | Docker Compose management, templates, services, environment, isolated deployments |
-| **Domain** | 11 | Domain CRUD, DNS validation, restrictions, Traefik.me generation |
-| **Environment** | 7 | Multi-environment support per project |
-| **Deployment** | 9 | Deployment history, queue management, centralised view |
-| **Overview** | 3 | Aggregated overview of services, backups, and domains |
+Required environment variables:
 
-### Databases
+- `MCP_PUBLIC_URL`: Public origin of the MCP server (HTTPS required in production; HTTP permitted only for `localhost`, `127.0.0.1`, or `[::1]` in non-production).
+- `SESSION_SECRET`: Secret used for AES-256-GCM encrypted session cookies and CSRF tokens.
+- `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET`: Discord OAuth2 application credentials.
+- `DISCORD_ALLOWED_USER_IDS`: Comma-separated Discord user snowflake IDs authorised to sign in and hold active grants.
 
-| Category | Tools | Description |
-|----------|-------|-------------|
-| **PostgreSQL** | 16 | Full lifecycle, passwords, external ports, environment |
-| **MySQL** | 16 | Full lifecycle, passwords, external ports, environment |
-| **MariaDB** | 16 | Full lifecycle, passwords, external ports, environment |
-| **MongoDB** | 16 | Full lifecycle, passwords, external ports, environment |
-| **Redis** | 16 | Full lifecycle, passwords, external ports, environment |
-| **LibSQL** | 14 | Full lifecycle, external ports, environment |
+OAuth endpoints exposed when configured:
 
-### Infrastructure
+| Endpoint                                                                | Description                                                          |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `/.well-known/oauth-protected-resource`                                 | RFC 9728 protected resource metadata                                 |
+| `/.well-known/oauth-protected-resource/mcp`                             | RFC 9728 resource metadata for `/mcp`                                |
+| `/.well-known/oauth-authorization-server`                               | RFC 8414 authorisation server metadata                               |
+| `/auth/mcp/register`                                                    | RFC 7591 dynamic client registration                                 |
+| `/auth/mcp/login`                                                       | Browser consent and authorisation flow                               |
+| `/auth/mcp/token`                                                       | Token exchange (`authorization_code`) and rotation (`refresh_token`) |
+| `/auth/mcp/revoke`                                                      | RFC 7009 token and grant revocation                                  |
+| `/auth/mcp/connections`                                                 | Manage and disconnect active OAuth grants                            |
+| `/auth/discord/login`, `/auth/discord/callback`, `/auth/discord/logout` | Discord identity verification routes                                 |
 
-| Category | Tools | Description |
-|----------|-------|-------------|
-| **Server** | 23 | Multi-server management, connection commands, setup logs, metrics, monitoring |
-| **Cloud Server** | 17 | Cloud VM plans, data centres, provisioning, power actions, upgrades, firewall rules |
-| **Server Security** | 12 | Fail2ban, exposed ports, SSH security settings, pending updates, active sessions |
-| **Docker** | 18 | Container management, restart, remove, file upload, config inspection |
-| **Docker Volume / Image / Disk** | 14 | Docker volumes (8), images (3), and disk usage / build cache pruning (3) |
-| **Network** | 9 | Docker network CRUD, inspection, sync, and import |
-| **Cluster / Swarm** | 8 | Cluster (4) and Swarm (4) node management, container stats |
-| **Settings** | 60 | Server settings, Traefik config, certificate conflicts, Docker cleanup, GPU, monitoring |
-| **Registry** | 7 | Docker registry management and testing |
-| **DNS Provider** | 11 | Automated DNS provider configuration and connection testing |
-| **Sandbox** | 11 | Ephemeral sandbox creation, command execution, file read/write, and lifecycle |
+### Option 2: Static Bearer Token
 
-### Security & Auth
+Set `MCP_BEARER_TOKEN` for headless or scripted clients authenticating with `Authorization: Bearer <token>`. It can be used alone or alongside Discord OAuth 2.1.
 
-| Category | Tools | Description |
-|----------|-------|-------------|
-| **SSO & SCIM** | 14 | Single sign-on providers and trusted origins (11), SCIM provisioning (3) |
-| **Forward Auth** | 12 | Forward authentication domains, providers, allowlists, and server deployment |
-| **Vault Provider** | 7 | External secrets and vault provider integration |
-| **Sensitive Action** | 3 | Step-up password/TOTP verification for sensitive actions |
-| **SSH Keys** | 7 | SSH key management: create, generate, list, update, remove |
-| **Certificates** | 5 | SSL/TLS certificate management |
-| **Security** | 4 | Basic auth and security rules per application |
-| **Custom Roles** | 6 | Role-based access control with custom permissions |
-| **User** | 32 | User management, permissions, passkeys, API keys, sign-in requirements, account deletion |
-| **Organization** | 14 | Multi-org support, invitations, member roles, sign-in compliance |
-| **Ownership Transfer** | 7 | Organization/resource ownership transfer workflows |
+### MCP Scopes
 
-### Operations
+Tools require scopes matching their behaviour:
 
-| Category | Tools | Description |
-|----------|-------|-------------|
-| **Backup** | 14 | Database and web server backups, file listing, and download URLs |
-| **Volume Backups** | 6 | Volume-level backup scheduling and management |
-| **Destination** | 6 | S3-compatible backup destinations (AWS, Cloudflare R2, etc.) |
-| **Schedule** | 6 | Scheduled tasks and cron-based automation |
-| **Notification** | 41 | Multi-channel alerts (Slack, Discord, Telegram, Email, Teams, Gotify, Ntfy, Pushover, Lark, Mattermost, Resend, Custom) |
-| **Telemetry Provider** | 11 | Log and metric shipping (Loki, Datadog, BetterStack, Elasticsearch, Splunk, CloudWatch, Prometheus, New Relic, InfluxDB) |
-| **Rollback** | 2 | Application rollback management |
+- `dokploy.read`: Read-only (`GET`) tools and read-only workflows.
+- `dokploy.write`: Mutating tools without `destructiveHint` (also requires `dokploy.read`).
+- `dokploy.destructive`: Destructive operations (also requires `dokploy.read` and `dokploy.write`).
 
-### Other
+When `DOKPLOY_READ_ONLY` is active, OAuth grants are capped to `dokploy.read`.
 
-| Category | Tools | Description |
-|----------|-------|-------------|
-| **AI** | 13 | AI-powered suggestions, log analysis, custom providers, model management |
-| **Git Providers** | 32 | GitHub (6), GitLab (7), Gitea (8), Bitbucket (7), generic git providers (4) |
-| **Tag** | 8 | Project tagging and bulk assignment |
-| **Patch** | 12 | File patching system for applications |
-| **Mounts** | 7 | Volume, bind, and file mount management (including file content reading) |
-| **Port** | 4 | Port mapping configuration |
-| **Redirects** | 4 | URL redirect rules |
-| **Preview Deployments** | 4 | PR preview deployment management |
-| **Stripe** | 9 | Billing, invoices, and subscription management |
-| **License Key** | 6 | Enterprise license management |
-| **Whitelabeling** | 4 | Custom branding for enterprise |
-| **Audit Log** | 2 | Activity audit trail and export |
-| **Admin** | 1 | Admin-level monitoring setup |
+## Tool Filtering, Workflows, and Redaction
 
-### Tool Filtering
+### Presets and Tag Filters
 
-By default, the server exposes all Dokploy API tools. Some MCP clients and LLM providers can be slower or less reliable when very large tool lists are sent to the model. You can reduce the loaded tools with presets or tag filters.
+Large tool catalogues can slow down some models. Filter what is registered at startup using `DOKPLOY_TOOL_PRESET`, `DOKPLOY_ENABLED_TAGS`, and `DOKPLOY_DISABLED_TAGS`:
 
-Use `DOKPLOY_TOOL_PRESET` for common workflows:
+| Preset      | Included tags                                                                        |
+| ----------- | ------------------------------------------------------------------------------------ |
+| `all`       | All tools (default)                                                                  |
+| `minimal`   | `project`, `application`                                                             |
+| `core`      | `project`, `server`, `application`                                                   |
+| `deploy`    | `project`, `environment`, `server`, `application`, `compose`, `domain`, `deployment` |
+| `databases` | `postgres`, `redis`, `mysql`, `mariadb`, `mongo`, `libsql`                           |
+| `git`       | `github`, `gitlab`, `bitbucket`, `gitea`, `gitProvider`, `registry`, `sshKey`        |
 
-| Preset | Included tags |
-|--------|---------------|
-| `all` | All tools (default) |
-| `minimal` | `project`, `application` |
-| `core` | `project`, `server`, `application` |
-| `deploy` | `project`, `environment`, `server`, `application`, `compose`, `domain`, `deployment` |
-| `databases` | `postgres`, `redis`, `mysql`, `mariadb`, `mongo`, `libsql` |
-| `git` | `github`, `gitlab`, `bitbucket`, `gitea`, `gitProvider`, `registry`, `sshKey` |
+If `DOKPLOY_ENABLED_TAGS` is set, it overrides `DOKPLOY_TOOL_PRESET`. `DOKPLOY_DISABLED_TAGS` is applied last.
+
+### Read-Only Mode
+
+Set `DOKPLOY_READ_ONLY=true` to register only read-only tools (`GET` endpoints and read-only workflow tools). Any defined value other than empty, `false`, `0`, `no`, or `off` enables read-only mode.
+
+### Dynamic Tool Loading
+
+When presets or tag filters leave tools unloaded and `DOKPLOY_DYNAMIC_TOOLS` is not `false`, the server exposes `dokploy-loadTools`. Calling it with `{ "tags": [] }` lists unloaded groups, and `{ "tags": ["backup", "postgres"] }` registers those groups mid-session and emits `notifications/tools/list_changed`. Tags excluded via `DOKPLOY_DISABLED_TAGS` cannot be loaded, and `DOKPLOY_READ_ONLY` remains enforced.
+
+### Composite Workflow Tools
+
+Two hand-written workflow tools under the `deployment` tag wrap multi-step polling into a single call:
+
+- `deployment-deployAndWait`: Triggers an application or Docker Compose deployment and polls until completion or `waitSeconds` elapses (default `120`, max `900`), returning status and recent build logs.
+- `deployment-latest`: Returns the latest deployment status, error message, and build log tail for an application or Docker Compose service (read-only).
+
+### Secret Redaction
+
+By default (`DOKPLOY_REDACT_ENV=true`), secret-bearing fields (`env`, `buildArgs`, `composeFile`, `dockerCompose`, `environment`, passwords, tokens, keys, and related fields) are redacted recursively before responses reach the MCP client. Customise the field list via `DOKPLOY_REDACT_FIELDS`, or set `DOKPLOY_REDACT_ENV=false` to disable field redaction. Known server secrets and supplied bearer tokens are also scrubbed from HTTP error responses.
+
+## Environment Variables
+
+| Variable                     | Required              | Default               | Description                                                                                   |
+| ---------------------------- | --------------------- | --------------------- | --------------------------------------------------------------------------------------------- |
+| `DOKPLOY_URL`                | Yes (to call Dokploy) | -                     | Base URL of your Dokploy instance                                                             |
+| `DOKPLOY_API_KEY`            | Yes (to call Dokploy) | -                     | Dokploy API key sent as `x-api-key`                                                           |
+| `DOKPLOY_CUSTOM_HEADERS`     | No                    | -                     | JSON object of extra upstream headers (cannot override `x-api-key`, `content-type`, `accept`) |
+| `DOKPLOY_TOOL_PRESET`        | No                    | `all`                 | Preset filter (`all`, `minimal`, `core`, `deploy`, `databases`, `git`)                        |
+| `DOKPLOY_ENABLED_TAGS`       | No                    | -                     | Comma-separated tags to include                                                               |
+| `DOKPLOY_DISABLED_TAGS`      | No                    | -                     | Comma-separated tags to exclude                                                               |
+| `DOKPLOY_READ_ONLY`          | No                    | `false`               | Expose only read-only tools and cap OAuth scopes to `dokploy.read`                            |
+| `DOKPLOY_DYNAMIC_TOOLS`      | No                    | `true`                | Enable `dokploy-loadTools` when filters leave tools unloaded                                  |
+| `DOKPLOY_TIMEOUT`            | No                    | `30000`               | Upstream request timeout in milliseconds                                                      |
+| `DOKPLOY_RETRY_ATTEMPTS`     | No                    | `3`                   | Retry count for idempotent requests on `429`/`502`/`503`/`504` or network errors              |
+| `DOKPLOY_RETRY_DELAY`        | No                    | `1000`                | Base retry backoff in milliseconds                                                            |
+| `DOKPLOY_REDACT_ENV`         | No                    | `true`                | Redact sensitive fields from tool responses                                                   |
+| `DOKPLOY_REDACT_FIELDS`      | No                    | Built-in list         | Comma-separated field names to redact case-insensitively                                      |
+| `LOG_LEVEL`                  | No                    | `info`                | Logger level (`debug`, `info`, `warn`, `error`) written to `stderr`                           |
+| `MCP_TRANSPORT`              | No                    | `stdio`               | Transport mode (`stdio` or `http`)                                                            |
+| `HOST`                       | No                    | `0.0.0.0`             | HTTP bind host                                                                                |
+| `PORT`                       | No                    | `3000`                | HTTP listen port                                                                              |
+| `MCP_PUBLIC_URL`             | OAuth                 | -                     | Public server origin for OAuth metadata and Origin checks                                     |
+| `MCP_BEARER_TOKEN`           | No                    | -                     | Optional static bearer token for `/mcp`                                                       |
+| `SESSION_SECRET`             | OAuth                 | -                     | Secret for cookie encryption and CSRF verification                                            |
+| `DISCORD_CLIENT_ID`          | OAuth                 | -                     | Discord OAuth2 client ID                                                                      |
+| `DISCORD_CLIENT_SECRET`      | OAuth                 | -                     | Discord OAuth2 client secret                                                                  |
+| `DISCORD_ALLOWED_USER_IDS`   | OAuth                 | -                     | Comma-separated Discord user IDs permitted to authorise                                       |
+| `OAUTH_DB_PATH`              | No                    | `./data/oauth.sqlite` | Path to the SQLite OAuth database                                                             |
+| `OAUTH_DYNAMIC_REGISTRATION` | No                    | `true`                | Allow RFC 7591 dynamic client registration                                                    |
+| `OAUTH_CLIENT_ID`            | No                    | -                     | Optional preconfigured OAuth client ID                                                        |
+| `OAUTH_REDIRECT_URI`         | No                    | -                     | Redirect URI for the preconfigured OAuth client                                               |
+| `OAUTH_APPROVED_SCOPES`      | No                    | All 3 scopes          | Space-separated scopes permitted for OAuth grants                                             |
+
+## Development Commands
 
 ```bash
-# Recommended starting point for clients/providers sensitive to large toolsets
-DOKPLOY_TOOL_PRESET=minimal
+# Install dependencies
+bun install
+
+# Start stdio or HTTP server
+bun run start:stdio
+bun run start:http
+bun run dev:http
+
+# Fetch OpenAPI spec and regenerate tools.ts + TOOLS.md
+bun run fetch-openapi
+bun run generate
+bun run generate:check
+bun run generate:all
+
+# Format, type check, test, and run full verification
+bun fmt
+bun fmt:check
+bun run check
+bun test
+bun run verify
 ```
-
-For exact control, set `DOKPLOY_ENABLED_TAGS`:
-
-```bash
-# Only load project, application, and postgres tools
-DOKPLOY_ENABLED_TAGS=project,application,postgres
-```
-
-You can also remove categories from a preset:
-
-```bash
-DOKPLOY_TOOL_PRESET=core
-DOKPLOY_DISABLED_TAGS=postgres,redis
-```
-
-If `DOKPLOY_ENABLED_TAGS` is set, it takes precedence over `DOKPLOY_TOOL_PRESET`. `DOKPLOY_DISABLED_TAGS` is applied last.
-
-#### Read-only mode
-
-To let an agent inspect your Dokploy instance without being able to change it, set `DOKPLOY_READ_ONLY`:
-
-```bash
-DOKPLOY_READ_ONLY=true
-```
-
-Only read-only tools (backed by `GET` endpoints, plus read-only workflow tools like `deployment-latest`) are registered. Every tool that creates, updates, deploys, stops, or deletes a resource is left out and cannot be called. The filter combines with presets, tag filters, and on-demand loading, so `DOKPLOY_TOOL_PRESET=deploy` with `DOKPLOY_READ_ONLY=true` gives the read-only subset of the deploy tools. Any value other than `false`, `0`, `no`, `off`, or empty enables it.
-
-Read-only mode limits what the MCP server exposes; it does not restrict the API key itself.
-
-#### Loading more tools during a session
-
-A preset or tag filter is chosen before the session starts, but you do not have to restart your client when you need something outside it. Whenever some tools are left unloaded, the server lists one extra tool, `dokploy-loadTools`:
-
-```jsonc
-// Load the backup and postgres tool groups
-{ "tags": ["backup", "postgres"] }
-
-// List the groups that can still be loaded
-{ "tags": [] }
-```
-
-The loaded tools are registered immediately and the server sends `notifications/tools/list_changed`, so clients that support it refresh their tool list. The result also lists the name and description of every tool that was loaded.
-
-Tags in `DOKPLOY_DISABLED_TAGS` can never be loaded this way, and when `DOKPLOY_READ_ONLY` is active only read-only tools are loaded. To keep the toolset fixed for the whole session, set `DOKPLOY_DYNAMIC_TOOLS=false`. With the default `all` preset nothing is left to load, so the tool is not listed.
-
-All tools include semantic annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`) to help MCP clients understand their behaviour and safety characteristics.
-
-### Workflow Tools
-
-Most tools map one-to-one to a Dokploy API endpoint. Two hand-written workflow tools combine several calls for tasks that otherwise take a model multiple steps and polling:
-
-| Tool | What it does |
-|------|--------------|
-| `deployment-deployAndWait` | Deploys (or redeploys) an application or Docker Compose service, waits until the deployment finishes or `waitSeconds` elapses (default `120`, max `900`), and returns the final status with the end of the build log. |
-| `deployment-latest` | Returns the most recent deployment of an application or Docker Compose service with its status, error message, and the end of its build log. Read-only. |
-
-Both take either `applicationId` or `composeId`. They carry the `deployment` tag, so they follow the same preset, tag, read-only, and dynamic-loading rules as the generated tools. Keep `waitSeconds` below your MCP client's tool timeout; if a deployment outlasts it, the tool returns status `running` and you can follow up with `deployment-latest`.
-
-## Architecture
-
-Built with **@modelcontextprotocol/sdk**, **TypeScript**, and **Zod** for type-safe schema validation:
-
-- **700 Tools** covering the entire Dokploy API
-- **Multiple Transports**: Stdio (default) and HTTP (Streamable HTTP + legacy SSE)
-- **Auto-generated Tools**: Tools are generated from the Dokploy OpenAPI spec via `pnpm generate:all`
-- **Tool Filtering**: Load only the categories you need via `DOKPLOY_ENABLED_TAGS`
-- **Robust Error Handling**: Centralized API client with interceptors and retry logic
-- **Type Safety**: Full TypeScript with Zod schema validation
-- **Tool Annotations**: Semantic hints for MCP client behavior understanding
-
-## Development
-
-Clone the project and install dependencies:
-
-```bash
-git clone https://github.com/Dokploy/mcp.git
-cd mcp
-pnpm install
-```
-
-Build:
-
-```bash
-pnpm build
-```
-
-Regenerate tools from the Dokploy OpenAPI spec:
-
-```bash
-pnpm generate:all
-```
-
-### Local Configuration Example
-
-```json
-{
-  "mcpServers": {
-    "dokploy-mcp": {
-      "command": "npx",
-      "args": ["tsx", "/path/to/mcp/src/index.ts"],
-      "env": {
-        "DOKPLOY_URL": "https://your-dokploy-server.com",
-        "DOKPLOY_API_KEY": "your-dokploy-api-token"
-      }
-    }
-  }
-}
-```
-
-### Testing with MCP Inspector
-
-```bash
-npx -y @modelcontextprotocol/inspector npx @dokploy/mcp
-```
-
-## Troubleshooting
-
-### MCP Client Errors
-
-1. Try adding `@latest` to the package name.
-
-2. Make sure you are using Node v18 or higher to have native fetch support with `npx`.
-
-3. Verify your `DOKPLOY_URL` and `DOKPLOY_API_KEY` environment variables are correctly set.
-
-4. If too many tools are loading or your provider times out while processing tools, start with `DOKPLOY_TOOL_PRESET=minimal`, then use `DOKPLOY_ENABLED_TAGS` for exact category filtering if needed.
-
-## Contributing
-
-We welcome contributions! If you'd like to contribute to the Dokploy MCP Server, please check out our [Contributing Guide](CONTRIBUTING.md).
-
-## Support
-
-If you encounter any issues, have questions, or want to suggest a feature, please [open an issue](https://github.com/Dokploy/mcp/issues) in our GitHub repository.
 
 ## License
 
-This project is licensed under the [Apache License](LICENSE).
+Licensed under the [Apache License 2.0](LICENSE).

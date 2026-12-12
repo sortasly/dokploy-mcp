@@ -1,12 +1,11 @@
-# Files and directories ignored during Docker build
-
-# Node.js
+# Dependencies and local runtime data
 node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
 
-# Build outputs (recreated inside the container)
+# Build outputs
 build/
 dist/
 *.tsbuildinfo
@@ -15,7 +14,7 @@ dist/
 .env
 .env.*
 
-# IDE/Editor files
+# IDE and editor files
 .vscode/
 .idea/
 *.swp
@@ -44,55 +43,17 @@ docker-compose*.yml
 *.md
 docs/
 
-# Tests
-test/
+# Tests and coverage
 tests/
-__tests__/
 *.test.*
 *.spec.*
-
-# Coverage
 coverage/
-.nyc_output/
 
-# Logs
+# Logs and temp files
 logs/
 *.log
-
-# Temporary files
 tmp/
 temp/
 
-# Runtime data
-pids/
-*.pid
-*.seed
-*.pid.lock
-
-# Optional npm cache directory
-.npm
-
-# Optional eslint cache
-.eslintcache
-
-# Prettier
-.prettierignore
-.prettierrc*
-
-# ESLint
-.eslintrc*
-eslint.config.*
-
-# Development tools
-Makefile
-.editorconfig
-
-# CI/CD
+# CI
 .github/
-.gitlab-ci.yml
-.travis.yml
-.circleci/
-
-# Package locks (can be regenerated)
-package-lock.json
-yarn.lock

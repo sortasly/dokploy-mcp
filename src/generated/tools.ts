@@ -1,8411 +1,11662 @@
-// AUTO-GENERATED FILE — DO NOT EDIT MANUALLY
+// AUTO-GENERATED FILE. DO NOT EDIT MANUALLY.
 // Generated from openapi.json on 2026-12-12
-// Run `pnpm generate` to regenerate
+// Run `bun run generate` to regenerate
 
 import { z } from "zod";
-import type { ToolDefinition } from "../types.js";
+import type { ToolDefinition } from "../types.ts";
 
 export const generatedTools: ToolDefinition[] = [
-  {
-    name: "admin-setupMonitoring",
-    description: "Setup monitoring (admin). Requires: metricsConfig. [POST /admin.setupMonitoring]",
-    tag: "admin",
-    method: "POST",
-    path: "/admin.setupMonitoring",
-    schema: z.object({ "metricsConfig": z.object({ "server": z.object({ "refreshRate": z.number().gte(2), "port": z.number().gte(1), "token": z.string(), "urlCallback": z.string().url(), "retentionDays": z.number().gte(1), "cronJob": z.string().min(1), "thresholds": z.object({ "cpu": z.number().gte(0), "memory": z.number().gte(0) }) }), "containers": z.object({ "refreshRate": z.number().gte(2), "services": z.object({ "include": z.array(z.string()).optional(), "exclude": z.array(z.string()).optional() }) }) }) }),
-    annotations: {
-      title: "Admin SetupMonitoring",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-create",
-    description: "Create an application. Requires: name, environmentId. [POST /application.create]",
-    tag: "application",
-    method: "POST",
-    path: "/application.create",
-    schema: z.object({ "name": z.string().min(1), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63).optional(), "description": z.union([z.string(), z.null()]).optional(), "environmentId": z.string(), "serverId": z.union([z.string(), z.null()]).optional(), "sourceType": z.enum(["github","docker","git","gitlab","bitbucket","gitea","drop"]).optional() }),
-    annotations: {
-      title: "Application Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-deployNginxQuickstart",
-    description: "Deploy Nginx quickstart (application). Requires: environmentId. [POST /application.deployNginxQuickstart]",
-    tag: "application",
-    method: "POST",
-    path: "/application.deployNginxQuickstart",
-    schema: z.object({ "environmentId": z.string().min(1), "serverId": z.string().min(1).optional() }),
-    annotations: {
-      title: "Application DeployNginxQuickstart",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-one",
-    description: "Get an application by ID. Requires: applicationId. [GET /application.one]",
-    tag: "application",
-    method: "GET",
-    path: "/application.one",
-    schema: z.object({ "applicationId": z.string().min(1) }),
-    annotations: {
-      title: "Application One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-reload",
-    description: "Reload an application. Requires: appName, applicationId. [POST /application.reload]",
-    tag: "application",
-    method: "POST",
-    path: "/application.reload",
-    schema: z.object({ "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63), "applicationId": z.string() }),
-    annotations: {
-      title: "Application Reload",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-delete",
-    description: "Delete an application. Requires: applicationId. [POST /application.delete]",
-    tag: "application",
-    method: "POST",
-    path: "/application.delete",
-    schema: z.object({ "applicationId": z.string().min(1) }),
-    annotations: {
-      title: "Application Delete",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-stop",
-    description: "Stop an application. Requires: applicationId. [POST /application.stop]",
-    tag: "application",
-    method: "POST",
-    path: "/application.stop",
-    schema: z.object({ "applicationId": z.string().min(1) }),
-    annotations: {
-      title: "Application Stop",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-start",
-    description: "Start an application. Requires: applicationId. [POST /application.start]",
-    tag: "application",
-    method: "POST",
-    path: "/application.start",
-    schema: z.object({ "applicationId": z.string().min(1) }),
-    annotations: {
-      title: "Application Start",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-redeploy",
-    description: "Queue a redeployment of an application. Returns before the build finishes; use deployment-all to check its status. Requires: applicationId. [POST /application.redeploy]",
-    tag: "application",
-    method: "POST",
-    path: "/application.redeploy",
-    schema: z.object({ "applicationId": z.string().min(1), "title": z.string().optional(), "description": z.string().optional() }),
-    annotations: {
-      title: "Application Redeploy",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-saveEnvironment",
-    description: "Replace the environment variables of an application. Overwrites the whole block, so send the complete set of variables. Requires: applicationId, env, buildArgs, buildSecrets, createEnvFile. [POST /application.saveEnvironment]",
-    tag: "application",
-    method: "POST",
-    path: "/application.saveEnvironment",
-    schema: z.object({ "applicationId": z.string(), "env": z.union([z.string(), z.null()]), "buildArgs": z.union([z.string(), z.null()]), "buildSecrets": z.union([z.string(), z.null()]), "createEnvFile": z.boolean() }),
-    annotations: {
-      title: "Application SaveEnvironment",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-saveBuildType",
-    description: "Save build type (application). Requires: applicationId, buildType, dockerfile, dockerContextPath, dockerBuildStage, herokuVersion, railpackVersion. [POST /application.saveBuildType]",
-    tag: "application",
-    method: "POST",
-    path: "/application.saveBuildType",
-    schema: z.object({ "applicationId": z.string(), "buildType": z.enum(["dockerfile","heroku_buildpacks","paketo_buildpacks","nixpacks","static","railpack"]), "dockerfile": z.union([z.string(), z.null()]), "dockerContextPath": z.union([z.string(), z.null()]), "dockerBuildStage": z.union([z.union([z.string().regex(new RegExp("^([a-zA-Z0-9][a-zA-Z0-9._-]*)?$")), z.null()]), z.null()]), "herokuVersion": z.union([z.union([z.string().regex(new RegExp("^([a-zA-Z0-9][a-zA-Z0-9._-]*)?$")), z.null()]), z.null()]), "railpackVersion": z.union([z.union([z.string().regex(new RegExp("^([a-zA-Z0-9][a-zA-Z0-9._-]*)?$")), z.null()]), z.null()]), "publishDirectory": z.union([z.string(), z.null()]).optional(), "isStaticSpa": z.union([z.boolean(), z.null()]).optional() }),
-    annotations: {
-      title: "Application SaveBuildType",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-saveGithubProvider",
-    description: "Save GitHub provider (application). Requires: applicationId, repository, owner, buildPath, githubId, branch, triggerType. [POST /application.saveGithubProvider]",
-    tag: "application",
-    method: "POST",
-    path: "/application.saveGithubProvider",
-    schema: z.object({ "applicationId": z.string(), "repository": z.union([z.string(), z.null()]), "owner": z.union([z.string(), z.null()]), "buildPath": z.union([z.string(), z.null()]), "githubId": z.union([z.string(), z.null()]), "branch": z.string().regex(new RegExp("^[a-zA-Z0-9._\\-/#]+$")).min(1), "triggerType": z.enum(["push","tag"]).default("push"), "enableSubmodules": z.boolean().optional(), "watchPaths": z.union([z.array(z.string()), z.null()]).optional() }),
-    annotations: {
-      title: "Application SaveGithubProvider",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-saveGitlabProvider",
-    description: "Save GitLab provider (application). Requires: applicationId, gitlabBuildPath, gitlabOwner, gitlabRepository, gitlabId, gitlabProjectId, gitlabPathNamespace, gitlabBranch. [POST /application.saveGitlabProvider]",
-    tag: "application",
-    method: "POST",
-    path: "/application.saveGitlabProvider",
-    schema: z.object({ "applicationId": z.string(), "gitlabBuildPath": z.union([z.string(), z.null()]), "gitlabOwner": z.union([z.string(), z.null()]), "gitlabRepository": z.union([z.string(), z.null()]), "gitlabId": z.union([z.string(), z.null()]), "gitlabProjectId": z.union([z.number(), z.null()]), "gitlabPathNamespace": z.union([z.string(), z.null()]), "gitlabBranch": z.string().regex(new RegExp("^[a-zA-Z0-9._\\-/#]+$")).min(1), "enableSubmodules": z.boolean().optional(), "watchPaths": z.union([z.array(z.string()), z.null()]).optional() }),
-    annotations: {
-      title: "Application SaveGitlabProvider",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-saveBitbucketProvider",
-    description: "Save Bitbucket provider (application). Requires: bitbucketBuildPath, bitbucketOwner, bitbucketRepository, bitbucketRepositorySlug, bitbucketId, applicationId, bitbucketBranch. [POST /application.saveBitbucketProvider]",
-    tag: "application",
-    method: "POST",
-    path: "/application.saveBitbucketProvider",
-    schema: z.object({ "bitbucketBuildPath": z.union([z.string(), z.null()]), "bitbucketOwner": z.union([z.string(), z.null()]), "bitbucketRepository": z.union([z.string(), z.null()]), "bitbucketRepositorySlug": z.union([z.string(), z.null()]), "bitbucketId": z.union([z.string(), z.null()]), "applicationId": z.string(), "bitbucketBranch": z.string().regex(new RegExp("^[a-zA-Z0-9._\\-/#]+$")).min(1), "enableSubmodules": z.boolean().optional(), "watchPaths": z.union([z.array(z.string()), z.null()]).optional() }),
-    annotations: {
-      title: "Application SaveBitbucketProvider",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-saveGiteaProvider",
-    description: "Save Gitea provider (application). Requires: applicationId, giteaBuildPath, giteaOwner, giteaRepository, giteaId, giteaBranch. [POST /application.saveGiteaProvider]",
-    tag: "application",
-    method: "POST",
-    path: "/application.saveGiteaProvider",
-    schema: z.object({ "applicationId": z.string(), "giteaBuildPath": z.union([z.string(), z.null()]), "giteaOwner": z.union([z.string(), z.null()]), "giteaRepository": z.union([z.string(), z.null()]), "giteaId": z.union([z.string(), z.null()]), "giteaBranch": z.string().regex(new RegExp("^[a-zA-Z0-9._\\-/#]+$")).min(1), "enableSubmodules": z.boolean().optional(), "watchPaths": z.union([z.array(z.string()), z.null()]).optional() }),
-    annotations: {
-      title: "Application SaveGiteaProvider",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-saveDockerProvider",
-    description: "Save Docker provider (application). Requires: dockerImage, applicationId, username, password, registryUrl. [POST /application.saveDockerProvider]",
-    tag: "application",
-    method: "POST",
-    path: "/application.saveDockerProvider",
-    schema: z.object({ "dockerImage": z.union([z.string(), z.null()]), "applicationId": z.string(), "username": z.union([z.string(), z.null()]), "password": z.union([z.string(), z.null()]), "registryUrl": z.union([z.string(), z.null()]) }),
-    annotations: {
-      title: "Application SaveDockerProvider",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-saveGitProvider",
-    description: "Save git provider (application). Requires: applicationId, customGitBuildPath, customGitUrl, watchPaths, customGitBranch. [POST /application.saveGitProvider]",
-    tag: "application",
-    method: "POST",
-    path: "/application.saveGitProvider",
-    schema: z.object({ "applicationId": z.string(), "customGitBuildPath": z.union([z.string(), z.null()]), "customGitUrl": z.union([z.string(), z.null()]), "watchPaths": z.union([z.array(z.string()), z.null()]), "enableSubmodules": z.boolean().optional(), "customGitBranch": z.string().regex(new RegExp("^[a-zA-Z0-9._\\-/#]+$")).min(1), "customGitSSHKeyId": z.union([z.string(), z.null()]).optional() }),
-    annotations: {
-      title: "Application SaveGitProvider",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-disconnectGitProvider",
-    description: "Disconnect git provider (application). Requires: applicationId. [POST /application.disconnectGitProvider]",
-    tag: "application",
-    method: "POST",
-    path: "/application.disconnectGitProvider",
-    schema: z.object({ "applicationId": z.string().min(1) }),
-    annotations: {
-      title: "Application DisconnectGitProvider",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-markRunning",
-    description: "Mark running (application). Requires: applicationId. [POST /application.markRunning]",
-    tag: "application",
-    method: "POST",
-    path: "/application.markRunning",
-    schema: z.object({ "applicationId": z.string().min(1) }),
-    annotations: {
-      title: "Application MarkRunning",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-update",
-    description: "Update an application. Requires: applicationId. [POST /application.update]",
-    tag: "application",
-    method: "POST",
-    path: "/application.update",
-    schema: z.object({ "applicationId": z.string().min(1), "name": z.string().min(1).optional(), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63).optional(), "description": z.union([z.string(), z.null()]).optional(), "env": z.union([z.string(), z.null()]).optional(), "previewEnv": z.union([z.string(), z.null()]).optional(), "watchPaths": z.union([z.array(z.string()), z.null()]).optional(), "previewBuildArgs": z.union([z.string(), z.null()]).optional(), "previewBuildSecrets": z.union([z.string(), z.null()]).optional(), "previewLabels": z.union([z.array(z.string()), z.null()]).optional(), "previewWildcard": z.union([z.string(), z.null()]).optional(), "previewPort": z.union([z.number(), z.null()]).optional(), "previewHttps": z.boolean().optional(), "previewPath": z.union([z.string(), z.null()]).optional(), "previewCertificateType": z.enum(["letsencrypt","none","custom"]).optional(), "previewCustomCertResolver": z.union([z.string(), z.null()]).optional(), "previewLimit": z.union([z.number(), z.null()]).optional(), "isPreviewDeploymentsActive": z.union([z.boolean(), z.null()]).optional(), "previewRequireCollaboratorPermissions": z.union([z.boolean(), z.null()]).optional(), "rollbackActive": z.union([z.boolean(), z.null()]).optional(), "buildArgs": z.union([z.string(), z.null()]).optional(), "buildSecrets": z.union([z.string(), z.null()]).optional(), "memoryReservation": z.union([z.string(), z.null()]).optional(), "memoryLimit": z.union([z.string(), z.null()]).optional(), "cpuReservation": z.union([z.string(), z.null()]).optional(), "cpuLimit": z.union([z.string(), z.null()]).optional(), "shmSize": z.union([z.string().regex(new RegExp("^[1-9]\\d*$")), z.null()]).optional(), "title": z.union([z.string(), z.null()]).optional(), "enabled": z.union([z.boolean(), z.null()]).optional(), "subtitle": z.union([z.string(), z.null()]).optional(), "command": z.union([z.string(), z.null()]).optional(), "args": z.union([z.array(z.string()), z.null()]).optional(), "icon": z.union([z.union([z.string().max(2097152), z.null()]), z.null()]).optional(), "refreshToken": z.union([z.string(), z.null()]).optional(), "sourceType": z.enum(["github","docker","git","gitlab","bitbucket","gitea","drop"]).optional(), "cleanCache": z.union([z.boolean(), z.null()]).optional(), "repository": z.union([z.string(), z.null()]).optional(), "owner": z.union([z.string(), z.null()]).optional(), "branch": z.union([z.string(), z.null()]).optional(), "buildPath": z.union([z.string(), z.null()]).optional(), "triggerType": z.union([z.enum(["push","tag"]), z.null()]).optional(), "autoDeploy": z.union([z.boolean(), z.null()]).optional(), "gitlabProjectId": z.union([z.number(), z.null()]).optional(), "gitlabRepository": z.union([z.string(), z.null()]).optional(), "gitlabOwner": z.union([z.string(), z.null()]).optional(), "gitlabBranch": z.union([z.string(), z.null()]).optional(), "gitlabBuildPath": z.union([z.string(), z.null()]).optional(), "gitlabPathNamespace": z.union([z.string(), z.null()]).optional(), "giteaRepository": z.union([z.string(), z.null()]).optional(), "giteaOwner": z.union([z.string(), z.null()]).optional(), "giteaBranch": z.union([z.string(), z.null()]).optional(), "giteaBuildPath": z.union([z.string(), z.null()]).optional(), "bitbucketRepository": z.union([z.string(), z.null()]).optional(), "bitbucketRepositorySlug": z.union([z.string(), z.null()]).optional(), "bitbucketOwner": z.union([z.string(), z.null()]).optional(), "bitbucketBranch": z.union([z.string(), z.null()]).optional(), "bitbucketBuildPath": z.union([z.string(), z.null()]).optional(), "username": z.union([z.string(), z.null()]).optional(), "password": z.union([z.string(), z.null()]).optional(), "dockerImage": z.union([z.string(), z.null()]).optional(), "registryUrl": z.union([z.string(), z.null()]).optional(), "customGitUrl": z.union([z.string(), z.null()]).optional(), "customGitBranch": z.union([z.string(), z.null()]).optional(), "customGitBuildPath": z.union([z.string(), z.null()]).optional(), "customGitSSHKeyId": z.union([z.string(), z.null()]).optional(), "enableSubmodules": z.boolean().optional(), "dockerfile": z.union([z.string(), z.null()]).optional(), "dockerContextPath": z.union([z.string(), z.null()]).optional(), "dockerBuildStage": z.union([z.union([z.string().regex(new RegExp("^([a-zA-Z0-9][a-zA-Z0-9._-]*)?$")), z.null()]), z.null()]).optional(), "dropBuildPath": z.union([z.string(), z.null()]).optional(), "healthCheckSwarm": z.union([z.union([z.object({ "Test": z.array(z.string()).optional(), "Interval": z.number().optional(), "Timeout": z.number().optional(), "StartPeriod": z.number().optional(), "Retries": z.number().optional() }).strict(), z.null()]), z.null()]).optional(), "restartPolicySwarm": z.union([z.union([z.object({ "Condition": z.string().optional(), "Delay": z.number().optional(), "MaxAttempts": z.number().optional(), "Window": z.number().optional() }).strict(), z.null()]), z.null()]).optional(), "placementSwarm": z.union([z.union([z.object({ "Constraints": z.array(z.string()).optional(), "Preferences": z.array(z.object({ "Spread": z.object({ "SpreadDescriptor": z.string() }) }).strict()).optional(), "MaxReplicas": z.number().optional(), "Platforms": z.array(z.object({ "Architecture": z.string(), "OS": z.string() }).strict()).optional() }).strict(), z.null()]), z.null()]).optional(), "updateConfigSwarm": z.union([z.union([z.object({ "Parallelism": z.number(), "Delay": z.number().optional(), "FailureAction": z.string().optional(), "Monitor": z.number().optional(), "MaxFailureRatio": z.number().optional(), "Order": z.string() }).strict(), z.null()]), z.null()]).optional(), "rollbackConfigSwarm": z.union([z.union([z.object({ "Parallelism": z.number(), "Delay": z.number().optional(), "FailureAction": z.string().optional(), "Monitor": z.number().optional(), "MaxFailureRatio": z.number().optional(), "Order": z.string() }).strict(), z.null()]), z.null()]).optional(), "modeSwarm": z.union([z.union([z.object({ "Replicated": z.object({ "Replicas": z.number().optional() }).strict().optional(), "Global": z.object({}).optional(), "ReplicatedJob": z.object({ "MaxConcurrent": z.number().optional(), "TotalCompletions": z.number().optional() }).strict().optional(), "GlobalJob": z.object({}).optional() }).strict(), z.null()]), z.null()]).optional(), "labelsSwarm": z.union([z.union([z.record(z.string()), z.null()]), z.null()]).optional(), "networkSwarm": z.union([z.union([z.array(z.object({ "Target": z.string().optional(), "Aliases": z.array(z.string()).optional(), "DriverOpts": z.record(z.string()).optional() }).strict()), z.null()]), z.null()]).optional(), "stopGracePeriodSwarm": z.union([z.number(), z.null()]).optional(), "endpointSpecSwarm": z.union([z.union([z.object({ "Mode": z.string().optional(), "Ports": z.array(z.object({ "Protocol": z.string().optional(), "TargetPort": z.number().optional(), "PublishedPort": z.number().optional(), "PublishMode": z.string().optional() }).strict()).optional() }).strict(), z.null()]), z.null()]).optional(), "logDriverSwarm": z.union([z.union([z.object({ "Name": z.string().optional(), "Options": z.record(z.string()).optional() }).strict(), z.null()]), z.null()]).optional(), "ulimitsSwarm": z.union([z.union([z.array(z.object({ "Name": z.string().min(1), "Soft": z.number().int().gte(-1).lte(9007199254740991), "Hard": z.number().int().gte(-1).lte(9007199254740991) }).strict()), z.null()]), z.null()]).optional(), "replicas": z.number().optional(), "applicationStatus": z.enum(["idle","running","done","error"]).optional(), "buildType": z.enum(["dockerfile","heroku_buildpacks","paketo_buildpacks","nixpacks","static","railpack"]).optional(), "railpackVersion": z.union([z.union([z.string().regex(new RegExp("^([a-zA-Z0-9][a-zA-Z0-9._-]*)?$")), z.null()]), z.null()]).optional(), "herokuVersion": z.union([z.union([z.string().regex(new RegExp("^([a-zA-Z0-9][a-zA-Z0-9._-]*)?$")), z.null()]), z.null()]).optional(), "publishDirectory": z.union([z.string(), z.null()]).optional(), "isStaticSpa": z.union([z.boolean(), z.null()]).optional(), "createEnvFile": z.boolean().optional(), "createdAt": z.string().optional(), "registryId": z.union([z.string(), z.null()]).optional(), "rollbackRegistryId": z.union([z.string(), z.null()]).optional(), "githubId": z.union([z.string(), z.null()]).optional(), "gitlabId": z.union([z.string(), z.null()]).optional(), "giteaId": z.union([z.string(), z.null()]).optional(), "bitbucketId": z.union([z.string(), z.null()]).optional(), "buildServerId": z.union([z.string(), z.null()]).optional(), "buildRegistryId": z.union([z.string(), z.null()]).optional(), "networkIds": z.union([z.array(z.string()), z.null()]).optional(), "detachDokployNetwork": z.boolean().optional() }),
-    annotations: {
-      title: "Application Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-refreshToken",
-    description: "Refresh token (application). Requires: applicationId. [POST /application.refreshToken]",
-    tag: "application",
-    method: "POST",
-    path: "/application.refreshToken",
-    schema: z.object({ "applicationId": z.string().min(1) }),
-    annotations: {
-      title: "Application RefreshToken",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-deploy",
-    description: "Queue a deployment of an application. Returns before the build finishes; use deployment-all to check its status. Requires: applicationId. [POST /application.deploy]",
-    tag: "application",
-    method: "POST",
-    path: "/application.deploy",
-    schema: z.object({ "applicationId": z.string().min(1), "title": z.string().optional(), "description": z.string().optional() }),
-    annotations: {
-      title: "Application Deploy",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-cleanQueues",
-    description: "Clean queues (application). Requires: applicationId. [POST /application.cleanQueues]",
-    tag: "application",
-    method: "POST",
-    path: "/application.cleanQueues",
-    schema: z.object({ "applicationId": z.string().min(1) }),
-    annotations: {
-      title: "Application CleanQueues",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-clearDeployments",
-    description: "Clear deployments (application). Requires: applicationId. [POST /application.clearDeployments]",
-    tag: "application",
-    method: "POST",
-    path: "/application.clearDeployments",
-    schema: z.object({ "applicationId": z.string().min(1) }),
-    annotations: {
-      title: "Application ClearDeployments",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-killBuild",
-    description: "Kill build (application). Requires: applicationId. [POST /application.killBuild]",
-    tag: "application",
-    method: "POST",
-    path: "/application.killBuild",
-    schema: z.object({ "applicationId": z.string().min(1) }),
-    annotations: {
-      title: "Application KillBuild",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-highAvailabilityStatus",
-    description: "High availability status (application). Requires: applicationId. [GET /application.highAvailabilityStatus]",
-    tag: "application",
-    method: "GET",
-    path: "/application.highAvailabilityStatus",
-    schema: z.object({ "applicationId": z.string().min(1), "workersOnly": z.boolean().optional() }),
-    annotations: {
-      title: "Application HighAvailabilityStatus",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-highAvailabilityReplicas",
-    description: "High availability replicas (application). Requires: applicationId. [GET /application.highAvailabilityReplicas]",
-    tag: "application",
-    method: "GET",
-    path: "/application.highAvailabilityReplicas",
-    schema: z.object({ "applicationId": z.string().min(1) }),
-    annotations: {
-      title: "Application HighAvailabilityReplicas",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-setHighAvailability",
-    description: "Set high availability (application). Requires: applicationId, enabled. [POST /application.setHighAvailability]",
-    tag: "application",
-    method: "POST",
-    path: "/application.setHighAvailability",
-    schema: z.object({ "applicationId": z.string().min(1), "enabled": z.boolean(), "workersOnly": z.boolean().default(false) }),
-    annotations: {
-      title: "Application SetHighAvailability",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-rebalanceHighAvailability",
-    description: "Rebalance high availability (application). Requires: applicationId. [POST /application.rebalanceHighAvailability]",
-    tag: "application",
-    method: "POST",
-    path: "/application.rebalanceHighAvailability",
-    schema: z.object({ "applicationId": z.string().min(1) }),
-    annotations: {
-      title: "Application RebalanceHighAvailability",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-readTraefikConfig",
-    description: "Read Traefik config (application). Requires: applicationId. [GET /application.readTraefikConfig]",
-    tag: "application",
-    method: "GET",
-    path: "/application.readTraefikConfig",
-    schema: z.object({ "applicationId": z.string().min(1) }),
-    annotations: {
-      title: "Application ReadTraefikConfig",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-dropDeployment",
-    description: "Deploy an application from an uploaded zip archive (drag-and-drop deployment). Requires: applicationId, zip. [POST /application.dropDeployment]",
-    tag: "application",
-    method: "POST",
-    path: "/application.dropDeployment",
-    schema: z.object({ "applicationId": z.string(), "zip": z.string().base64(), "dropBuildPath": z.string().optional() }),
-    binaryFields: ["zip"],
-    annotations: {
-      title: "Application DropDeployment",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-updateTraefikConfig",
-    description: "Update Traefik config (application). Requires: applicationId, traefikConfig. [POST /application.updateTraefikConfig]",
-    tag: "application",
-    method: "POST",
-    path: "/application.updateTraefikConfig",
-    schema: z.object({ "applicationId": z.string(), "traefikConfig": z.string() }),
-    annotations: {
-      title: "Application UpdateTraefikConfig",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-readAppMonitoring",
-    description: "Read app monitoring (application). Requires: appName. [GET /application.readAppMonitoring]",
-    tag: "application",
-    method: "GET",
-    path: "/application.readAppMonitoring",
-    schema: z.object({ "appName": z.string().min(1), "serviceId": z.string().optional() }),
-    annotations: {
-      title: "Application ReadAppMonitoring",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-move",
-    description: "Move an application to another environment. Requires: applicationId, targetEnvironmentId. [POST /application.move]",
-    tag: "application",
-    method: "POST",
-    path: "/application.move",
-    schema: z.object({ "applicationId": z.string(), "targetEnvironmentId": z.string() }),
-    annotations: {
-      title: "Application Move",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-cancelDeployment",
-    description: "Cancel deployment (application). Requires: applicationId. [POST /application.cancelDeployment]",
-    tag: "application",
-    method: "POST",
-    path: "/application.cancelDeployment",
-    schema: z.object({ "applicationId": z.string().min(1) }),
-    annotations: {
-      title: "Application CancelDeployment",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-search",
-    description: "Search applications. [GET /application.search]",
-    tag: "application",
-    method: "GET",
-    path: "/application.search",
-    schema: z.object({ "q": z.string().optional(), "name": z.string().optional(), "appName": z.string().optional(), "description": z.string().optional(), "repository": z.string().optional(), "owner": z.string().optional(), "dockerImage": z.string().optional(), "projectId": z.string().optional(), "environmentId": z.string().optional(), "limit": z.number().gte(1).lte(100).default(20), "offset": z.number().gte(0).default(0) }),
-    annotations: {
-      title: "Application Search",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "application-readLogs",
-    description: "Read the logs of an application. Requires: applicationId. [GET /application.readLogs]",
-    tag: "application",
-    method: "GET",
-    path: "/application.readLogs",
-    schema: z.object({ "applicationId": z.string().min(1), "tail": z.number().int().gte(1).lte(10000).default(100), "since": z.string().regex(new RegExp("^(all|\\d+[smhd])$")).default("all"), "search": z.string().regex(new RegExp("^[a-zA-Z0-9 ._-]{0,500}$")).optional() }),
-    annotations: {
-      title: "Application ReadLogs",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "backup-create",
-    description: "Create a backup configuration. Requires: schedule, prefix, destinationId, database, databaseType. [POST /backup.create]",
-    tag: "backup",
-    method: "POST",
-    path: "/backup.create",
-    schema: z.object({ "schedule": z.string(), "enabled": z.union([z.boolean(), z.null()]).optional(), "prefix": z.string().min(1), "customName": z.union([z.string().regex(new RegExp("^([a-zA-Z0-9][a-zA-Z0-9._-]*)?$")).max(100), z.null()]).optional(), "destinationId": z.string(), "keepLatestCount": z.union([z.number(), z.null()]).optional(), "database": z.string().min(1), "mariadbId": z.union([z.string(), z.null()]).optional(), "mysqlId": z.union([z.string(), z.null()]).optional(), "postgresId": z.union([z.string(), z.null()]).optional(), "mongoId": z.union([z.string(), z.null()]).optional(), "libsqlId": z.union([z.string(), z.null()]).optional(), "databaseType": z.enum(["postgres","mariadb","mysql","mongo","web-server","libsql"]), "userId": z.union([z.string(), z.null()]).optional(), "backupType": z.enum(["database","compose"]).optional(), "composeId": z.union([z.string(), z.null()]).optional(), "serviceName": z.union([z.string(), z.null()]).optional(), "includeEncryptionKey": z.boolean().optional(), "metadata": z.union([z.any(), z.null()]).optional() }),
-    annotations: {
-      title: "Backup Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "backup-one",
-    description: "Get a backup configuration by ID. Requires: backupId. [GET /backup.one]",
-    tag: "backup",
-    method: "GET",
-    path: "/backup.one",
-    schema: z.object({ "backupId": z.string().min(1) }),
-    annotations: {
-      title: "Backup One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "backup-update",
-    description: "Update a backup configuration. Requires: schedule, enabled, prefix, backupId, destinationId, database, keepLatestCount, serviceName, metadata, databaseType. [POST /backup.update]",
-    tag: "backup",
-    method: "POST",
-    path: "/backup.update",
-    schema: z.object({ "schedule": z.string(), "enabled": z.union([z.boolean(), z.null()]), "prefix": z.string().min(1), "backupId": z.string(), "destinationId": z.string(), "database": z.string().min(1), "keepLatestCount": z.union([z.number(), z.null()]), "serviceName": z.union([z.string(), z.null()]), "metadata": z.union([z.any(), z.null()]), "databaseType": z.enum(["postgres","mariadb","mysql","mongo","web-server","libsql"]), "includeEncryptionKey": z.boolean().optional(), "customName": z.string().regex(new RegExp("^([a-zA-Z0-9][a-zA-Z0-9._-]*)?$")).max(100).optional() }),
-    annotations: {
-      title: "Backup Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "backup-remove",
-    description: "Delete a backup configuration. Requires: backupId. [POST /backup.remove]",
-    tag: "backup",
-    method: "POST",
-    path: "/backup.remove",
-    schema: z.object({ "backupId": z.string() }),
-    annotations: {
-      title: "Backup Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "backup-manualBackupPostgres",
-    description: "Manual backup PostgreSQL (backup configuration). Requires: backupId. [POST /backup.manualBackupPostgres]",
-    tag: "backup",
-    method: "POST",
-    path: "/backup.manualBackupPostgres",
-    schema: z.object({ "backupId": z.string().min(1) }),
-    annotations: {
-      title: "Backup ManualBackupPostgres",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "backup-manualBackupMySql",
-    description: "Manual backup my sql (backup configuration). Requires: backupId. [POST /backup.manualBackupMySql]",
-    tag: "backup",
-    method: "POST",
-    path: "/backup.manualBackupMySql",
-    schema: z.object({ "backupId": z.string().min(1) }),
-    annotations: {
-      title: "Backup ManualBackupMySql",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "backup-manualBackupMariadb",
-    description: "Manual backup MariaDB (backup configuration). Requires: backupId. [POST /backup.manualBackupMariadb]",
-    tag: "backup",
-    method: "POST",
-    path: "/backup.manualBackupMariadb",
-    schema: z.object({ "backupId": z.string().min(1) }),
-    annotations: {
-      title: "Backup ManualBackupMariadb",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "backup-manualBackupCompose",
-    description: "Manual backup compose (backup configuration). Requires: backupId. [POST /backup.manualBackupCompose]",
-    tag: "backup",
-    method: "POST",
-    path: "/backup.manualBackupCompose",
-    schema: z.object({ "backupId": z.string().min(1) }),
-    annotations: {
-      title: "Backup ManualBackupCompose",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "backup-manualBackupMongo",
-    description: "Manual backup MongoDB (backup configuration). Requires: backupId. [POST /backup.manualBackupMongo]",
-    tag: "backup",
-    method: "POST",
-    path: "/backup.manualBackupMongo",
-    schema: z.object({ "backupId": z.string().min(1) }),
-    annotations: {
-      title: "Backup ManualBackupMongo",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "backup-manualBackupLibsql",
-    description: "Manual backup libSQL (backup configuration). Requires: backupId. [POST /backup.manualBackupLibsql]",
-    tag: "backup",
-    method: "POST",
-    path: "/backup.manualBackupLibsql",
-    schema: z.object({ "backupId": z.string().min(1) }),
-    annotations: {
-      title: "Backup ManualBackupLibsql",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "backup-manualBackupWebServer",
-    description: "Manual backup web server (backup configuration). Requires: backupId. [POST /backup.manualBackupWebServer]",
-    tag: "backup",
-    method: "POST",
-    path: "/backup.manualBackupWebServer",
-    schema: z.object({ "backupId": z.string().min(1) }),
-    annotations: {
-      title: "Backup ManualBackupWebServer",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "backup-listBackupFiles",
-    description: "List backup files (backup configuration). Requires: destinationId, search. [GET /backup.listBackupFiles]",
-    tag: "backup",
-    method: "GET",
-    path: "/backup.listBackupFiles",
-    schema: z.object({ "destinationId": z.string(), "search": z.string(), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Backup ListBackupFiles",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "backup-listBackupFilesByBackupId",
-    description: "List backup files by backup ID (backup configuration). Requires: backupId. [GET /backup.listBackupFilesByBackupId]",
-    tag: "backup",
-    method: "GET",
-    path: "/backup.listBackupFilesByBackupId",
-    schema: z.object({ "backupId": z.string() }),
-    annotations: {
-      title: "Backup ListBackupFilesByBackupId",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "backup-getDownloadUrl",
-    description: "Get download URL (backup configuration). Requires: backupId, fileName. [POST /backup.getDownloadUrl]",
-    tag: "backup",
-    method: "POST",
-    path: "/backup.getDownloadUrl",
-    schema: z.object({ "backupId": z.string(), "fileName": z.string().min(1) }),
-    annotations: {
-      title: "Backup GetDownloadUrl",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "bitbucket-create",
-    description: "Create a Bitbucket provider. Requires: authId, name. [POST /bitbucket.create]",
-    tag: "bitbucket",
-    method: "POST",
-    path: "/bitbucket.create",
-    schema: z.object({ "bitbucketId": z.string().optional(), "bitbucketUsername": z.string().optional(), "bitbucketEmail": z.string().email().regex(new RegExp("^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$")).optional(), "appPassword": z.string().optional(), "apiToken": z.string().optional(), "bitbucketWorkspaceName": z.string().optional(), "gitProviderId": z.string().optional(), "authId": z.string().min(1), "name": z.string().min(1) }),
-    annotations: {
-      title: "Bitbucket Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "bitbucket-one",
-    description: "Get a Bitbucket provider by ID. Requires: bitbucketId. [GET /bitbucket.one]",
-    tag: "bitbucket",
-    method: "GET",
-    path: "/bitbucket.one",
-    schema: z.object({ "bitbucketId": z.string().min(1) }),
-    annotations: {
-      title: "Bitbucket One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "bitbucket-bitbucketProviders",
-    description: "Bitbucket providers (Bitbucket provider). [GET /bitbucket.bitbucketProviders]",
-    tag: "bitbucket",
-    method: "GET",
-    path: "/bitbucket.bitbucketProviders",
-    schema: z.object({}),
-    annotations: {
-      title: "Bitbucket BitbucketProviders",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "bitbucket-getBitbucketRepositories",
-    description: "Get Bitbucket repositories (Bitbucket provider). Requires: bitbucketId. [GET /bitbucket.getBitbucketRepositories]",
-    tag: "bitbucket",
-    method: "GET",
-    path: "/bitbucket.getBitbucketRepositories",
-    schema: z.object({ "bitbucketId": z.string().min(1) }),
-    annotations: {
-      title: "Bitbucket GetBitbucketRepositories",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "bitbucket-getBitbucketBranches",
-    description: "Get Bitbucket branches (Bitbucket provider). Requires: owner, repo. [GET /bitbucket.getBitbucketBranches]",
-    tag: "bitbucket",
-    method: "GET",
-    path: "/bitbucket.getBitbucketBranches",
-    schema: z.object({ "owner": z.string(), "repo": z.string(), "bitbucketId": z.string().optional() }),
-    annotations: {
-      title: "Bitbucket GetBitbucketBranches",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "bitbucket-testConnection",
-    description: "Test the connection to a Bitbucket provider. Requires: bitbucketId. [POST /bitbucket.testConnection]",
-    tag: "bitbucket",
-    method: "POST",
-    path: "/bitbucket.testConnection",
-    schema: z.object({ "bitbucketId": z.string().min(1), "bitbucketUsername": z.string().optional(), "bitbucketEmail": z.string().email().regex(new RegExp("^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$")).optional(), "workspaceName": z.string().optional(), "apiToken": z.string().optional(), "appPassword": z.string().optional() }),
-    annotations: {
-      title: "Bitbucket TestConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "bitbucket-update",
-    description: "Update a Bitbucket provider. Requires: bitbucketId, gitProviderId, name. [POST /bitbucket.update]",
-    tag: "bitbucket",
-    method: "POST",
-    path: "/bitbucket.update",
-    schema: z.object({ "bitbucketId": z.string().min(1), "bitbucketUsername": z.string().optional(), "bitbucketEmail": z.string().email().regex(new RegExp("^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$")).optional(), "appPassword": z.string().optional(), "apiToken": z.string().optional(), "bitbucketWorkspaceName": z.string().optional(), "gitProviderId": z.string(), "name": z.string().min(1), "organizationId": z.string().optional() }),
-    annotations: {
-      title: "Bitbucket Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "network-all",
-    description: "List Docker networks. [GET /network.all]",
-    tag: "network",
-    method: "GET",
-    path: "/network.all",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Network All",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "network-one",
-    description: "Get a Docker network by ID. Requires: networkId. [GET /network.one]",
-    tag: "network",
-    method: "GET",
-    path: "/network.one",
-    schema: z.object({ "networkId": z.string().min(1) }),
-    annotations: {
-      title: "Network One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "network-create",
-    description: "Create a Docker network. Requires: name. [POST /network.create]",
-    tag: "network",
-    method: "POST",
-    path: "/network.create",
-    schema: z.object({ "name": z.string().min(1), "driver": z.enum(["bridge","overlay"]).optional(), "internal": z.boolean().optional(), "attachable": z.boolean().optional(), "enableIPv4": z.boolean().optional(), "enableIPv6": z.boolean().optional(), "mtu": z.union([z.union([z.number().int().gte(68).lte(65535), z.null()]), z.null()]).optional(), "ipam": z.union([z.object({ "driver": z.string().optional(), "config": z.array(z.object({ "subnet": z.string().optional(), "gateway": z.string().optional(), "ipRange": z.string().optional() })).optional() }), z.null()]).optional(), "serverId": z.union([z.string(), z.null()]).optional() }),
-    annotations: {
-      title: "Network Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "network-networksToSync",
-    description: "Networks to sync (Docker network). [GET /network.networksToSync]",
-    tag: "network",
-    method: "GET",
-    path: "/network.networksToSync",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Network NetworksToSync",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "network-import",
-    description: "Import (Docker network). Requires: names. [POST /network.import]",
-    tag: "network",
-    method: "POST",
-    path: "/network.import",
-    schema: z.object({ "serverId": z.string().optional(), "names": z.array(z.string().min(1)).min(1) }),
-    annotations: {
-      title: "Network Import",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "network-inspect",
-    description: "Inspect (Docker network). Requires: networkId. [GET /network.inspect]",
-    tag: "network",
-    method: "GET",
-    path: "/network.inspect",
-    schema: z.object({ "networkId": z.string().min(1) }),
-    annotations: {
-      title: "Network Inspect",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "network-recreate",
-    description: "Recreate (Docker network). Requires: networkId. [POST /network.recreate]",
-    tag: "network",
-    method: "POST",
-    path: "/network.recreate",
-    schema: z.object({ "networkId": z.string().min(1) }),
-    annotations: {
-      title: "Network Recreate",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "network-resync",
-    description: "Resync (Docker network). Requires: networkId. [POST /network.resync]",
-    tag: "network",
-    method: "POST",
-    path: "/network.resync",
-    schema: z.object({ "networkId": z.string().min(1) }),
-    annotations: {
-      title: "Network Resync",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "network-remove",
-    description: "Delete a Docker network. Requires: networkId. [POST /network.remove]",
-    tag: "network",
-    method: "POST",
-    path: "/network.remove",
-    schema: z.object({ "networkId": z.string().min(1) }),
-    annotations: {
-      title: "Network Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "certificates-create",
-    description: "Create a certificate. Requires: name, certificateData, privateKey, organizationId. [POST /certificates.create]",
-    tag: "certificates",
-    method: "POST",
-    path: "/certificates.create",
-    schema: z.object({ "certificateId": z.string().optional(), "name": z.string().min(1), "certificateData": z.string().min(1), "privateKey": z.string().min(1), "autoRenew": z.union([z.boolean(), z.null()]).optional(), "organizationId": z.string(), "serverId": z.union([z.string(), z.null()]).optional() }),
-    annotations: {
-      title: "Certificates Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "certificates-one",
-    description: "Get a certificate by ID. Requires: certificateId. [GET /certificates.one]",
-    tag: "certificates",
-    method: "GET",
-    path: "/certificates.one",
-    schema: z.object({ "certificateId": z.string().min(1) }),
-    annotations: {
-      title: "Certificates One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "certificates-remove",
-    description: "Delete a certificate. Requires: certificateId. [POST /certificates.remove]",
-    tag: "certificates",
-    method: "POST",
-    path: "/certificates.remove",
-    schema: z.object({ "certificateId": z.string().min(1) }),
-    annotations: {
-      title: "Certificates Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "certificates-all",
-    description: "List certificates. [GET /certificates.all]",
-    tag: "certificates",
-    method: "GET",
-    path: "/certificates.all",
-    schema: z.object({}),
-    annotations: {
-      title: "Certificates All",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "certificates-update",
-    description: "Update a certificate. Requires: certificateId. [POST /certificates.update]",
-    tag: "certificates",
-    method: "POST",
-    path: "/certificates.update",
-    schema: z.object({ "certificateId": z.string().min(1), "name": z.string().min(1).optional(), "certificateData": z.string().min(1).optional(), "privateKey": z.string().min(1).optional() }),
-    annotations: {
-      title: "Certificates Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "cluster-getNodes",
-    description: "Get nodes (cluster). [GET /cluster.getNodes]",
-    tag: "cluster",
-    method: "GET",
-    path: "/cluster.getNodes",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Cluster GetNodes",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "cluster-removeWorker",
-    description: "Remove worker (cluster). Requires: nodeId. [POST /cluster.removeWorker]",
-    tag: "cluster",
-    method: "POST",
-    path: "/cluster.removeWorker",
-    schema: z.object({ "nodeId": z.string(), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Cluster RemoveWorker",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "cluster-addWorker",
-    description: "Add worker (cluster). [GET /cluster.addWorker]",
-    tag: "cluster",
-    method: "GET",
-    path: "/cluster.addWorker",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Cluster AddWorker",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "cluster-addManager",
-    description: "Add manager (cluster). [GET /cluster.addManager]",
-    tag: "cluster",
-    method: "GET",
-    path: "/cluster.addManager",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Cluster AddManager",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-create",
-    description: "Create a Docker Compose service. Requires: name, environmentId. [POST /compose.create]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.create",
-    schema: z.object({ "name": z.string().min(1), "description": z.union([z.string(), z.null()]).optional(), "environmentId": z.string(), "composeType": z.enum(["docker-compose","stack"]).optional(), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63).optional(), "serverId": z.union([z.string(), z.null()]).optional(), "composeFile": z.string().optional(), "sourceType": z.enum(["git","github","gitlab","bitbucket","gitea","raw"]).optional() }),
-    annotations: {
-      title: "Compose Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-one",
-    description: "Get a Docker Compose service by ID. Requires: composeId. [GET /compose.one]",
-    tag: "compose",
-    method: "GET",
-    path: "/compose.one",
-    schema: z.object({ "composeId": z.string().min(1) }),
-    annotations: {
-      title: "Compose One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-update",
-    description: "Update a Docker Compose service. Requires: composeId. [POST /compose.update]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.update",
-    schema: z.object({ "composeId": z.string(), "name": z.string().min(1).optional(), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63).optional(), "description": z.union([z.string(), z.null()]).optional(), "env": z.union([z.string(), z.null()]).optional(), "composeFile": z.string().optional(), "refreshToken": z.union([z.string(), z.null()]).optional(), "sourceType": z.enum(["git","github","gitlab","bitbucket","gitea","raw"]).optional(), "composeType": z.enum(["docker-compose","stack"]).optional(), "repository": z.union([z.string(), z.null()]).optional(), "owner": z.union([z.string(), z.null()]).optional(), "branch": z.union([z.union([z.string().regex(new RegExp("^[a-zA-Z0-9._\\-/#]+$")).min(1), z.null()]), z.null()]).optional(), "autoDeploy": z.union([z.boolean(), z.null()]).optional(), "gitlabProjectId": z.union([z.number(), z.null()]).optional(), "gitlabRepository": z.union([z.string(), z.null()]).optional(), "gitlabOwner": z.union([z.string(), z.null()]).optional(), "gitlabBranch": z.union([z.union([z.string().regex(new RegExp("^[a-zA-Z0-9._\\-/#]+$")).min(1), z.null()]), z.null()]).optional(), "gitlabPathNamespace": z.union([z.string(), z.null()]).optional(), "bitbucketRepository": z.union([z.string(), z.null()]).optional(), "bitbucketRepositorySlug": z.union([z.string(), z.null()]).optional(), "bitbucketOwner": z.union([z.string(), z.null()]).optional(), "bitbucketBranch": z.union([z.union([z.string().regex(new RegExp("^[a-zA-Z0-9._\\-/#]+$")).min(1), z.null()]), z.null()]).optional(), "giteaRepository": z.union([z.string(), z.null()]).optional(), "giteaOwner": z.union([z.string(), z.null()]).optional(), "giteaBranch": z.union([z.union([z.string().regex(new RegExp("^[a-zA-Z0-9._\\-/#]+$")).min(1), z.null()]), z.null()]).optional(), "customGitUrl": z.union([z.string(), z.null()]).optional(), "customGitBranch": z.union([z.union([z.string().regex(new RegExp("^[a-zA-Z0-9._\\-/#]+$")).min(1), z.null()]), z.null()]).optional(), "customGitSSHKeyId": z.union([z.string(), z.null()]).optional(), "command": z.string().optional(), "createEnvFile": z.boolean().optional(), "enableSubmodules": z.boolean().optional(), "composePath": z.string().regex(new RegExp("^[a-zA-Z0-9._@+][a-zA-Z0-9._@+/-]*$")).min(1).optional(), "suffix": z.string().optional(), "randomize": z.boolean().optional(), "isolatedDeployment": z.boolean().optional(), "isolatedDeploymentsVolume": z.boolean().optional(), "pullImages": z.boolean().optional(), "triggerType": z.union([z.enum(["push","tag"]), z.null()]).optional(), "composeStatus": z.enum(["idle","running","done","error"]).optional(), "icon": z.union([z.union([z.string().max(2097152), z.null()]), z.null()]).optional(), "createdAt": z.string().optional(), "watchPaths": z.union([z.array(z.string()), z.null()]).optional(), "githubId": z.union([z.string(), z.null()]).optional(), "gitlabId": z.union([z.string(), z.null()]).optional(), "bitbucketId": z.union([z.string(), z.null()]).optional(), "giteaId": z.union([z.string(), z.null()]).optional(), "serviceNetworks": z.union([z.array(z.object({ "serviceName": z.string(), "networkIds": z.array(z.string()), "detachDokployNetwork": z.boolean(), "attachDokployNetwork": z.boolean().optional() })), z.null()]).optional() }),
-    annotations: {
-      title: "Compose Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-saveEnvironment",
-    description: "Replace the environment variables of a Docker Compose service. Overwrites the whole block, so send the complete set of variables. Requires: composeId, env. [POST /compose.saveEnvironment]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.saveEnvironment",
-    schema: z.object({ "composeId": z.string(), "env": z.union([z.string(), z.null()]), "createEnvFile": z.boolean().optional() }),
-    annotations: {
-      title: "Compose SaveEnvironment",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-delete",
-    description: "Delete a Docker Compose service. Requires: composeId. [POST /compose.delete]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.delete",
-    schema: z.object({ "composeId": z.string().min(1), "deleteVolumes": z.boolean().default(false) }),
-    annotations: {
-      title: "Compose Delete",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-cleanQueues",
-    description: "Clean queues (Docker Compose service). Requires: composeId. [POST /compose.cleanQueues]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.cleanQueues",
-    schema: z.object({ "composeId": z.string().min(1) }),
-    annotations: {
-      title: "Compose CleanQueues",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-clearDeployments",
-    description: "Clear deployments (Docker Compose service). Requires: composeId. [POST /compose.clearDeployments]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.clearDeployments",
-    schema: z.object({ "composeId": z.string().min(1) }),
-    annotations: {
-      title: "Compose ClearDeployments",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-killBuild",
-    description: "Kill build (Docker Compose service). Requires: composeId. [POST /compose.killBuild]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.killBuild",
-    schema: z.object({ "composeId": z.string().min(1) }),
-    annotations: {
-      title: "Compose KillBuild",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-loadServices",
-    description: "Load services (Docker Compose service). Requires: composeId. [GET /compose.loadServices]",
-    tag: "compose",
-    method: "GET",
-    path: "/compose.loadServices",
-    schema: z.object({ "composeId": z.string().min(1), "type": z.enum(["fetch","cache"]).default("cache") }),
-    annotations: {
-      title: "Compose LoadServices",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-loadMountsByService",
-    description: "Load mounts by service (Docker Compose service). Requires: composeId, serviceName. [GET /compose.loadMountsByService]",
-    tag: "compose",
-    method: "GET",
-    path: "/compose.loadMountsByService",
-    schema: z.object({ "composeId": z.string().min(1), "serviceName": z.string().min(1) }),
-    annotations: {
-      title: "Compose LoadMountsByService",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-fetchSourceType",
-    description: "Fetch source type (Docker Compose service). Requires: composeId. [POST /compose.fetchSourceType]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.fetchSourceType",
-    schema: z.object({ "composeId": z.string().min(1) }),
-    annotations: {
-      title: "Compose FetchSourceType",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-randomizeCompose",
-    description: "Randomize compose (Docker Compose service). Requires: composeId. [POST /compose.randomizeCompose]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.randomizeCompose",
-    schema: z.object({ "composeId": z.string().min(1), "suffix": z.string().optional() }),
-    annotations: {
-      title: "Compose RandomizeCompose",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-isolatedDeployment",
-    description: "Isolated deployment (Docker Compose service). Requires: composeId. [POST /compose.isolatedDeployment]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.isolatedDeployment",
-    schema: z.object({ "composeId": z.string().min(1), "suffix": z.string().optional() }),
-    annotations: {
-      title: "Compose IsolatedDeployment",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-getConvertedCompose",
-    description: "Get converted compose (Docker Compose service). Requires: composeId. [GET /compose.getConvertedCompose]",
-    tag: "compose",
-    method: "GET",
-    path: "/compose.getConvertedCompose",
-    schema: z.object({ "composeId": z.string().min(1) }),
-    annotations: {
-      title: "Compose GetConvertedCompose",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-deploy",
-    description: "Queue a deployment of a Docker Compose service. Returns before it finishes; use deployment-allByCompose to check its status. Requires: composeId. [POST /compose.deploy]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.deploy",
-    schema: z.object({ "composeId": z.string().min(1), "title": z.string().optional(), "description": z.string().optional(), "freshVolumes": z.boolean().optional() }),
-    annotations: {
-      title: "Compose Deploy",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-redeploy",
-    description: "Queue a redeployment of a Docker Compose service. Returns before it finishes; use deployment-allByCompose to check its status. Requires: composeId. [POST /compose.redeploy]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.redeploy",
-    schema: z.object({ "composeId": z.string().min(1), "title": z.string().optional(), "description": z.string().optional(), "freshVolumes": z.boolean().optional() }),
-    annotations: {
-      title: "Compose Redeploy",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-stop",
-    description: "Stop a Docker Compose service. Requires: composeId. [POST /compose.stop]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.stop",
-    schema: z.object({ "composeId": z.string().min(1) }),
-    annotations: {
-      title: "Compose Stop",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-start",
-    description: "Start a Docker Compose service. Requires: composeId. [POST /compose.start]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.start",
-    schema: z.object({ "composeId": z.string().min(1) }),
-    annotations: {
-      title: "Compose Start",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-getDefaultCommand",
-    description: "Get default command (Docker Compose service). Requires: composeId. [GET /compose.getDefaultCommand]",
-    tag: "compose",
-    method: "GET",
-    path: "/compose.getDefaultCommand",
-    schema: z.object({ "composeId": z.string().min(1) }),
-    annotations: {
-      title: "Compose GetDefaultCommand",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-refreshToken",
-    description: "Refresh token (Docker Compose service). Requires: composeId. [POST /compose.refreshToken]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.refreshToken",
-    schema: z.object({ "composeId": z.string().min(1) }),
-    annotations: {
-      title: "Compose RefreshToken",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-deployTemplate",
-    description: "Deploy template (Docker Compose service). Requires: environmentId, id. [POST /compose.deployTemplate]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.deployTemplate",
-    schema: z.object({ "environmentId": z.string(), "serverId": z.string().optional(), "id": z.string(), "baseUrl": z.string().optional() }),
-    annotations: {
-      title: "Compose DeployTemplate",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-templates",
-    description: "Templates (Docker Compose service). [GET /compose.templates]",
-    tag: "compose",
-    method: "GET",
-    path: "/compose.templates",
-    schema: z.object({ "baseUrl": z.string().optional() }),
-    annotations: {
-      title: "Compose Templates",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-getTags",
-    description: "Get tags (Docker Compose service). [GET /compose.getTags]",
-    tag: "compose",
-    method: "GET",
-    path: "/compose.getTags",
-    schema: z.object({ "baseUrl": z.string().optional() }),
-    annotations: {
-      title: "Compose GetTags",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-disconnectGitProvider",
-    description: "Disconnect git provider (Docker Compose service). Requires: composeId. [POST /compose.disconnectGitProvider]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.disconnectGitProvider",
-    schema: z.object({ "composeId": z.string().min(1) }),
-    annotations: {
-      title: "Compose DisconnectGitProvider",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-move",
-    description: "Move a Docker Compose service to another environment. Requires: composeId, targetEnvironmentId. [POST /compose.move]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.move",
-    schema: z.object({ "composeId": z.string(), "targetEnvironmentId": z.string() }),
-    annotations: {
-      title: "Compose Move",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-processTemplate",
-    description: "Process template (Docker Compose service). Requires: base64, composeId. [POST /compose.processTemplate]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.processTemplate",
-    schema: z.object({ "base64": z.string(), "composeId": z.string().min(1) }),
-    annotations: {
-      title: "Compose ProcessTemplate",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-previewTemplate",
-    description: "Preview template (Docker Compose service). Requires: base64, appName. [POST /compose.previewTemplate]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.previewTemplate",
-    schema: z.object({ "base64": z.string(), "appName": z.string(), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Compose PreviewTemplate",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-import",
-    description: "Import (Docker Compose service). Requires: base64, composeId. [POST /compose.import]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.import",
-    schema: z.object({ "base64": z.string(), "composeId": z.string().min(1) }),
-    annotations: {
-      title: "Compose Import",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-cancelDeployment",
-    description: "Cancel deployment (Docker Compose service). Requires: composeId. [POST /compose.cancelDeployment]",
-    tag: "compose",
-    method: "POST",
-    path: "/compose.cancelDeployment",
-    schema: z.object({ "composeId": z.string().min(1) }),
-    annotations: {
-      title: "Compose CancelDeployment",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-search",
-    description: "Search Docker Compose services. [GET /compose.search]",
-    tag: "compose",
-    method: "GET",
-    path: "/compose.search",
-    schema: z.object({ "q": z.string().optional(), "name": z.string().optional(), "appName": z.string().optional(), "description": z.string().optional(), "projectId": z.string().optional(), "environmentId": z.string().optional(), "limit": z.number().gte(1).lte(100).default(20), "offset": z.number().gte(0).default(0) }),
-    annotations: {
-      title: "Compose Search",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "compose-readLogs",
-    description: "Read the logs of a Docker Compose service. Requires: composeId, containerId. [GET /compose.readLogs]",
-    tag: "compose",
-    method: "GET",
-    path: "/compose.readLogs",
-    schema: z.object({ "composeId": z.string().min(1), "containerId": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "tail": z.number().int().gte(1).lte(10000).default(100), "since": z.string().regex(new RegExp("^(all|\\d+[smhd])$")).default("all"), "search": z.string().regex(new RegExp("^[a-zA-Z0-9 ._-]{0,500}$")).optional() }),
-    annotations: {
-      title: "Compose ReadLogs",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "deployment-all",
-    description: "List the deployments of an application, newest first, with their status (running, done, error, cancelled). Requires: applicationId. [GET /deployment.all]",
-    tag: "deployment",
-    method: "GET",
-    path: "/deployment.all",
-    schema: z.object({ "applicationId": z.string().min(1) }),
-    annotations: {
-      title: "Deployment All",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "deployment-allByCompose",
-    description: "List the deployments of a Docker Compose service, newest first, with their status (running, done, error, cancelled). Requires: composeId. [GET /deployment.allByCompose]",
-    tag: "deployment",
-    method: "GET",
-    path: "/deployment.allByCompose",
-    schema: z.object({ "composeId": z.string().min(1) }),
-    annotations: {
-      title: "Deployment AllByCompose",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "deployment-allByServer",
-    description: "All by server (deployment). Requires: serverId. [GET /deployment.allByServer]",
-    tag: "deployment",
-    method: "GET",
-    path: "/deployment.allByServer",
-    schema: z.object({ "serverId": z.string().min(1) }),
-    annotations: {
-      title: "Deployment AllByServer",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "deployment-allCentralized",
-    description: "All centralized (deployment). [GET /deployment.allCentralized]",
-    tag: "deployment",
-    method: "GET",
-    path: "/deployment.allCentralized",
-    schema: z.object({}),
-    annotations: {
-      title: "Deployment AllCentralized",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "deployment-queueList",
-    description: "Queue list (deployment). [GET /deployment.queueList]",
-    tag: "deployment",
-    method: "GET",
-    path: "/deployment.queueList",
-    schema: z.object({}),
-    annotations: {
-      title: "Deployment QueueList",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "deployment-allByType",
-    description: "All by type (deployment). Requires: id, type. [GET /deployment.allByType]",
-    tag: "deployment",
-    method: "GET",
-    path: "/deployment.allByType",
-    schema: z.object({ "id": z.string().min(1), "type": z.enum(["application","compose","server","schedule","previewDeployment","backup","volumeBackup"]) }),
-    annotations: {
-      title: "Deployment AllByType",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "deployment-killProcess",
-    description: "Kill process (deployment). Requires: deploymentId. [POST /deployment.killProcess]",
-    tag: "deployment",
-    method: "POST",
-    path: "/deployment.killProcess",
-    schema: z.object({ "deploymentId": z.string().min(1) }),
-    annotations: {
-      title: "Deployment KillProcess",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "deployment-removeDeployment",
-    description: "Remove deployment (deployment). Requires: deploymentId. [POST /deployment.removeDeployment]",
-    tag: "deployment",
-    method: "POST",
-    path: "/deployment.removeDeployment",
-    schema: z.object({ "deploymentId": z.string().min(1) }),
-    annotations: {
-      title: "Deployment RemoveDeployment",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "deployment-readLogs",
-    description: "Read the last lines of a deployment's build log. 'tail' sets the number of lines (default 100). Requires: deploymentId. [GET /deployment.readLogs]",
-    tag: "deployment",
-    method: "GET",
-    path: "/deployment.readLogs",
-    schema: z.object({ "deploymentId": z.string().min(1), "tail": z.number().int().gte(1).lte(10000).default(100) }),
-    annotations: {
-      title: "Deployment ReadLogs",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "destination-create",
-    description: "Create a backup destination. Requires: name, provider, accessKey, bucket, region, endpoint, secretAccessKey, additionalFlags. [POST /destination.create]",
-    tag: "destination",
-    method: "POST",
-    path: "/destination.create",
-    schema: z.object({ "name": z.string().min(1), "provider": z.union([z.string(), z.null()]), "accessKey": z.string(), "bucket": z.string(), "region": z.string(), "endpoint": z.string(), "secretAccessKey": z.string(), "additionalFlags": z.union([z.array(z.string().regex(new RegExp("^--[a-zA-Z0-9-]+(=[a-zA-Z0-9._:/@-]+)?$"))).default([]), z.null()]), "serverId": z.string().optional(), "encryptionEnabled": z.boolean().optional(), "encryptionKey": z.string().min(16).optional() }),
-    annotations: {
-      title: "Destination Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "destination-testConnection",
-    description: "Test the connection to a backup destination. Requires: name, provider, accessKey, bucket, region, endpoint, secretAccessKey, additionalFlags. [POST /destination.testConnection]",
-    tag: "destination",
-    method: "POST",
-    path: "/destination.testConnection",
-    schema: z.object({ "name": z.string().min(1), "provider": z.union([z.string(), z.null()]), "accessKey": z.string(), "bucket": z.string(), "region": z.string(), "endpoint": z.string(), "secretAccessKey": z.string(), "additionalFlags": z.union([z.array(z.string().regex(new RegExp("^--[a-zA-Z0-9-]+(=[a-zA-Z0-9._:/@-]+)?$"))).default([]), z.null()]), "serverId": z.string().optional(), "encryptionEnabled": z.boolean().optional(), "encryptionKey": z.string().min(16).optional() }),
-    annotations: {
-      title: "Destination TestConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "destination-one",
-    description: "Get a backup destination by ID. Requires: destinationId. [GET /destination.one]",
-    tag: "destination",
-    method: "GET",
-    path: "/destination.one",
-    schema: z.object({ "destinationId": z.string().min(1) }),
-    annotations: {
-      title: "Destination One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "destination-all",
-    description: "List backup destinations. [GET /destination.all]",
-    tag: "destination",
-    method: "GET",
-    path: "/destination.all",
-    schema: z.object({}),
-    annotations: {
-      title: "Destination All",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "destination-remove",
-    description: "Delete a backup destination. Requires: destinationId. [POST /destination.remove]",
-    tag: "destination",
-    method: "POST",
-    path: "/destination.remove",
-    schema: z.object({ "destinationId": z.string() }),
-    annotations: {
-      title: "Destination Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "destination-update",
-    description: "Update a backup destination. Requires: name, accessKey, bucket, region, endpoint, secretAccessKey, destinationId, provider, additionalFlags. [POST /destination.update]",
-    tag: "destination",
-    method: "POST",
-    path: "/destination.update",
-    schema: z.object({ "name": z.string().min(1), "accessKey": z.string(), "bucket": z.string(), "region": z.string(), "endpoint": z.string(), "secretAccessKey": z.string(), "destinationId": z.string(), "provider": z.union([z.string(), z.null()]), "additionalFlags": z.union([z.array(z.string().regex(new RegExp("^--[a-zA-Z0-9-]+(=[a-zA-Z0-9._:/@-]+)?$"))).default([]), z.null()]), "serverId": z.string().optional(), "encryptionEnabled": z.boolean().optional(), "encryptionKey": z.string().min(16).optional() }),
-    annotations: {
-      title: "Destination Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dnsProvider-create",
-    description: "Create a DNS provider. Requires: name, config. [POST /dnsProvider.create]",
-    tag: "dnsProvider",
-    method: "POST",
-    path: "/dnsProvider.create",
-    schema: z.object({ "name": z.string().regex(new RegExp("^[a-zA-Z0-9_-]+$")).min(1).max(64), "config": z.union([z.object({ "providerType": z.literal("cloudflare"), "apiToken": z.string().min(1) }), z.object({ "providerType": z.literal("route53"), "accessKeyId": z.string().min(1), "secretAccessKey": z.string().min(1) }), z.object({ "providerType": z.literal("porkbun"), "apiKey": z.string().min(1), "secretApiKey": z.string().min(1) }), z.object({ "providerType": z.literal("infomaniak"), "apiToken": z.string().min(1) }), z.object({ "providerType": z.literal("ovh"), "endpoint": z.enum(["ovh-eu","ovh-ca","ovh-us","kimsufi-eu","kimsufi-ca","soyoustart-eu","soyoustart-ca"]).default("ovh-eu"), "applicationKey": z.string().min(1), "applicationSecret": z.string().min(1), "consumerKey": z.string().min(1), "zone": z.string().min(1).optional() })]) }),
-    annotations: {
-      title: "DnsProvider Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "dnsProvider-update",
-    description: "Update a DNS provider. Requires: dnsProviderId, name, config. [POST /dnsProvider.update]",
-    tag: "dnsProvider",
-    method: "POST",
-    path: "/dnsProvider.update",
-    schema: z.object({ "dnsProviderId": z.string().min(1), "name": z.string().regex(new RegExp("^[a-zA-Z0-9_-]+$")).min(1).max(64), "config": z.union([z.object({ "providerType": z.literal("cloudflare"), "apiToken": z.string().min(1) }), z.object({ "providerType": z.literal("route53"), "accessKeyId": z.string().min(1), "secretAccessKey": z.string().min(1) }), z.object({ "providerType": z.literal("porkbun"), "apiKey": z.string().min(1), "secretApiKey": z.string().min(1) }), z.object({ "providerType": z.literal("infomaniak"), "apiToken": z.string().min(1) }), z.object({ "providerType": z.literal("ovh"), "endpoint": z.enum(["ovh-eu","ovh-ca","ovh-us","kimsufi-eu","kimsufi-ca","soyoustart-eu","soyoustart-ca"]).default("ovh-eu"), "applicationKey": z.string().min(1), "applicationSecret": z.string().min(1), "consumerKey": z.string().min(1), "zone": z.string().min(1).optional() })]) }),
-    annotations: {
-      title: "DnsProvider Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dnsProvider-remove",
-    description: "Delete a DNS provider. Requires: dnsProviderId. [POST /dnsProvider.remove]",
-    tag: "dnsProvider",
-    method: "POST",
-    path: "/dnsProvider.remove",
-    schema: z.object({ "dnsProviderId": z.string().min(1) }),
-    annotations: {
-      title: "DnsProvider Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dnsProvider-all",
-    description: "List DNS providers. [GET /dnsProvider.all]",
-    tag: "dnsProvider",
-    method: "GET",
-    path: "/dnsProvider.all",
-    schema: z.object({}),
-    annotations: {
-      title: "DnsProvider All",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dnsProvider-one",
-    description: "Get a DNS provider by ID. Requires: dnsProviderId. [GET /dnsProvider.one]",
-    tag: "dnsProvider",
-    method: "GET",
-    path: "/dnsProvider.one",
-    schema: z.object({ "dnsProviderId": z.string().min(1) }),
-    annotations: {
-      title: "DnsProvider One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dnsProvider-testConnection",
-    description: "Test the connection to a DNS provider. [POST /dnsProvider.testConnection]",
-    tag: "dnsProvider",
-    method: "POST",
-    path: "/dnsProvider.testConnection",
-    schema: z.object({ "dnsProviderId": z.string().min(1).optional(), "config": z.union([z.object({ "providerType": z.literal("cloudflare"), "apiToken": z.string().min(1) }), z.object({ "providerType": z.literal("route53"), "accessKeyId": z.string().min(1), "secretAccessKey": z.string().min(1) }), z.object({ "providerType": z.literal("porkbun"), "apiKey": z.string().min(1), "secretApiKey": z.string().min(1) }), z.object({ "providerType": z.literal("infomaniak"), "apiToken": z.string().min(1) }), z.object({ "providerType": z.literal("ovh"), "endpoint": z.enum(["ovh-eu","ovh-ca","ovh-us","kimsufi-eu","kimsufi-ca","soyoustart-eu","soyoustart-ca"]).default("ovh-eu"), "applicationKey": z.string().min(1), "applicationSecret": z.string().min(1), "consumerKey": z.string().min(1), "zone": z.string().min(1).optional() })]).optional() }),
-    annotations: {
-      title: "DnsProvider TestConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "dnsProvider-listZones",
-    description: "List zones (DNS provider). Requires: dnsProviderId. [GET /dnsProvider.listZones]",
-    tag: "dnsProvider",
-    method: "GET",
-    path: "/dnsProvider.listZones",
-    schema: z.object({ "dnsProviderId": z.string().min(1) }),
-    annotations: {
-      title: "DnsProvider ListZones",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dnsProvider-listRecords",
-    description: "List records (DNS provider). Requires: dnsProviderId, zoneId. [GET /dnsProvider.listRecords]",
-    tag: "dnsProvider",
-    method: "GET",
-    path: "/dnsProvider.listRecords",
-    schema: z.object({ "dnsProviderId": z.string().min(1), "zoneId": z.string().min(1) }),
-    annotations: {
-      title: "DnsProvider ListRecords",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dnsProvider-createRecord",
-    description: "Create record (DNS provider). Requires: type, name, content, dnsProviderId, zoneId. [POST /dnsProvider.createRecord]",
-    tag: "dnsProvider",
-    method: "POST",
-    path: "/dnsProvider.createRecord",
-    schema: z.object({ "type": z.enum(["A","AAAA","CNAME","MX","TXT","NS","SRV","CAA","PTR"]), "name": z.string().min(1), "content": z.string().min(1), "ttl": z.number().int().gt(0).lte(9007199254740991).optional(), "proxied": z.boolean().optional(), "dnsProviderId": z.string().min(1), "zoneId": z.string().min(1) }),
-    annotations: {
-      title: "DnsProvider CreateRecord",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "dnsProvider-updateRecord",
-    description: "Update record (DNS provider). Requires: type, name, content, dnsProviderId, zoneId, recordId. [POST /dnsProvider.updateRecord]",
-    tag: "dnsProvider",
-    method: "POST",
-    path: "/dnsProvider.updateRecord",
-    schema: z.object({ "type": z.enum(["A","AAAA","CNAME","MX","TXT","NS","SRV","CAA","PTR"]), "name": z.string().min(1), "content": z.string().min(1), "ttl": z.number().int().gt(0).lte(9007199254740991).optional(), "proxied": z.boolean().optional(), "dnsProviderId": z.string().min(1), "zoneId": z.string().min(1), "recordId": z.string().min(1) }),
-    annotations: {
-      title: "DnsProvider UpdateRecord",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dnsProvider-deleteRecord",
-    description: "Delete record (DNS provider). Requires: dnsProviderId, zoneId, recordId. [POST /dnsProvider.deleteRecord]",
-    tag: "dnsProvider",
-    method: "POST",
-    path: "/dnsProvider.deleteRecord",
-    schema: z.object({ "dnsProviderId": z.string().min(1), "zoneId": z.string().min(1), "recordId": z.string().min(1) }),
-    annotations: {
-      title: "DnsProvider DeleteRecord",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "docker-getContainers",
-    description: "Get containers (Docker). [GET /docker.getContainers]",
-    tag: "docker",
-    method: "GET",
-    path: "/docker.getContainers",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Docker GetContainers",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "docker-getServerHealth",
-    description: "Get server health (Docker). [GET /docker.getServerHealth]",
-    tag: "docker",
-    method: "GET",
-    path: "/docker.getServerHealth",
-    schema: z.object({ "serverId": z.string().optional(), "sinceHours": z.number().int().gte(1).lte(168).optional() }),
-    annotations: {
-      title: "Docker GetServerHealth",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "docker-restartContainer",
-    description: "Restart container (Docker). Requires: containerId. [POST /docker.restartContainer]",
-    tag: "docker",
-    method: "POST",
-    path: "/docker.restartContainer",
-    schema: z.object({ "containerId": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Docker RestartContainer",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "docker-startContainer",
-    description: "Start container (Docker). Requires: containerId. [POST /docker.startContainer]",
-    tag: "docker",
-    method: "POST",
-    path: "/docker.startContainer",
-    schema: z.object({ "containerId": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Docker StartContainer",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "docker-stopContainer",
-    description: "Stop container (Docker). Requires: containerId. [POST /docker.stopContainer]",
-    tag: "docker",
-    method: "POST",
-    path: "/docker.stopContainer",
-    schema: z.object({ "containerId": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Docker StopContainer",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "docker-killContainer",
-    description: "Kill container (Docker). Requires: containerId. [POST /docker.killContainer]",
-    tag: "docker",
-    method: "POST",
-    path: "/docker.killContainer",
-    schema: z.object({ "containerId": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Docker KillContainer",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "docker-removeContainer",
-    description: "Remove container (Docker). Requires: containerId. [POST /docker.removeContainer]",
-    tag: "docker",
-    method: "POST",
-    path: "/docker.removeContainer",
-    schema: z.object({ "containerId": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Docker RemoveContainer",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "docker-getConfig",
-    description: "Get config (Docker). Requires: containerId. [GET /docker.getConfig]",
-    tag: "docker",
-    method: "GET",
-    path: "/docker.getConfig",
-    schema: z.object({ "containerId": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Docker GetConfig",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "docker-getContainersByAppNameMatch",
-    description: "Get containers by app name match (Docker). Requires: appName. [GET /docker.getContainersByAppNameMatch]",
-    tag: "docker",
-    method: "GET",
-    path: "/docker.getContainersByAppNameMatch",
-    schema: z.object({ "appType": z.enum(["stack","docker-compose"]).optional(), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Docker GetContainersByAppNameMatch",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "docker-getContainersByAppLabel",
-    description: "Get containers by app label (Docker). Requires: appName, type. [GET /docker.getContainersByAppLabel]",
-    tag: "docker",
-    method: "GET",
-    path: "/docker.getContainersByAppLabel",
-    schema: z.object({ "appName": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "serverId": z.string().optional(), "type": z.enum(["standalone","swarm"]) }),
-    annotations: {
-      title: "Docker GetContainersByAppLabel",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "docker-getStackContainersByAppName",
-    description: "Get stack containers by app name (Docker). Requires: appName. [GET /docker.getStackContainersByAppName]",
-    tag: "docker",
-    method: "GET",
-    path: "/docker.getStackContainersByAppName",
-    schema: z.object({ "appName": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Docker GetStackContainersByAppName",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "docker-getServiceContainersByAppName",
-    description: "Get service containers by app name (Docker). Requires: appName. [GET /docker.getServiceContainersByAppName]",
-    tag: "docker",
-    method: "GET",
-    path: "/docker.getServiceContainersByAppName",
-    schema: z.object({ "appName": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Docker GetServiceContainersByAppName",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "docker-uploadFileToContainer",
-    description: "Upload file to container (Docker). Requires: containerId, file, destinationPath. [POST /docker.uploadFileToContainer]",
-    tag: "docker",
-    method: "POST",
-    path: "/docker.uploadFileToContainer",
-    schema: z.object({ "containerId": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "file": z.string().base64(), "destinationPath": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_/]+$")).min(1), "serverId": z.string().optional() }),
-    binaryFields: ["file"],
-    annotations: {
-      title: "Docker UploadFileToContainer",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "docker-listContainerFiles",
-    description: "List container files (Docker). Requires: containerId, path. [GET /docker.listContainerFiles]",
-    tag: "docker",
-    method: "GET",
-    path: "/docker.listContainerFiles",
-    schema: z.object({ "containerId": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "path": z.string().min(1).max(4096), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Docker ListContainerFiles",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "docker-readContainerFile",
-    description: "Read container file (Docker). Requires: containerId, path. [GET /docker.readContainerFile]",
-    tag: "docker",
-    method: "GET",
-    path: "/docker.readContainerFile",
-    schema: z.object({ "containerId": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "path": z.string().min(1).max(4096), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Docker ReadContainerFile",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "docker-writeContainerFile",
-    description: "Write container file (Docker). Requires: containerId, path, content. [POST /docker.writeContainerFile]",
-    tag: "docker",
-    method: "POST",
-    path: "/docker.writeContainerFile",
-    schema: z.object({ "containerId": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "path": z.string().min(1).max(4096), "content": z.string(), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Docker WriteContainerFile",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "docker-deleteContainerFile",
-    description: "Delete container file (Docker). Requires: containerId, path. [POST /docker.deleteContainerFile]",
-    tag: "docker",
-    method: "POST",
-    path: "/docker.deleteContainerFile",
-    schema: z.object({ "containerId": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "path": z.string().min(1).max(4096), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Docker DeleteContainerFile",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "docker-getEvents",
-    description: "Get events (Docker). [GET /docker.getEvents]",
-    tag: "docker",
-    method: "GET",
-    path: "/docker.getEvents",
-    schema: z.object({ "serverId": z.string().optional(), "minutes": z.number().gte(1).lte(1440).default(15) }),
-    annotations: {
-      title: "Docker GetEvents",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dockerDiskUsage-getDiskUsage",
-    description: "Get disk usage (Docker disk usage). [GET /dockerDiskUsage.getDiskUsage]",
-    tag: "dockerDiskUsage",
-    method: "GET",
-    path: "/dockerDiskUsage.getDiskUsage",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "DockerDiskUsage GetDiskUsage",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dockerDiskUsage-getBuildCache",
-    description: "Get build cache (Docker disk usage). [GET /dockerDiskUsage.getBuildCache]",
-    tag: "dockerDiskUsage",
-    method: "GET",
-    path: "/dockerDiskUsage.getBuildCache",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "DockerDiskUsage GetBuildCache",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dockerDiskUsage-pruneBuildCache",
-    description: "Prune build cache (Docker disk usage). [POST /dockerDiskUsage.pruneBuildCache]",
-    tag: "dockerDiskUsage",
-    method: "POST",
-    path: "/dockerDiskUsage.pruneBuildCache",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "DockerDiskUsage PruneBuildCache",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dockerImage-getImages",
-    description: "Get images (Docker image). [GET /dockerImage.getImages]",
-    tag: "dockerImage",
-    method: "GET",
-    path: "/dockerImage.getImages",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "DockerImage GetImages",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dockerImage-getImageConfig",
-    description: "Get image config (Docker image). Requires: imageRef. [GET /dockerImage.getImageConfig]",
-    tag: "dockerImage",
-    method: "GET",
-    path: "/dockerImage.getImageConfig",
-    schema: z.object({ "imageRef": z.string().min(1), "serverId": z.string().optional() }),
-    annotations: {
-      title: "DockerImage GetImageConfig",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dockerImage-removeImage",
-    description: "Remove image (Docker image). Requires: repository, tag, id. [POST /dockerImage.removeImage]",
-    tag: "dockerImage",
-    method: "POST",
-    path: "/dockerImage.removeImage",
-    schema: z.object({ "repository": z.string(), "tag": z.string(), "id": z.string().min(1), "force": z.boolean().optional(), "serverId": z.string().optional() }),
-    annotations: {
-      title: "DockerImage RemoveImage",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dockerVolume-getVolumes",
-    description: "Get volumes (Docker volume). [GET /dockerVolume.getVolumes]",
-    tag: "dockerVolume",
-    method: "GET",
-    path: "/dockerVolume.getVolumes",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "DockerVolume GetVolumes",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dockerVolume-getVolumesSize",
-    description: "Get volumes size (Docker volume). [GET /dockerVolume.getVolumesSize]",
-    tag: "dockerVolume",
-    method: "GET",
-    path: "/dockerVolume.getVolumesSize",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "DockerVolume GetVolumesSize",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dockerVolume-listVolumeFiles",
-    description: "List volume files (Docker volume). Requires: volumeName, path. [GET /dockerVolume.listVolumeFiles]",
-    tag: "dockerVolume",
-    method: "GET",
-    path: "/dockerVolume.listVolumeFiles",
-    schema: z.object({ "volumeName": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "path": z.string().min(1).max(4096), "serverId": z.string().optional() }),
-    annotations: {
-      title: "DockerVolume ListVolumeFiles",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dockerVolume-readVolumeFile",
-    description: "Read volume file (Docker volume). Requires: volumeName, path. [GET /dockerVolume.readVolumeFile]",
-    tag: "dockerVolume",
-    method: "GET",
-    path: "/dockerVolume.readVolumeFile",
-    schema: z.object({ "volumeName": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "path": z.string().min(1).max(4096), "serverId": z.string().optional() }),
-    annotations: {
-      title: "DockerVolume ReadVolumeFile",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dockerVolume-writeVolumeFile",
-    description: "Write volume file (Docker volume). Requires: volumeName, path, content. [POST /dockerVolume.writeVolumeFile]",
-    tag: "dockerVolume",
-    method: "POST",
-    path: "/dockerVolume.writeVolumeFile",
-    schema: z.object({ "volumeName": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "path": z.string().min(1).max(4096), "content": z.string(), "serverId": z.string().optional() }),
-    annotations: {
-      title: "DockerVolume WriteVolumeFile",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "dockerVolume-deleteVolumeFile",
-    description: "Delete volume file (Docker volume). Requires: volumeName, path. [POST /dockerVolume.deleteVolumeFile]",
-    tag: "dockerVolume",
-    method: "POST",
-    path: "/dockerVolume.deleteVolumeFile",
-    schema: z.object({ "volumeName": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "path": z.string().min(1).max(4096), "serverId": z.string().optional() }),
-    annotations: {
-      title: "DockerVolume DeleteVolumeFile",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dockerVolume-getVolumeConfig",
-    description: "Get volume config (Docker volume). Requires: volumeName. [GET /dockerVolume.getVolumeConfig]",
-    tag: "dockerVolume",
-    method: "GET",
-    path: "/dockerVolume.getVolumeConfig",
-    schema: z.object({ "volumeName": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "serverId": z.string().optional() }),
-    annotations: {
-      title: "DockerVolume GetVolumeConfig",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "dockerVolume-removeVolume",
-    description: "Remove volume (Docker volume). Requires: volumeName. [POST /dockerVolume.removeVolume]",
-    tag: "dockerVolume",
-    method: "POST",
-    path: "/dockerVolume.removeVolume",
-    schema: z.object({ "volumeName": z.string().regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")).min(1), "serverId": z.string().optional() }),
-    annotations: {
-      title: "DockerVolume RemoveVolume",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "domain-create",
-    description: "Create a domain. Requires: host. [POST /domain.create]",
-    tag: "domain",
-    method: "POST",
-    path: "/domain.create",
-    schema: z.object({ "host": z.string().min(1), "path": z.union([z.string().regex(new RegExp("^(\\/[^`\\s$]*)?$")).min(1), z.null()]).optional(), "port": z.union([z.number().gte(1).lte(65535), z.null()]).optional(), "customEntrypoint": z.union([z.string(), z.null()]).optional(), "https": z.boolean().optional(), "applicationId": z.union([z.string(), z.null()]).optional(), "certificateType": z.enum(["letsencrypt","none","custom"]).optional(), "customCertResolver": z.union([z.string(), z.null()]).optional(), "composeId": z.union([z.string(), z.null()]).optional(), "serviceName": z.union([z.string(), z.null()]).optional(), "domainType": z.union([z.enum(["compose","application","preview"]), z.null()]).optional(), "previewDeploymentId": z.union([z.string(), z.null()]).optional(), "internalPath": z.union([z.string().regex(new RegExp("^(\\/[^`\\s$]*)?$")), z.null()]).optional(), "stripPath": z.boolean().optional(), "middlewares": z.union([z.array(z.string()), z.null()]).optional(), "forwardAuthEnabled": z.boolean().optional() }),
-    annotations: {
-      title: "Domain Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "domain-byApplicationId",
-    description: "By application ID (domain). Requires: applicationId. [GET /domain.byApplicationId]",
-    tag: "domain",
-    method: "GET",
-    path: "/domain.byApplicationId",
-    schema: z.object({ "applicationId": z.string().min(1) }),
-    annotations: {
-      title: "Domain ByApplicationId",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "domain-byComposeId",
-    description: "By compose ID (domain). Requires: composeId. [GET /domain.byComposeId]",
-    tag: "domain",
-    method: "GET",
-    path: "/domain.byComposeId",
-    schema: z.object({ "composeId": z.string().min(1) }),
-    annotations: {
-      title: "Domain ByComposeId",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "domain-generateDomain",
-    description: "Generate domain (domain). Requires: appName. [POST /domain.generateDomain]",
-    tag: "domain",
-    method: "POST",
-    path: "/domain.generateDomain",
-    schema: z.object({ "appName": z.string(), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Domain GenerateDomain",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "domain-restriction",
-    description: "Restriction (domain). [GET /domain.restriction]",
-    tag: "domain",
-    method: "GET",
-    path: "/domain.restriction",
-    schema: z.object({}),
-    annotations: {
-      title: "Domain Restriction",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "domain-canGenerateTraefikMeDomains",
-    description: "Can generate Traefik me domains (domain). Requires: serverId. [GET /domain.canGenerateTraefikMeDomains]",
-    tag: "domain",
-    method: "GET",
-    path: "/domain.canGenerateTraefikMeDomains",
-    schema: z.object({ "serverId": z.string() }),
-    annotations: {
-      title: "Domain CanGenerateTraefikMeDomains",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "domain-update",
-    description: "Update a domain. Requires: host, domainId. [POST /domain.update]",
-    tag: "domain",
-    method: "POST",
-    path: "/domain.update",
-    schema: z.object({ "host": z.string().min(1), "path": z.union([z.string().regex(new RegExp("^(\\/[^`\\s$]*)?$")).min(1), z.null()]).optional(), "port": z.union([z.number().gte(1).lte(65535), z.null()]).optional(), "customEntrypoint": z.union([z.string(), z.null()]).optional(), "https": z.boolean().optional(), "certificateType": z.enum(["letsencrypt","none","custom"]).optional(), "customCertResolver": z.union([z.string(), z.null()]).optional(), "serviceName": z.union([z.string(), z.null()]).optional(), "domainType": z.union([z.enum(["compose","application","preview"]), z.null()]).optional(), "internalPath": z.union([z.string().regex(new RegExp("^(\\/[^`\\s$]*)?$")), z.null()]).optional(), "stripPath": z.boolean().optional(), "middlewares": z.union([z.array(z.string()), z.null()]).optional(), "forwardAuthEnabled": z.boolean().optional(), "enabled": z.boolean().optional(), "domainId": z.string() }),
-    annotations: {
-      title: "Domain Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "domain-toggleEnable",
-    description: "Toggle enable (domain). Requires: domainId. [POST /domain.toggleEnable]",
-    tag: "domain",
-    method: "POST",
-    path: "/domain.toggleEnable",
-    schema: z.object({ "domainId": z.string().min(1) }),
-    annotations: {
-      title: "Domain ToggleEnable",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "domain-one",
-    description: "Get a domain by ID. Requires: domainId. [GET /domain.one]",
-    tag: "domain",
-    method: "GET",
-    path: "/domain.one",
-    schema: z.object({ "domainId": z.string().min(1) }),
-    annotations: {
-      title: "Domain One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "domain-delete",
-    description: "Delete a domain. Requires: domainId. [POST /domain.delete]",
-    tag: "domain",
-    method: "POST",
-    path: "/domain.delete",
-    schema: z.object({ "domainId": z.string().min(1) }),
-    annotations: {
-      title: "Domain Delete",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "domain-validateDomain",
-    description: "Validate domain (domain). Requires: domain. [POST /domain.validateDomain]",
-    tag: "domain",
-    method: "POST",
-    path: "/domain.validateDomain",
-    schema: z.object({ "domain": z.string(), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Domain ValidateDomain",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "gitea-create",
-    description: "Create a Gitea provider. Requires: giteaUrl, name. [POST /gitea.create]",
-    tag: "gitea",
-    method: "POST",
-    path: "/gitea.create",
-    schema: z.object({ "giteaId": z.string().optional(), "giteaUrl": z.string().min(1), "giteaInternalUrl": z.union([z.string(), z.null()]).optional(), "redirectUri": z.string().optional(), "clientId": z.string().optional(), "clientSecret": z.string().optional(), "gitProviderId": z.string().optional(), "accessToken": z.string().optional(), "refreshToken": z.string().optional(), "expiresAt": z.number().optional(), "scopes": z.string().optional(), "lastAuthenticatedAt": z.number().optional(), "name": z.string().min(1), "giteaUsername": z.string().optional(), "organizationName": z.string().optional() }),
-    annotations: {
-      title: "Gitea Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "gitea-one",
-    description: "Get a Gitea provider by ID. Requires: giteaId. [GET /gitea.one]",
-    tag: "gitea",
-    method: "GET",
-    path: "/gitea.one",
-    schema: z.object({ "giteaId": z.string().min(1) }),
-    annotations: {
-      title: "Gitea One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "gitea-giteaProviders",
-    description: "Gitea providers (Gitea provider). [GET /gitea.giteaProviders]",
-    tag: "gitea",
-    method: "GET",
-    path: "/gitea.giteaProviders",
-    schema: z.object({}),
-    annotations: {
-      title: "Gitea GiteaProviders",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "gitea-getGiteaRepositories",
-    description: "Get Gitea repositories (Gitea provider). Requires: giteaId. [GET /gitea.getGiteaRepositories]",
-    tag: "gitea",
-    method: "GET",
-    path: "/gitea.getGiteaRepositories",
-    schema: z.object({ "giteaId": z.string().min(1) }),
-    annotations: {
-      title: "Gitea GetGiteaRepositories",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "gitea-getGiteaBranches",
-    description: "Get Gitea branches (Gitea provider). Requires: owner, repositoryName. [GET /gitea.getGiteaBranches]",
-    tag: "gitea",
-    method: "GET",
-    path: "/gitea.getGiteaBranches",
-    schema: z.object({ "owner": z.string().min(1), "repositoryName": z.string().min(1), "giteaId": z.string().optional() }),
-    annotations: {
-      title: "Gitea GetGiteaBranches",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "gitea-testConnection",
-    description: "Test the connection to a Gitea provider. [POST /gitea.testConnection]",
-    tag: "gitea",
-    method: "POST",
-    path: "/gitea.testConnection",
-    schema: z.object({ "giteaId": z.string().optional(), "organizationName": z.string().optional() }),
-    annotations: {
-      title: "Gitea TestConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "gitea-update",
-    description: "Update a Gitea provider. Requires: giteaId, giteaUrl, gitProviderId, name. [POST /gitea.update]",
-    tag: "gitea",
-    method: "POST",
-    path: "/gitea.update",
-    schema: z.object({ "giteaId": z.string().min(1), "giteaUrl": z.string().min(1), "giteaInternalUrl": z.union([z.string(), z.null()]).optional(), "redirectUri": z.string().optional(), "clientId": z.string().optional(), "clientSecret": z.string().optional(), "gitProviderId": z.string(), "accessToken": z.string().optional(), "refreshToken": z.string().optional(), "expiresAt": z.number().optional(), "scopes": z.string().optional(), "lastAuthenticatedAt": z.number().optional(), "name": z.string().min(1), "giteaUsername": z.string().optional(), "organizationName": z.string().optional() }),
-    annotations: {
-      title: "Gitea Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "gitea-getGiteaUrl",
-    description: "Get Gitea URL (Gitea provider). Requires: giteaId. [GET /gitea.getGiteaUrl]",
-    tag: "gitea",
-    method: "GET",
-    path: "/gitea.getGiteaUrl",
-    schema: z.object({ "giteaId": z.string().min(1) }),
-    annotations: {
-      title: "Gitea GetGiteaUrl",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "gitProvider-getAll",
-    description: "Get all (Git provider). [GET /gitProvider.getAll]",
-    tag: "gitProvider",
-    method: "GET",
-    path: "/gitProvider.getAll",
-    schema: z.object({}),
-    annotations: {
-      title: "GitProvider GetAll",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "gitProvider-toggleShare",
-    description: "Toggle share (Git provider). Requires: gitProviderId, sharedWithOrganization. [POST /gitProvider.toggleShare]",
-    tag: "gitProvider",
-    method: "POST",
-    path: "/gitProvider.toggleShare",
-    schema: z.object({ "gitProviderId": z.string().min(1), "sharedWithOrganization": z.boolean() }),
-    annotations: {
-      title: "GitProvider ToggleShare",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "gitProvider-allForPermissions",
-    description: "All for permissions (Git provider). [GET /gitProvider.allForPermissions]",
-    tag: "gitProvider",
-    method: "GET",
-    path: "/gitProvider.allForPermissions",
-    schema: z.object({}),
-    annotations: {
-      title: "GitProvider AllForPermissions",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "gitProvider-remove",
-    description: "Delete a Git provider. Requires: gitProviderId. [POST /gitProvider.remove]",
-    tag: "gitProvider",
-    method: "POST",
-    path: "/gitProvider.remove",
-    schema: z.object({ "gitProviderId": z.string().min(1) }),
-    annotations: {
-      title: "GitProvider Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "github-one",
-    description: "Get a GitHub provider by ID. Requires: githubId. [GET /github.one]",
-    tag: "github",
-    method: "GET",
-    path: "/github.one",
-    schema: z.object({ "githubId": z.string().min(1) }),
-    annotations: {
-      title: "Github One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "github-getGithubRepositories",
-    description: "Get GitHub repositories (GitHub provider). Requires: githubId. [GET /github.getGithubRepositories]",
-    tag: "github",
-    method: "GET",
-    path: "/github.getGithubRepositories",
-    schema: z.object({ "githubId": z.string().min(1) }),
-    annotations: {
-      title: "Github GetGithubRepositories",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "github-getGithubBranches",
-    description: "Get GitHub branches (GitHub provider). Requires: repo, owner. [GET /github.getGithubBranches]",
-    tag: "github",
-    method: "GET",
-    path: "/github.getGithubBranches",
-    schema: z.object({ "repo": z.string().min(1), "owner": z.string().min(1), "githubId": z.string().optional() }),
-    annotations: {
-      title: "Github GetGithubBranches",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "github-githubProviders",
-    description: "GitHub providers (GitHub provider). [GET /github.githubProviders]",
-    tag: "github",
-    method: "GET",
-    path: "/github.githubProviders",
-    schema: z.object({}),
-    annotations: {
-      title: "Github GithubProviders",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "github-testConnection",
-    description: "Test the connection to a GitHub provider. Requires: githubId. [POST /github.testConnection]",
-    tag: "github",
-    method: "POST",
-    path: "/github.testConnection",
-    schema: z.object({ "githubId": z.string().min(1) }),
-    annotations: {
-      title: "Github TestConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "github-update",
-    description: "Update a GitHub provider. Requires: githubId, name, gitProviderId, githubAppName. [POST /github.update]",
-    tag: "github",
-    method: "POST",
-    path: "/github.update",
-    schema: z.object({ "githubId": z.string().min(1), "name": z.string().min(1), "gitProviderId": z.string().min(1), "githubAppName": z.string().min(1) }),
-    annotations: {
-      title: "Github Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "gitlab-create",
-    description: "Create a GitLab provider. Requires: authId, name, gitlabUrl. [POST /gitlab.create]",
-    tag: "gitlab",
-    method: "POST",
-    path: "/gitlab.create",
-    schema: z.object({ "applicationId": z.string().optional(), "secret": z.string().optional(), "groupName": z.string().optional(), "gitProviderId": z.string().optional(), "redirectUri": z.string().optional(), "authId": z.string().min(1), "name": z.string().min(1), "gitlabUrl": z.string().min(1), "gitlabInternalUrl": z.union([z.string(), z.null()]).optional() }),
-    annotations: {
-      title: "Gitlab Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "gitlab-one",
-    description: "Get a GitLab provider by ID. Requires: gitlabId. [GET /gitlab.one]",
-    tag: "gitlab",
-    method: "GET",
-    path: "/gitlab.one",
-    schema: z.object({ "gitlabId": z.string().min(1) }),
-    annotations: {
-      title: "Gitlab One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "gitlab-gitlabProviders",
-    description: "GitLab providers (GitLab provider). [GET /gitlab.gitlabProviders]",
-    tag: "gitlab",
-    method: "GET",
-    path: "/gitlab.gitlabProviders",
-    schema: z.object({}),
-    annotations: {
-      title: "Gitlab GitlabProviders",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "gitlab-getGitlabRepositories",
-    description: "Get GitLab repositories (GitLab provider). Requires: gitlabId. [GET /gitlab.getGitlabRepositories]",
-    tag: "gitlab",
-    method: "GET",
-    path: "/gitlab.getGitlabRepositories",
-    schema: z.object({ "gitlabId": z.string().min(1) }),
-    annotations: {
-      title: "Gitlab GetGitlabRepositories",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "gitlab-getGitlabBranches",
-    description: "Get GitLab branches (GitLab provider). Requires: owner, repo. [GET /gitlab.getGitlabBranches]",
-    tag: "gitlab",
-    method: "GET",
-    path: "/gitlab.getGitlabBranches",
-    schema: z.object({ "id": z.number().optional(), "owner": z.string(), "repo": z.string(), "gitlabId": z.string().optional() }),
-    annotations: {
-      title: "Gitlab GetGitlabBranches",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "gitlab-testConnection",
-    description: "Test the connection to a GitLab provider. Requires: gitlabId. [POST /gitlab.testConnection]",
-    tag: "gitlab",
-    method: "POST",
-    path: "/gitlab.testConnection",
-    schema: z.object({ "gitlabId": z.string().min(1), "groupName": z.string().optional() }),
-    annotations: {
-      title: "Gitlab TestConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "gitlab-update",
-    description: "Update a GitLab provider. Requires: name, gitlabId, gitlabUrl, gitProviderId. [POST /gitlab.update]",
-    tag: "gitlab",
-    method: "POST",
-    path: "/gitlab.update",
-    schema: z.object({ "applicationId": z.string().optional(), "secret": z.string().optional(), "groupName": z.string().optional(), "redirectUri": z.string().optional(), "name": z.string().min(1), "gitlabId": z.string().min(1), "gitlabUrl": z.string().min(1), "gitProviderId": z.string().min(1), "gitlabInternalUrl": z.union([z.string(), z.null()]).optional() }),
-    annotations: {
-      title: "Gitlab Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "libsql-create",
-    description: "Create a libSQL database. Requires: name, appName, dockerImage, environmentId, description, databaseUser, databasePassword, sqldNode, sqldPrimaryUrl, enableNamespaces, serverId. [POST /libsql.create]",
-    tag: "libsql",
-    method: "POST",
-    path: "/libsql.create",
-    schema: z.object({ "name": z.string().min(1), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63), "dockerImage": z.string().default("ghcr.io/tursodatabase/libsql-server:v0.24.32"), "environmentId": z.string(), "description": z.union([z.string(), z.null()]), "databaseUser": z.string().min(1), "databasePassword": z.string().regex(new RegExp("^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$")), "sqldNode": z.enum(["primary","replica"]), "sqldPrimaryUrl": z.union([z.string(), z.null()]), "enableNamespaces": z.boolean().default(false), "serverId": z.union([z.string(), z.null()]) }),
-    annotations: {
-      title: "Libsql Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "libsql-one",
-    description: "Get a libSQL database by ID. Requires: libsqlId. [GET /libsql.one]",
-    tag: "libsql",
-    method: "GET",
-    path: "/libsql.one",
-    schema: z.object({ "libsqlId": z.string().min(1) }),
-    annotations: {
-      title: "Libsql One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "libsql-start",
-    description: "Start a libSQL database. Requires: libsqlId. [POST /libsql.start]",
-    tag: "libsql",
-    method: "POST",
-    path: "/libsql.start",
-    schema: z.object({ "libsqlId": z.string().min(1) }),
-    annotations: {
-      title: "Libsql Start",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "libsql-stop",
-    description: "Stop a libSQL database. Requires: libsqlId. [POST /libsql.stop]",
-    tag: "libsql",
-    method: "POST",
-    path: "/libsql.stop",
-    schema: z.object({ "libsqlId": z.string().min(1) }),
-    annotations: {
-      title: "Libsql Stop",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "libsql-saveExternalPorts",
-    description: "Save external ports (libSQL database). Requires: libsqlId. [POST /libsql.saveExternalPorts]",
-    tag: "libsql",
-    method: "POST",
-    path: "/libsql.saveExternalPorts",
-    schema: z.object({ "libsqlId": z.string(), "externalPort": z.union([z.number(), z.null()]).optional(), "externalGRPCPort": z.union([z.number(), z.null()]).optional(), "externalAdminPort": z.union([z.number(), z.null()]).optional() }),
-    annotations: {
-      title: "Libsql SaveExternalPorts",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "libsql-deploy",
-    description: "Deploy a libSQL database. Requires: libsqlId. [POST /libsql.deploy]",
-    tag: "libsql",
-    method: "POST",
-    path: "/libsql.deploy",
-    schema: z.object({ "libsqlId": z.string() }),
-    annotations: {
-      title: "Libsql Deploy",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "libsql-changeStatus",
-    description: "Set the status of a libSQL database. Requires: libsqlId, applicationStatus. [POST /libsql.changeStatus]",
-    tag: "libsql",
-    method: "POST",
-    path: "/libsql.changeStatus",
-    schema: z.object({ "libsqlId": z.string(), "applicationStatus": z.enum(["idle","running","done","error"]) }),
-    annotations: {
-      title: "Libsql ChangeStatus",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "libsql-remove",
-    description: "Delete a libSQL database. Requires: libsqlId. [POST /libsql.remove]",
-    tag: "libsql",
-    method: "POST",
-    path: "/libsql.remove",
-    schema: z.object({ "libsqlId": z.string().min(1) }),
-    annotations: {
-      title: "Libsql Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "libsql-saveEnvironment",
-    description: "Replace the environment variables of a libSQL database. Overwrites the whole block, so send the complete set of variables. Requires: libsqlId, env. [POST /libsql.saveEnvironment]",
-    tag: "libsql",
-    method: "POST",
-    path: "/libsql.saveEnvironment",
-    schema: z.object({ "libsqlId": z.string(), "env": z.union([z.string(), z.null()]) }),
-    annotations: {
-      title: "Libsql SaveEnvironment",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "libsql-reload",
-    description: "Reload a libSQL database. Requires: libsqlId, appName. [POST /libsql.reload]",
-    tag: "libsql",
-    method: "POST",
-    path: "/libsql.reload",
-    schema: z.object({ "libsqlId": z.string(), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63) }),
-    annotations: {
-      title: "Libsql Reload",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "libsql-update",
-    description: "Update a libSQL database. Requires: libsqlId. [POST /libsql.update]",
-    tag: "libsql",
-    method: "POST",
-    path: "/libsql.update",
-    schema: z.object({ "libsqlId": z.string().min(1), "name": z.string().min(1).optional(), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63).optional(), "description": z.union([z.string(), z.null()]).optional(), "databaseUser": z.string().min(1).optional(), "databasePassword": z.string().regex(new RegExp("^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$")).optional(), "sqldNode": z.enum(["primary","replica"]).optional(), "sqldPrimaryUrl": z.union([z.string(), z.null()]).optional(), "enableNamespaces": z.boolean().default(false), "dockerImage": z.string().default("ghcr.io/tursodatabase/libsql-server:v0.24.32"), "command": z.union([z.string(), z.null()]).optional(), "env": z.union([z.string(), z.null()]).optional(), "memoryReservation": z.union([z.string(), z.null()]).optional(), "memoryLimit": z.union([z.string(), z.null()]).optional(), "cpuReservation": z.union([z.string(), z.null()]).optional(), "cpuLimit": z.union([z.string(), z.null()]).optional(), "externalPort": z.union([z.number(), z.null()]).optional(), "externalGRPCPort": z.union([z.number(), z.null()]).optional(), "externalAdminPort": z.union([z.number(), z.null()]).optional(), "applicationStatus": z.enum(["idle","running","done","error"]).optional(), "healthCheckSwarm": z.union([z.union([z.object({ "Test": z.array(z.string()).optional(), "Interval": z.number().optional(), "Timeout": z.number().optional(), "StartPeriod": z.number().optional(), "Retries": z.number().optional() }).strict(), z.null()]), z.null()]).optional(), "restartPolicySwarm": z.union([z.union([z.object({ "Condition": z.string().optional(), "Delay": z.number().optional(), "MaxAttempts": z.number().optional(), "Window": z.number().optional() }).strict(), z.null()]), z.null()]).optional(), "placementSwarm": z.union([z.union([z.object({ "Constraints": z.array(z.string()).optional(), "Preferences": z.array(z.object({ "Spread": z.object({ "SpreadDescriptor": z.string() }) }).strict()).optional(), "MaxReplicas": z.number().optional(), "Platforms": z.array(z.object({ "Architecture": z.string(), "OS": z.string() }).strict()).optional() }).strict(), z.null()]), z.null()]).optional(), "updateConfigSwarm": z.union([z.union([z.object({ "Parallelism": z.number(), "Delay": z.number().optional(), "FailureAction": z.string().optional(), "Monitor": z.number().optional(), "MaxFailureRatio": z.number().optional(), "Order": z.string() }).strict(), z.null()]), z.null()]).optional(), "rollbackConfigSwarm": z.union([z.union([z.object({ "Parallelism": z.number(), "Delay": z.number().optional(), "FailureAction": z.string().optional(), "Monitor": z.number().optional(), "MaxFailureRatio": z.number().optional(), "Order": z.string() }).strict(), z.null()]), z.null()]).optional(), "modeSwarm": z.union([z.union([z.object({ "Replicated": z.object({ "Replicas": z.number().optional() }).strict().optional(), "Global": z.object({}).optional(), "ReplicatedJob": z.object({ "MaxConcurrent": z.number().optional(), "TotalCompletions": z.number().optional() }).strict().optional(), "GlobalJob": z.object({}).optional() }).strict(), z.null()]), z.null()]).optional(), "labelsSwarm": z.union([z.union([z.record(z.string()), z.null()]), z.null()]).optional(), "networkSwarm": z.union([z.union([z.array(z.object({ "Target": z.string().optional(), "Aliases": z.array(z.string()).optional(), "DriverOpts": z.record(z.string()).optional() }).strict()), z.null()]), z.null()]).optional(), "stopGracePeriodSwarm": z.union([z.number(), z.null()]).optional(), "endpointSpecSwarm": z.union([z.union([z.object({ "Mode": z.string().optional(), "Ports": z.array(z.object({ "Protocol": z.string().optional(), "TargetPort": z.number().optional(), "PublishedPort": z.number().optional(), "PublishMode": z.string().optional() }).strict()).optional() }).strict(), z.null()]), z.null()]).optional(), "logDriverSwarm": z.union([z.union([z.object({ "Name": z.string().optional(), "Options": z.record(z.string()).optional() }).strict(), z.null()]), z.null()]).optional(), "replicas": z.number().optional(), "networkIds": z.union([z.array(z.string()), z.null()]).optional(), "detachDokployNetwork": z.boolean().optional(), "createdAt": z.string().optional() }),
-    annotations: {
-      title: "Libsql Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "libsql-move",
-    description: "Move a libSQL database to another environment. Requires: libsqlId, targetEnvironmentId. [POST /libsql.move]",
-    tag: "libsql",
-    method: "POST",
-    path: "/libsql.move",
-    schema: z.object({ "libsqlId": z.string(), "targetEnvironmentId": z.string() }),
-    annotations: {
-      title: "Libsql Move",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "libsql-rebuild",
-    description: "Rebuild a libSQL database. Requires: libsqlId. [POST /libsql.rebuild]",
-    tag: "libsql",
-    method: "POST",
-    path: "/libsql.rebuild",
-    schema: z.object({ "libsqlId": z.string() }),
-    annotations: {
-      title: "Libsql Rebuild",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "libsql-readLogs",
-    description: "Read the logs of a libSQL database. Requires: libsqlId. [GET /libsql.readLogs]",
-    tag: "libsql",
-    method: "GET",
-    path: "/libsql.readLogs",
-    schema: z.object({ "libsqlId": z.string().min(1), "tail": z.number().int().gte(1).lte(10000).default(100), "since": z.string().regex(new RegExp("^(all|\\d+[smhd])$")).default("all"), "search": z.string().regex(new RegExp("^[a-zA-Z0-9 ._-]{0,500}$")).optional() }),
-    annotations: {
-      title: "Libsql ReadLogs",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "telemetryProvider-create",
-    description: "Create a telemetry provider. Requires: name, providerType, signals. [POST /telemetryProvider.create]",
-    tag: "telemetryProvider",
-    method: "POST",
-    path: "/telemetryProvider.create",
-    schema: z.object({ "name": z.string().min(1), "providerType": z.enum(["loki","datadog","betterstack","elasticsearch","splunk_hec","aws_cloudwatch","prometheus_remote_write","new_relic","influxdb"]), "signals": z.array(z.enum(["logs","metrics"])).min(1), "endpoint": z.union([z.union([z.string().min(1), z.null()]), z.null()]).optional(), "apiKey": z.union([z.union([z.string().min(1), z.null()]), z.null()]).optional(), "apiSecret": z.union([z.union([z.string().min(1), z.null()]), z.null()]).optional(), "extraConfig": z.union([z.union([z.record(z.any()), z.null()]), z.null()]).optional(), "enabled": z.boolean().optional() }),
-    annotations: {
-      title: "TelemetryProvider Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "telemetryProvider-update",
-    description: "Update a telemetry provider. Requires: telemetryProviderId. [POST /telemetryProvider.update]",
-    tag: "telemetryProvider",
-    method: "POST",
-    path: "/telemetryProvider.update",
-    schema: z.object({ "name": z.string().min(1).optional(), "providerType": z.enum(["loki","datadog","betterstack","elasticsearch","splunk_hec","aws_cloudwatch","prometheus_remote_write","new_relic","influxdb"]).optional(), "signals": z.array(z.enum(["logs","metrics"])).min(1).optional(), "endpoint": z.union([z.union([z.string().min(1), z.null()]), z.null()]).optional(), "apiKey": z.union([z.union([z.string().min(1), z.null()]), z.null()]).optional(), "apiSecret": z.union([z.union([z.string().min(1), z.null()]), z.null()]).optional(), "extraConfig": z.union([z.union([z.record(z.any()), z.null()]), z.null()]).optional(), "enabled": z.boolean().optional(), "telemetryProviderId": z.string().min(1) }),
-    annotations: {
-      title: "TelemetryProvider Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "telemetryProvider-remove",
-    description: "Delete a telemetry provider. Requires: telemetryProviderId. [POST /telemetryProvider.remove]",
-    tag: "telemetryProvider",
-    method: "POST",
-    path: "/telemetryProvider.remove",
-    schema: z.object({ "telemetryProviderId": z.string().min(1) }),
-    annotations: {
-      title: "TelemetryProvider Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "telemetryProvider-all",
-    description: "List telemetry providers. [GET /telemetryProvider.all]",
-    tag: "telemetryProvider",
-    method: "GET",
-    path: "/telemetryProvider.all",
-    schema: z.object({}),
-    annotations: {
-      title: "TelemetryProvider All",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "telemetryProvider-one",
-    description: "Get a telemetry provider by ID. Requires: telemetryProviderId. [GET /telemetryProvider.one]",
-    tag: "telemetryProvider",
-    method: "GET",
-    path: "/telemetryProvider.one",
-    schema: z.object({ "telemetryProviderId": z.string().min(1) }),
-    annotations: {
-      title: "TelemetryProvider One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "telemetryProvider-testConnection",
-    description: "Test the connection to a telemetry provider. Requires: providerType, signals. [POST /telemetryProvider.testConnection]",
-    tag: "telemetryProvider",
-    method: "POST",
-    path: "/telemetryProvider.testConnection",
-    schema: z.object({ "name": z.string().min(1).optional(), "providerType": z.enum(["loki","datadog","betterstack","elasticsearch","splunk_hec","aws_cloudwatch","prometheus_remote_write","new_relic","influxdb"]), "signals": z.array(z.enum(["logs","metrics"])).min(1), "endpoint": z.union([z.union([z.string().min(1), z.null()]), z.null()]).optional(), "apiKey": z.union([z.union([z.string().min(1), z.null()]), z.null()]).optional(), "apiSecret": z.union([z.union([z.string().min(1), z.null()]), z.null()]).optional(), "extraConfig": z.union([z.union([z.record(z.any()), z.null()]), z.null()]).optional(), "enabled": z.boolean().optional() }),
-    annotations: {
-      title: "TelemetryProvider TestConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "telemetryProvider-testConnectionById",
-    description: "Test connection by ID (telemetry provider). Requires: telemetryProviderId. [POST /telemetryProvider.testConnectionById]",
-    tag: "telemetryProvider",
-    method: "POST",
-    path: "/telemetryProvider.testConnectionById",
-    schema: z.object({ "telemetryProviderId": z.string().min(1), "signals": z.array(z.enum(["logs","metrics"])).min(1).optional() }),
-    annotations: {
-      title: "TelemetryProvider TestConnectionById",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "telemetryProvider-serverStatus",
-    description: "Server status (telemetry provider). [GET /telemetryProvider.serverStatus]",
-    tag: "telemetryProvider",
-    method: "GET",
-    path: "/telemetryProvider.serverStatus",
-    schema: z.object({}),
-    annotations: {
-      title: "TelemetryProvider ServerStatus",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "telemetryProvider-deployOnServer",
-    description: "Deploy on server (telemetry provider). Requires: providerIds. [POST /telemetryProvider.deployOnServer]",
-    tag: "telemetryProvider",
-    method: "POST",
-    path: "/telemetryProvider.deployOnServer",
-    schema: z.object({ "serverId": z.union([z.string().min(1), z.null()]).optional(), "providerIds": z.array(z.string()).min(1) }),
-    annotations: {
-      title: "TelemetryProvider DeployOnServer",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "telemetryProvider-removeOnServer",
-    description: "Remove on server (telemetry provider). [POST /telemetryProvider.removeOnServer]",
-    tag: "telemetryProvider",
-    method: "POST",
-    path: "/telemetryProvider.removeOnServer",
-    schema: z.object({ "serverId": z.union([z.string().min(1), z.null()]).optional() }),
-    annotations: {
-      title: "TelemetryProvider RemoveOnServer",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "telemetryProvider-availableTypes",
-    description: "Available types (telemetry provider). [GET /telemetryProvider.availableTypes]",
-    tag: "telemetryProvider",
-    method: "GET",
-    path: "/telemetryProvider.availableTypes",
-    schema: z.object({}),
-    annotations: {
-      title: "TelemetryProvider AvailableTypes",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mariadb-create",
-    description: "Create a MariaDB database. Requires: name, environmentId, databaseName, databaseUser, databasePassword. [POST /mariadb.create]",
-    tag: "mariadb",
-    method: "POST",
-    path: "/mariadb.create",
-    schema: z.object({ "name": z.string().min(1), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63).optional(), "dockerImage": z.string().default("mariadb:6"), "databaseRootPassword": z.string().regex(new RegExp("^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$")).optional(), "environmentId": z.string(), "description": z.union([z.string(), z.null()]).optional(), "databaseName": z.string().min(1), "databaseUser": z.string().min(1), "databasePassword": z.string().regex(new RegExp("^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$")), "serverId": z.union([z.string(), z.null()]).optional() }),
-    annotations: {
-      title: "Mariadb Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mariadb-one",
-    description: "Get a MariaDB database by ID. Requires: mariadbId. [GET /mariadb.one]",
-    tag: "mariadb",
-    method: "GET",
-    path: "/mariadb.one",
-    schema: z.object({ "mariadbId": z.string().min(1) }),
-    annotations: {
-      title: "Mariadb One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mariadb-start",
-    description: "Start a MariaDB database. Requires: mariadbId. [POST /mariadb.start]",
-    tag: "mariadb",
-    method: "POST",
-    path: "/mariadb.start",
-    schema: z.object({ "mariadbId": z.string().min(1) }),
-    annotations: {
-      title: "Mariadb Start",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mariadb-stop",
-    description: "Stop a MariaDB database. Requires: mariadbId. [POST /mariadb.stop]",
-    tag: "mariadb",
-    method: "POST",
-    path: "/mariadb.stop",
-    schema: z.object({ "mariadbId": z.string().min(1) }),
-    annotations: {
-      title: "Mariadb Stop",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mariadb-saveExternalPort",
-    description: "Set the external port of a MariaDB database. Requires: mariadbId, externalPort. [POST /mariadb.saveExternalPort]",
-    tag: "mariadb",
-    method: "POST",
-    path: "/mariadb.saveExternalPort",
-    schema: z.object({ "mariadbId": z.string(), "externalPort": z.union([z.number(), z.null()]) }),
-    annotations: {
-      title: "Mariadb SaveExternalPort",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mariadb-deploy",
-    description: "Deploy a MariaDB database. Requires: mariadbId. [POST /mariadb.deploy]",
-    tag: "mariadb",
-    method: "POST",
-    path: "/mariadb.deploy",
-    schema: z.object({ "mariadbId": z.string() }),
-    annotations: {
-      title: "Mariadb Deploy",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mariadb-changeStatus",
-    description: "Set the status of a MariaDB database. Requires: mariadbId, applicationStatus. [POST /mariadb.changeStatus]",
-    tag: "mariadb",
-    method: "POST",
-    path: "/mariadb.changeStatus",
-    schema: z.object({ "mariadbId": z.string(), "applicationStatus": z.enum(["idle","running","done","error"]) }),
-    annotations: {
-      title: "Mariadb ChangeStatus",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mariadb-remove",
-    description: "Delete a MariaDB database. Requires: mariadbId. [POST /mariadb.remove]",
-    tag: "mariadb",
-    method: "POST",
-    path: "/mariadb.remove",
-    schema: z.object({ "mariadbId": z.string().min(1) }),
-    annotations: {
-      title: "Mariadb Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mariadb-saveEnvironment",
-    description: "Replace the environment variables of a MariaDB database. Overwrites the whole block, so send the complete set of variables. Requires: mariadbId, env. [POST /mariadb.saveEnvironment]",
-    tag: "mariadb",
-    method: "POST",
-    path: "/mariadb.saveEnvironment",
-    schema: z.object({ "mariadbId": z.string(), "env": z.union([z.string(), z.null()]) }),
-    annotations: {
-      title: "Mariadb SaveEnvironment",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mariadb-reload",
-    description: "Reload a MariaDB database. Requires: mariadbId, appName. [POST /mariadb.reload]",
-    tag: "mariadb",
-    method: "POST",
-    path: "/mariadb.reload",
-    schema: z.object({ "mariadbId": z.string(), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63) }),
-    annotations: {
-      title: "Mariadb Reload",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mariadb-update",
-    description: "Update a MariaDB database. Requires: mariadbId. [POST /mariadb.update]",
-    tag: "mariadb",
-    method: "POST",
-    path: "/mariadb.update",
-    schema: z.object({ "mariadbId": z.string().min(1), "name": z.string().min(1).optional(), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63).optional(), "description": z.union([z.string(), z.null()]).optional(), "databaseName": z.string().min(1).optional(), "databaseUser": z.string().min(1).optional(), "databasePassword": z.string().regex(new RegExp("^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$")).optional(), "databaseRootPassword": z.string().regex(new RegExp("^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$")).optional(), "dockerImage": z.string().optional(), "command": z.union([z.string(), z.null()]).optional(), "args": z.union([z.array(z.string()), z.null()]).optional(), "env": z.union([z.string(), z.null()]).optional(), "memoryReservation": z.union([z.string(), z.null()]).optional(), "memoryLimit": z.union([z.string(), z.null()]).optional(), "cpuReservation": z.union([z.string(), z.null()]).optional(), "cpuLimit": z.union([z.string(), z.null()]).optional(), "shmSize": z.union([z.string().regex(new RegExp("^[1-9]\\d*$")), z.null()]).optional(), "externalPort": z.union([z.number(), z.null()]).optional(), "applicationStatus": z.enum(["idle","running","done","error"]).optional(), "healthCheckSwarm": z.union([z.union([z.object({ "Test": z.array(z.string()).optional(), "Interval": z.number().optional(), "Timeout": z.number().optional(), "StartPeriod": z.number().optional(), "Retries": z.number().optional() }).strict(), z.null()]), z.null()]).optional(), "restartPolicySwarm": z.union([z.union([z.object({ "Condition": z.string().optional(), "Delay": z.number().optional(), "MaxAttempts": z.number().optional(), "Window": z.number().optional() }).strict(), z.null()]), z.null()]).optional(), "placementSwarm": z.union([z.union([z.object({ "Constraints": z.array(z.string()).optional(), "Preferences": z.array(z.object({ "Spread": z.object({ "SpreadDescriptor": z.string() }) }).strict()).optional(), "MaxReplicas": z.number().optional(), "Platforms": z.array(z.object({ "Architecture": z.string(), "OS": z.string() }).strict()).optional() }).strict(), z.null()]), z.null()]).optional(), "updateConfigSwarm": z.union([z.union([z.object({ "Parallelism": z.number(), "Delay": z.number().optional(), "FailureAction": z.string().optional(), "Monitor": z.number().optional(), "MaxFailureRatio": z.number().optional(), "Order": z.string() }).strict(), z.null()]), z.null()]).optional(), "rollbackConfigSwarm": z.union([z.union([z.object({ "Parallelism": z.number(), "Delay": z.number().optional(), "FailureAction": z.string().optional(), "Monitor": z.number().optional(), "MaxFailureRatio": z.number().optional(), "Order": z.string() }).strict(), z.null()]), z.null()]).optional(), "modeSwarm": z.union([z.union([z.object({ "Replicated": z.object({ "Replicas": z.number().optional() }).strict().optional(), "Global": z.object({}).optional(), "ReplicatedJob": z.object({ "MaxConcurrent": z.number().optional(), "TotalCompletions": z.number().optional() }).strict().optional(), "GlobalJob": z.object({}).optional() }).strict(), z.null()]), z.null()]).optional(), "labelsSwarm": z.union([z.union([z.record(z.string()), z.null()]), z.null()]).optional(), "networkSwarm": z.union([z.union([z.array(z.object({ "Target": z.string().optional(), "Aliases": z.array(z.string()).optional(), "DriverOpts": z.record(z.string()).optional() }).strict()), z.null()]), z.null()]).optional(), "stopGracePeriodSwarm": z.union([z.number(), z.null()]).optional(), "endpointSpecSwarm": z.union([z.union([z.object({ "Mode": z.string().optional(), "Ports": z.array(z.object({ "Protocol": z.string().optional(), "TargetPort": z.number().optional(), "PublishedPort": z.number().optional(), "PublishMode": z.string().optional() }).strict()).optional() }).strict(), z.null()]), z.null()]).optional(), "logDriverSwarm": z.union([z.union([z.object({ "Name": z.string().optional(), "Options": z.record(z.string()).optional() }).strict(), z.null()]), z.null()]).optional(), "ulimitsSwarm": z.union([z.union([z.array(z.object({ "Name": z.string().min(1), "Soft": z.number().int().gte(-1).lte(9007199254740991), "Hard": z.number().int().gte(-1).lte(9007199254740991) }).strict()), z.null()]), z.null()]).optional(), "replicas": z.number().optional(), "createdAt": z.string().optional(), "networkIds": z.union([z.array(z.string()), z.null()]).optional(), "detachDokployNetwork": z.boolean().optional() }),
-    annotations: {
-      title: "Mariadb Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mariadb-changePassword",
-    description: "Change the password of a MariaDB database. Requires: mariadbId, password. [POST /mariadb.changePassword]",
-    tag: "mariadb",
-    method: "POST",
-    path: "/mariadb.changePassword",
-    schema: z.object({ "mariadbId": z.string().min(1), "password": z.string().regex(new RegExp("^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$")).min(1), "type": z.enum(["user","root"]).default("user") }),
-    annotations: {
-      title: "Mariadb ChangePassword",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mariadb-move",
-    description: "Move a MariaDB database to another environment. Requires: mariadbId, targetEnvironmentId. [POST /mariadb.move]",
-    tag: "mariadb",
-    method: "POST",
-    path: "/mariadb.move",
-    schema: z.object({ "mariadbId": z.string(), "targetEnvironmentId": z.string() }),
-    annotations: {
-      title: "Mariadb Move",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mariadb-rebuild",
-    description: "Rebuild a MariaDB database. Requires: mariadbId. [POST /mariadb.rebuild]",
-    tag: "mariadb",
-    method: "POST",
-    path: "/mariadb.rebuild",
-    schema: z.object({ "mariadbId": z.string() }),
-    annotations: {
-      title: "Mariadb Rebuild",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mariadb-search",
-    description: "Search MariaDB databases. [GET /mariadb.search]",
-    tag: "mariadb",
-    method: "GET",
-    path: "/mariadb.search",
-    schema: z.object({ "q": z.string().optional(), "name": z.string().optional(), "appName": z.string().optional(), "description": z.string().optional(), "projectId": z.string().optional(), "environmentId": z.string().optional(), "limit": z.number().gte(1).lte(100).default(20), "offset": z.number().gte(0).default(0) }),
-    annotations: {
-      title: "Mariadb Search",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mariadb-readLogs",
-    description: "Read the logs of a MariaDB database. Requires: mariadbId. [GET /mariadb.readLogs]",
-    tag: "mariadb",
-    method: "GET",
-    path: "/mariadb.readLogs",
-    schema: z.object({ "mariadbId": z.string().min(1), "tail": z.number().int().gte(1).lte(10000).default(100), "since": z.string().regex(new RegExp("^(all|\\d+[smhd])$")).default("all"), "search": z.string().regex(new RegExp("^[a-zA-Z0-9 ._-]{0,500}$")).optional() }),
-    annotations: {
-      title: "Mariadb ReadLogs",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mongo-create",
-    description: "Create a MongoDB database. Requires: name, environmentId, databaseUser, databasePassword. [POST /mongo.create]",
-    tag: "mongo",
-    method: "POST",
-    path: "/mongo.create",
-    schema: z.object({ "name": z.string().min(1), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63).optional(), "dockerImage": z.string().default("mongo:15"), "environmentId": z.string(), "description": z.union([z.string(), z.null()]).optional(), "databaseUser": z.string().min(1), "databasePassword": z.string().regex(new RegExp("^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$")), "serverId": z.union([z.string(), z.null()]).optional(), "replicaSets": z.union([z.boolean().default(false), z.null()]).optional() }),
-    annotations: {
-      title: "Mongo Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mongo-one",
-    description: "Get a MongoDB database by ID. Requires: mongoId. [GET /mongo.one]",
-    tag: "mongo",
-    method: "GET",
-    path: "/mongo.one",
-    schema: z.object({ "mongoId": z.string().min(1) }),
-    annotations: {
-      title: "Mongo One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mongo-start",
-    description: "Start a MongoDB database. Requires: mongoId. [POST /mongo.start]",
-    tag: "mongo",
-    method: "POST",
-    path: "/mongo.start",
-    schema: z.object({ "mongoId": z.string().min(1) }),
-    annotations: {
-      title: "Mongo Start",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mongo-stop",
-    description: "Stop a MongoDB database. Requires: mongoId. [POST /mongo.stop]",
-    tag: "mongo",
-    method: "POST",
-    path: "/mongo.stop",
-    schema: z.object({ "mongoId": z.string().min(1) }),
-    annotations: {
-      title: "Mongo Stop",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mongo-saveExternalPort",
-    description: "Set the external port of a MongoDB database. Requires: mongoId, externalPort. [POST /mongo.saveExternalPort]",
-    tag: "mongo",
-    method: "POST",
-    path: "/mongo.saveExternalPort",
-    schema: z.object({ "mongoId": z.string(), "externalPort": z.union([z.number(), z.null()]) }),
-    annotations: {
-      title: "Mongo SaveExternalPort",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mongo-deploy",
-    description: "Deploy a MongoDB database. Requires: mongoId. [POST /mongo.deploy]",
-    tag: "mongo",
-    method: "POST",
-    path: "/mongo.deploy",
-    schema: z.object({ "mongoId": z.string() }),
-    annotations: {
-      title: "Mongo Deploy",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mongo-changeStatus",
-    description: "Set the status of a MongoDB database. Requires: mongoId, applicationStatus. [POST /mongo.changeStatus]",
-    tag: "mongo",
-    method: "POST",
-    path: "/mongo.changeStatus",
-    schema: z.object({ "mongoId": z.string(), "applicationStatus": z.enum(["idle","running","done","error"]) }),
-    annotations: {
-      title: "Mongo ChangeStatus",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mongo-reload",
-    description: "Reload a MongoDB database. Requires: mongoId, appName. [POST /mongo.reload]",
-    tag: "mongo",
-    method: "POST",
-    path: "/mongo.reload",
-    schema: z.object({ "mongoId": z.string(), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63) }),
-    annotations: {
-      title: "Mongo Reload",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mongo-remove",
-    description: "Delete a MongoDB database. Requires: mongoId. [POST /mongo.remove]",
-    tag: "mongo",
-    method: "POST",
-    path: "/mongo.remove",
-    schema: z.object({ "mongoId": z.string().min(1) }),
-    annotations: {
-      title: "Mongo Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mongo-saveEnvironment",
-    description: "Replace the environment variables of a MongoDB database. Overwrites the whole block, so send the complete set of variables. Requires: mongoId, env. [POST /mongo.saveEnvironment]",
-    tag: "mongo",
-    method: "POST",
-    path: "/mongo.saveEnvironment",
-    schema: z.object({ "mongoId": z.string(), "env": z.union([z.string(), z.null()]) }),
-    annotations: {
-      title: "Mongo SaveEnvironment",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mongo-update",
-    description: "Update a MongoDB database. Requires: mongoId. [POST /mongo.update]",
-    tag: "mongo",
-    method: "POST",
-    path: "/mongo.update",
-    schema: z.object({ "mongoId": z.string().min(1), "name": z.string().min(1).optional(), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63).optional(), "description": z.union([z.string(), z.null()]).optional(), "databaseUser": z.string().min(1).optional(), "databasePassword": z.string().regex(new RegExp("^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$")).optional(), "dockerImage": z.string().optional(), "command": z.union([z.string(), z.null()]).optional(), "args": z.union([z.array(z.string()), z.null()]).optional(), "env": z.union([z.string(), z.null()]).optional(), "memoryReservation": z.union([z.string(), z.null()]).optional(), "memoryLimit": z.union([z.string(), z.null()]).optional(), "cpuReservation": z.union([z.string(), z.null()]).optional(), "cpuLimit": z.union([z.string(), z.null()]).optional(), "shmSize": z.union([z.string().regex(new RegExp("^[1-9]\\d*$")), z.null()]).optional(), "externalPort": z.union([z.number(), z.null()]).optional(), "applicationStatus": z.enum(["idle","running","done","error"]).optional(), "healthCheckSwarm": z.union([z.union([z.object({ "Test": z.array(z.string()).optional(), "Interval": z.number().optional(), "Timeout": z.number().optional(), "StartPeriod": z.number().optional(), "Retries": z.number().optional() }).strict(), z.null()]), z.null()]).optional(), "restartPolicySwarm": z.union([z.union([z.object({ "Condition": z.string().optional(), "Delay": z.number().optional(), "MaxAttempts": z.number().optional(), "Window": z.number().optional() }).strict(), z.null()]), z.null()]).optional(), "placementSwarm": z.union([z.union([z.object({ "Constraints": z.array(z.string()).optional(), "Preferences": z.array(z.object({ "Spread": z.object({ "SpreadDescriptor": z.string() }) }).strict()).optional(), "MaxReplicas": z.number().optional(), "Platforms": z.array(z.object({ "Architecture": z.string(), "OS": z.string() }).strict()).optional() }).strict(), z.null()]), z.null()]).optional(), "updateConfigSwarm": z.union([z.union([z.object({ "Parallelism": z.number(), "Delay": z.number().optional(), "FailureAction": z.string().optional(), "Monitor": z.number().optional(), "MaxFailureRatio": z.number().optional(), "Order": z.string() }).strict(), z.null()]), z.null()]).optional(), "rollbackConfigSwarm": z.union([z.union([z.object({ "Parallelism": z.number(), "Delay": z.number().optional(), "FailureAction": z.string().optional(), "Monitor": z.number().optional(), "MaxFailureRatio": z.number().optional(), "Order": z.string() }).strict(), z.null()]), z.null()]).optional(), "modeSwarm": z.union([z.union([z.object({ "Replicated": z.object({ "Replicas": z.number().optional() }).strict().optional(), "Global": z.object({}).optional(), "ReplicatedJob": z.object({ "MaxConcurrent": z.number().optional(), "TotalCompletions": z.number().optional() }).strict().optional(), "GlobalJob": z.object({}).optional() }).strict(), z.null()]), z.null()]).optional(), "labelsSwarm": z.union([z.union([z.record(z.string()), z.null()]), z.null()]).optional(), "networkSwarm": z.union([z.union([z.array(z.object({ "Target": z.string().optional(), "Aliases": z.array(z.string()).optional(), "DriverOpts": z.record(z.string()).optional() }).strict()), z.null()]), z.null()]).optional(), "stopGracePeriodSwarm": z.union([z.number(), z.null()]).optional(), "endpointSpecSwarm": z.union([z.union([z.object({ "Mode": z.string().optional(), "Ports": z.array(z.object({ "Protocol": z.string().optional(), "TargetPort": z.number().optional(), "PublishedPort": z.number().optional(), "PublishMode": z.string().optional() }).strict()).optional() }).strict(), z.null()]), z.null()]).optional(), "logDriverSwarm": z.union([z.union([z.object({ "Name": z.string().optional(), "Options": z.record(z.string()).optional() }).strict(), z.null()]), z.null()]).optional(), "ulimitsSwarm": z.union([z.union([z.array(z.object({ "Name": z.string().min(1), "Soft": z.number().int().gte(-1).lte(9007199254740991), "Hard": z.number().int().gte(-1).lte(9007199254740991) }).strict()), z.null()]), z.null()]).optional(), "replicas": z.number().optional(), "createdAt": z.string().optional(), "replicaSets": z.boolean().optional(), "networkIds": z.union([z.array(z.string()), z.null()]).optional(), "detachDokployNetwork": z.boolean().optional() }),
-    annotations: {
-      title: "Mongo Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mongo-changePassword",
-    description: "Change the password of a MongoDB database. Requires: mongoId, password. [POST /mongo.changePassword]",
-    tag: "mongo",
-    method: "POST",
-    path: "/mongo.changePassword",
-    schema: z.object({ "mongoId": z.string().min(1), "password": z.string().regex(new RegExp("^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$")).min(1) }),
-    annotations: {
-      title: "Mongo ChangePassword",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mongo-move",
-    description: "Move a MongoDB database to another environment. Requires: mongoId, targetEnvironmentId. [POST /mongo.move]",
-    tag: "mongo",
-    method: "POST",
-    path: "/mongo.move",
-    schema: z.object({ "mongoId": z.string(), "targetEnvironmentId": z.string() }),
-    annotations: {
-      title: "Mongo Move",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mongo-rebuild",
-    description: "Rebuild a MongoDB database. Requires: mongoId. [POST /mongo.rebuild]",
-    tag: "mongo",
-    method: "POST",
-    path: "/mongo.rebuild",
-    schema: z.object({ "mongoId": z.string() }),
-    annotations: {
-      title: "Mongo Rebuild",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mongo-search",
-    description: "Search MongoDB databases. [GET /mongo.search]",
-    tag: "mongo",
-    method: "GET",
-    path: "/mongo.search",
-    schema: z.object({ "q": z.string().optional(), "name": z.string().optional(), "appName": z.string().optional(), "description": z.string().optional(), "projectId": z.string().optional(), "environmentId": z.string().optional(), "limit": z.number().gte(1).lte(100).default(20), "offset": z.number().gte(0).default(0) }),
-    annotations: {
-      title: "Mongo Search",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mongo-readLogs",
-    description: "Read the logs of a MongoDB database. Requires: mongoId. [GET /mongo.readLogs]",
-    tag: "mongo",
-    method: "GET",
-    path: "/mongo.readLogs",
-    schema: z.object({ "mongoId": z.string().min(1), "tail": z.number().int().gte(1).lte(10000).default(100), "since": z.string().regex(new RegExp("^(all|\\d+[smhd])$")).default("all"), "search": z.string().regex(new RegExp("^[a-zA-Z0-9 ._-]{0,500}$")).optional() }),
-    annotations: {
-      title: "Mongo ReadLogs",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mounts-create",
-    description: "Create a mount. Requires: type, mountPath, serviceId. [POST /mounts.create]",
-    tag: "mounts",
-    method: "POST",
-    path: "/mounts.create",
-    schema: z.object({ "type": z.enum(["bind","volume","file"]), "hostPath": z.union([z.string(), z.null()]).optional(), "volumeName": z.union([z.string(), z.null()]).optional(), "content": z.union([z.string(), z.null()]).optional(), "mountPath": z.string().min(1), "filePath": z.union([z.string(), z.null()]).optional(), "serviceType": z.enum(["application","postgres","mysql","mariadb","mongo","redis","compose","libsql"]).optional(), "serviceId": z.string().min(1) }),
-    annotations: {
-      title: "Mounts Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mounts-remove",
-    description: "Delete a mount. Requires: mountId. [POST /mounts.remove]",
-    tag: "mounts",
-    method: "POST",
-    path: "/mounts.remove",
-    schema: z.object({ "mountId": z.string() }),
-    annotations: {
-      title: "Mounts Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mounts-one",
-    description: "Get a mount by ID. Requires: mountId. [GET /mounts.one]",
-    tag: "mounts",
-    method: "GET",
-    path: "/mounts.one",
-    schema: z.object({ "mountId": z.string().min(1) }),
-    annotations: {
-      title: "Mounts One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mounts-readFileContent",
-    description: "Read file content (mount). Requires: mountId. [GET /mounts.readFileContent]",
-    tag: "mounts",
-    method: "GET",
-    path: "/mounts.readFileContent",
-    schema: z.object({ "mountId": z.string().min(1) }),
-    annotations: {
-      title: "Mounts ReadFileContent",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mounts-update",
-    description: "Update a mount. Requires: mountId. [POST /mounts.update]",
-    tag: "mounts",
-    method: "POST",
-    path: "/mounts.update",
-    schema: z.object({ "type": z.enum(["bind","volume","file"]).optional(), "hostPath": z.union([z.string(), z.null()]).optional(), "volumeName": z.union([z.string(), z.null()]).optional(), "content": z.union([z.string(), z.null()]).optional(), "mountPath": z.string().min(1).optional(), "filePath": z.union([z.string(), z.null()]).optional(), "mountId": z.string().min(1), "expectedContent": z.union([z.string(), z.null()]).optional() }),
-    annotations: {
-      title: "Mounts Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mounts-allNamedByApplicationId",
-    description: "All named by application ID (mount). Requires: applicationId. [GET /mounts.allNamedByApplicationId]",
-    tag: "mounts",
-    method: "GET",
-    path: "/mounts.allNamedByApplicationId",
-    schema: z.object({ "applicationId": z.string().min(1) }),
-    annotations: {
-      title: "Mounts AllNamedByApplicationId",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mounts-listByServiceId",
-    description: "List by service ID (mount). Requires: serviceType, serviceId. [GET /mounts.listByServiceId]",
-    tag: "mounts",
-    method: "GET",
-    path: "/mounts.listByServiceId",
-    schema: z.object({ "serviceType": z.string().min(1), "serviceId": z.string().min(1) }),
-    annotations: {
-      title: "Mounts ListByServiceId",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mysql-create",
-    description: "Create a MySQL database. Requires: name, environmentId, databaseName, databaseUser, databasePassword. [POST /mysql.create]",
-    tag: "mysql",
-    method: "POST",
-    path: "/mysql.create",
-    schema: z.object({ "name": z.string().min(1), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63).optional(), "dockerImage": z.string().default("mysql:8"), "environmentId": z.string(), "description": z.union([z.string(), z.null()]).optional(), "databaseName": z.string().min(1), "databaseUser": z.string().min(1), "databasePassword": z.string().regex(new RegExp("^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$")), "databaseRootPassword": z.string().regex(new RegExp("^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$")).optional(), "serverId": z.union([z.string(), z.null()]).optional() }),
-    annotations: {
-      title: "Mysql Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mysql-one",
-    description: "Get a MySQL database by ID. Requires: mysqlId. [GET /mysql.one]",
-    tag: "mysql",
-    method: "GET",
-    path: "/mysql.one",
-    schema: z.object({ "mysqlId": z.string().min(1) }),
-    annotations: {
-      title: "Mysql One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mysql-start",
-    description: "Start a MySQL database. Requires: mysqlId. [POST /mysql.start]",
-    tag: "mysql",
-    method: "POST",
-    path: "/mysql.start",
-    schema: z.object({ "mysqlId": z.string().min(1) }),
-    annotations: {
-      title: "Mysql Start",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mysql-stop",
-    description: "Stop a MySQL database. Requires: mysqlId. [POST /mysql.stop]",
-    tag: "mysql",
-    method: "POST",
-    path: "/mysql.stop",
-    schema: z.object({ "mysqlId": z.string().min(1) }),
-    annotations: {
-      title: "Mysql Stop",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mysql-saveExternalPort",
-    description: "Set the external port of a MySQL database. Requires: mysqlId, externalPort. [POST /mysql.saveExternalPort]",
-    tag: "mysql",
-    method: "POST",
-    path: "/mysql.saveExternalPort",
-    schema: z.object({ "mysqlId": z.string(), "externalPort": z.union([z.number(), z.null()]) }),
-    annotations: {
-      title: "Mysql SaveExternalPort",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mysql-deploy",
-    description: "Deploy a MySQL database. Requires: mysqlId. [POST /mysql.deploy]",
-    tag: "mysql",
-    method: "POST",
-    path: "/mysql.deploy",
-    schema: z.object({ "mysqlId": z.string() }),
-    annotations: {
-      title: "Mysql Deploy",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mysql-changeStatus",
-    description: "Set the status of a MySQL database. Requires: mysqlId, applicationStatus. [POST /mysql.changeStatus]",
-    tag: "mysql",
-    method: "POST",
-    path: "/mysql.changeStatus",
-    schema: z.object({ "mysqlId": z.string(), "applicationStatus": z.enum(["idle","running","done","error"]) }),
-    annotations: {
-      title: "Mysql ChangeStatus",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mysql-reload",
-    description: "Reload a MySQL database. Requires: mysqlId, appName. [POST /mysql.reload]",
-    tag: "mysql",
-    method: "POST",
-    path: "/mysql.reload",
-    schema: z.object({ "mysqlId": z.string(), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63) }),
-    annotations: {
-      title: "Mysql Reload",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mysql-remove",
-    description: "Delete a MySQL database. Requires: mysqlId. [POST /mysql.remove]",
-    tag: "mysql",
-    method: "POST",
-    path: "/mysql.remove",
-    schema: z.object({ "mysqlId": z.string().min(1) }),
-    annotations: {
-      title: "Mysql Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mysql-saveEnvironment",
-    description: "Replace the environment variables of a MySQL database. Overwrites the whole block, so send the complete set of variables. Requires: mysqlId, env. [POST /mysql.saveEnvironment]",
-    tag: "mysql",
-    method: "POST",
-    path: "/mysql.saveEnvironment",
-    schema: z.object({ "mysqlId": z.string(), "env": z.union([z.string(), z.null()]) }),
-    annotations: {
-      title: "Mysql SaveEnvironment",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mysql-update",
-    description: "Update a MySQL database. Requires: mysqlId. [POST /mysql.update]",
-    tag: "mysql",
-    method: "POST",
-    path: "/mysql.update",
-    schema: z.object({ "mysqlId": z.string().min(1), "name": z.string().min(1).optional(), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63).optional(), "description": z.union([z.string(), z.null()]).optional(), "databaseName": z.string().min(1).optional(), "databaseUser": z.string().min(1).optional(), "databasePassword": z.string().regex(new RegExp("^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$")).optional(), "databaseRootPassword": z.string().regex(new RegExp("^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$")).optional(), "dockerImage": z.string().optional(), "command": z.union([z.string(), z.null()]).optional(), "args": z.union([z.array(z.string()), z.null()]).optional(), "env": z.union([z.string(), z.null()]).optional(), "memoryReservation": z.union([z.string(), z.null()]).optional(), "memoryLimit": z.union([z.string(), z.null()]).optional(), "cpuReservation": z.union([z.string(), z.null()]).optional(), "cpuLimit": z.union([z.string(), z.null()]).optional(), "shmSize": z.union([z.string().regex(new RegExp("^[1-9]\\d*$")), z.null()]).optional(), "externalPort": z.union([z.number(), z.null()]).optional(), "applicationStatus": z.enum(["idle","running","done","error"]).optional(), "healthCheckSwarm": z.union([z.union([z.object({ "Test": z.array(z.string()).optional(), "Interval": z.number().optional(), "Timeout": z.number().optional(), "StartPeriod": z.number().optional(), "Retries": z.number().optional() }).strict(), z.null()]), z.null()]).optional(), "restartPolicySwarm": z.union([z.union([z.object({ "Condition": z.string().optional(), "Delay": z.number().optional(), "MaxAttempts": z.number().optional(), "Window": z.number().optional() }).strict(), z.null()]), z.null()]).optional(), "placementSwarm": z.union([z.union([z.object({ "Constraints": z.array(z.string()).optional(), "Preferences": z.array(z.object({ "Spread": z.object({ "SpreadDescriptor": z.string() }) }).strict()).optional(), "MaxReplicas": z.number().optional(), "Platforms": z.array(z.object({ "Architecture": z.string(), "OS": z.string() }).strict()).optional() }).strict(), z.null()]), z.null()]).optional(), "updateConfigSwarm": z.union([z.union([z.object({ "Parallelism": z.number(), "Delay": z.number().optional(), "FailureAction": z.string().optional(), "Monitor": z.number().optional(), "MaxFailureRatio": z.number().optional(), "Order": z.string() }).strict(), z.null()]), z.null()]).optional(), "rollbackConfigSwarm": z.union([z.union([z.object({ "Parallelism": z.number(), "Delay": z.number().optional(), "FailureAction": z.string().optional(), "Monitor": z.number().optional(), "MaxFailureRatio": z.number().optional(), "Order": z.string() }).strict(), z.null()]), z.null()]).optional(), "modeSwarm": z.union([z.union([z.object({ "Replicated": z.object({ "Replicas": z.number().optional() }).strict().optional(), "Global": z.object({}).optional(), "ReplicatedJob": z.object({ "MaxConcurrent": z.number().optional(), "TotalCompletions": z.number().optional() }).strict().optional(), "GlobalJob": z.object({}).optional() }).strict(), z.null()]), z.null()]).optional(), "labelsSwarm": z.union([z.union([z.record(z.string()), z.null()]), z.null()]).optional(), "networkSwarm": z.union([z.union([z.array(z.object({ "Target": z.string().optional(), "Aliases": z.array(z.string()).optional(), "DriverOpts": z.record(z.string()).optional() }).strict()), z.null()]), z.null()]).optional(), "stopGracePeriodSwarm": z.union([z.number(), z.null()]).optional(), "endpointSpecSwarm": z.union([z.union([z.object({ "Mode": z.string().optional(), "Ports": z.array(z.object({ "Protocol": z.string().optional(), "TargetPort": z.number().optional(), "PublishedPort": z.number().optional(), "PublishMode": z.string().optional() }).strict()).optional() }).strict(), z.null()]), z.null()]).optional(), "logDriverSwarm": z.union([z.union([z.object({ "Name": z.string().optional(), "Options": z.record(z.string()).optional() }).strict(), z.null()]), z.null()]).optional(), "ulimitsSwarm": z.union([z.union([z.array(z.object({ "Name": z.string().min(1), "Soft": z.number().int().gte(-1).lte(9007199254740991), "Hard": z.number().int().gte(-1).lte(9007199254740991) }).strict()), z.null()]), z.null()]).optional(), "replicas": z.number().optional(), "createdAt": z.string().optional(), "networkIds": z.union([z.array(z.string()), z.null()]).optional(), "detachDokployNetwork": z.boolean().optional() }),
-    annotations: {
-      title: "Mysql Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mysql-changePassword",
-    description: "Change the password of a MySQL database. Requires: mysqlId, password. [POST /mysql.changePassword]",
-    tag: "mysql",
-    method: "POST",
-    path: "/mysql.changePassword",
-    schema: z.object({ "mysqlId": z.string().min(1), "password": z.string().regex(new RegExp("^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$")).min(1), "type": z.enum(["user","root"]).default("user") }),
-    annotations: {
-      title: "Mysql ChangePassword",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mysql-move",
-    description: "Move a MySQL database to another environment. Requires: mysqlId, targetEnvironmentId. [POST /mysql.move]",
-    tag: "mysql",
-    method: "POST",
-    path: "/mysql.move",
-    schema: z.object({ "mysqlId": z.string(), "targetEnvironmentId": z.string() }),
-    annotations: {
-      title: "Mysql Move",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mysql-rebuild",
-    description: "Rebuild a MySQL database. Requires: mysqlId. [POST /mysql.rebuild]",
-    tag: "mysql",
-    method: "POST",
-    path: "/mysql.rebuild",
-    schema: z.object({ "mysqlId": z.string() }),
-    annotations: {
-      title: "Mysql Rebuild",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "mysql-search",
-    description: "Search MySQL databases. [GET /mysql.search]",
-    tag: "mysql",
-    method: "GET",
-    path: "/mysql.search",
-    schema: z.object({ "q": z.string().optional(), "name": z.string().optional(), "appName": z.string().optional(), "description": z.string().optional(), "projectId": z.string().optional(), "environmentId": z.string().optional(), "limit": z.number().gte(1).lte(100).default(20), "offset": z.number().gte(0).default(0) }),
-    annotations: {
-      title: "Mysql Search",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "mysql-readLogs",
-    description: "Read the logs of a MySQL database. Requires: mysqlId. [GET /mysql.readLogs]",
-    tag: "mysql",
-    method: "GET",
-    path: "/mysql.readLogs",
-    schema: z.object({ "mysqlId": z.string().min(1), "tail": z.number().int().gte(1).lte(10000).default(100), "since": z.string().regex(new RegExp("^(all|\\d+[smhd])$")).default("all"), "search": z.string().regex(new RegExp("^[a-zA-Z0-9 ._-]{0,500}$")).optional() }),
-    annotations: {
-      title: "Mysql ReadLogs",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-createSlack",
-    description: "Create slack (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, webhookUrl, channel. [POST /notification.createSlack]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.createSlack",
-    schema: z.object({ "appBuildError": z.boolean(), "databaseBackup": z.boolean(), "dokployBackup": z.boolean(), "volumeBackup": z.boolean(), "dokployRestart": z.boolean(), "name": z.string(), "appDeploy": z.boolean(), "dockerCleanup": z.boolean(), "serverThreshold": z.boolean(), "webhookUrl": z.string().min(1), "channel": z.string() }),
-    annotations: {
-      title: "Notification CreateSlack",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-updateSlack",
-    description: "Update slack (notification provider). Requires: notificationId, slackId. [POST /notification.updateSlack]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.updateSlack",
-    schema: z.object({ "appBuildError": z.boolean().optional(), "databaseBackup": z.boolean().optional(), "dokployBackup": z.boolean().optional(), "volumeBackup": z.boolean().optional(), "dokployRestart": z.boolean().optional(), "name": z.string().optional(), "appDeploy": z.boolean().optional(), "dockerCleanup": z.boolean().optional(), "serverThreshold": z.boolean().optional(), "webhookUrl": z.string().min(1).optional(), "channel": z.string().optional(), "notificationId": z.string().min(1), "slackId": z.string(), "organizationId": z.string().optional() }),
-    annotations: {
-      title: "Notification UpdateSlack",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-testSlackConnection",
-    description: "Test slack connection (notification provider). Requires: webhookUrl, channel. [POST /notification.testSlackConnection]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.testSlackConnection",
-    schema: z.object({ "webhookUrl": z.string().min(1), "channel": z.string() }),
-    annotations: {
-      title: "Notification TestSlackConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-createTelegram",
-    description: "Create telegram (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, botToken, chatId, messageThreadId. [POST /notification.createTelegram]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.createTelegram",
-    schema: z.object({ "appBuildError": z.boolean(), "databaseBackup": z.boolean(), "dokployBackup": z.boolean(), "volumeBackup": z.boolean(), "dokployRestart": z.boolean(), "name": z.string(), "appDeploy": z.boolean(), "dockerCleanup": z.boolean(), "serverThreshold": z.boolean(), "botToken": z.string().min(1), "chatId": z.string().min(1), "messageThreadId": z.string() }),
-    annotations: {
-      title: "Notification CreateTelegram",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-updateTelegram",
-    description: "Update telegram (notification provider). Requires: notificationId, telegramId. [POST /notification.updateTelegram]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.updateTelegram",
-    schema: z.object({ "appBuildError": z.boolean().optional(), "databaseBackup": z.boolean().optional(), "dokployBackup": z.boolean().optional(), "volumeBackup": z.boolean().optional(), "dokployRestart": z.boolean().optional(), "name": z.string().optional(), "appDeploy": z.boolean().optional(), "dockerCleanup": z.boolean().optional(), "serverThreshold": z.boolean().optional(), "botToken": z.string().min(1).optional(), "chatId": z.string().min(1).optional(), "messageThreadId": z.string().optional(), "notificationId": z.string().min(1), "telegramId": z.string().min(1), "organizationId": z.string().optional() }),
-    annotations: {
-      title: "Notification UpdateTelegram",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-testTelegramConnection",
-    description: "Test telegram connection (notification provider). Requires: botToken, chatId, messageThreadId. [POST /notification.testTelegramConnection]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.testTelegramConnection",
-    schema: z.object({ "botToken": z.string().min(1), "chatId": z.string().min(1), "messageThreadId": z.string() }),
-    annotations: {
-      title: "Notification TestTelegramConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-createDiscord",
-    description: "Create discord (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, webhookUrl, decoration. [POST /notification.createDiscord]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.createDiscord",
-    schema: z.object({ "appBuildError": z.boolean(), "databaseBackup": z.boolean(), "dokployBackup": z.boolean(), "volumeBackup": z.boolean(), "dokployRestart": z.boolean(), "name": z.string(), "appDeploy": z.boolean(), "dockerCleanup": z.boolean(), "serverThreshold": z.boolean(), "webhookUrl": z.string().min(1), "decoration": z.boolean() }),
-    annotations: {
-      title: "Notification CreateDiscord",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-updateDiscord",
-    description: "Update discord (notification provider). Requires: notificationId, discordId. [POST /notification.updateDiscord]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.updateDiscord",
-    schema: z.object({ "appBuildError": z.boolean().optional(), "databaseBackup": z.boolean().optional(), "dokployBackup": z.boolean().optional(), "volumeBackup": z.boolean().optional(), "dokployRestart": z.boolean().optional(), "name": z.string().optional(), "appDeploy": z.boolean().optional(), "dockerCleanup": z.boolean().optional(), "serverThreshold": z.boolean().optional(), "webhookUrl": z.string().min(1).optional(), "decoration": z.boolean().optional(), "notificationId": z.string().min(1), "discordId": z.string().min(1), "organizationId": z.string().optional() }),
-    annotations: {
-      title: "Notification UpdateDiscord",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-testDiscordConnection",
-    description: "Test discord connection (notification provider). Requires: webhookUrl. [POST /notification.testDiscordConnection]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.testDiscordConnection",
-    schema: z.object({ "webhookUrl": z.string().min(1), "decoration": z.boolean().optional() }),
-    annotations: {
-      title: "Notification TestDiscordConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-createEmail",
-    description: "Create email (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, smtpServer, smtpPort, username, password, fromAddress, toAddresses. [POST /notification.createEmail]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.createEmail",
-    schema: z.object({ "appBuildError": z.boolean(), "databaseBackup": z.boolean(), "dokployBackup": z.boolean(), "volumeBackup": z.boolean(), "dokployRestart": z.boolean(), "name": z.string(), "appDeploy": z.boolean(), "dockerCleanup": z.boolean(), "serverThreshold": z.boolean(), "smtpServer": z.string().min(1), "smtpPort": z.number().gte(1), "username": z.string().min(1), "password": z.string().min(1), "fromAddress": z.string().min(1), "toAddresses": z.array(z.string()).min(1) }),
-    annotations: {
-      title: "Notification CreateEmail",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-updateEmail",
-    description: "Update email (notification provider). Requires: notificationId, emailId. [POST /notification.updateEmail]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.updateEmail",
-    schema: z.object({ "appBuildError": z.boolean().optional(), "databaseBackup": z.boolean().optional(), "dokployBackup": z.boolean().optional(), "volumeBackup": z.boolean().optional(), "dokployRestart": z.boolean().optional(), "name": z.string().optional(), "appDeploy": z.boolean().optional(), "dockerCleanup": z.boolean().optional(), "serverThreshold": z.boolean().optional(), "smtpServer": z.string().min(1).optional(), "smtpPort": z.number().gte(1).optional(), "username": z.string().min(1).optional(), "password": z.string().min(1).optional(), "fromAddress": z.string().min(1).optional(), "toAddresses": z.array(z.string()).min(1).optional(), "notificationId": z.string().min(1), "emailId": z.string().min(1), "organizationId": z.string().optional() }),
-    annotations: {
-      title: "Notification UpdateEmail",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-testEmailConnection",
-    description: "Test email connection (notification provider). Requires: smtpServer, smtpPort, username, password, toAddresses, fromAddress. [POST /notification.testEmailConnection]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.testEmailConnection",
-    schema: z.object({ "smtpServer": z.string().min(1), "smtpPort": z.number().gte(1), "username": z.string().min(1), "password": z.string().min(1), "toAddresses": z.array(z.string()).min(1), "fromAddress": z.string().min(1) }),
-    annotations: {
-      title: "Notification TestEmailConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-createResend",
-    description: "Create resend (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, apiKey, fromAddress, toAddresses. [POST /notification.createResend]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.createResend",
-    schema: z.object({ "appBuildError": z.boolean(), "databaseBackup": z.boolean(), "dokployBackup": z.boolean(), "volumeBackup": z.boolean(), "dokployRestart": z.boolean(), "name": z.string(), "appDeploy": z.boolean(), "dockerCleanup": z.boolean(), "serverThreshold": z.boolean(), "apiKey": z.string().min(1), "fromAddress": z.string().min(1), "toAddresses": z.array(z.string()).min(1) }),
-    annotations: {
-      title: "Notification CreateResend",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-updateResend",
-    description: "Update resend (notification provider). Requires: notificationId, resendId. [POST /notification.updateResend]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.updateResend",
-    schema: z.object({ "appBuildError": z.boolean().optional(), "databaseBackup": z.boolean().optional(), "dokployBackup": z.boolean().optional(), "volumeBackup": z.boolean().optional(), "dokployRestart": z.boolean().optional(), "name": z.string().optional(), "appDeploy": z.boolean().optional(), "dockerCleanup": z.boolean().optional(), "serverThreshold": z.boolean().optional(), "apiKey": z.string().min(1).optional(), "fromAddress": z.string().min(1).optional(), "toAddresses": z.array(z.string()).min(1).optional(), "notificationId": z.string().min(1), "resendId": z.string().min(1), "organizationId": z.string().optional() }),
-    annotations: {
-      title: "Notification UpdateResend",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-testResendConnection",
-    description: "Test resend connection (notification provider). Requires: apiKey, fromAddress, toAddresses. [POST /notification.testResendConnection]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.testResendConnection",
-    schema: z.object({ "apiKey": z.string().min(1), "fromAddress": z.string().min(1), "toAddresses": z.array(z.string()).min(1) }),
-    annotations: {
-      title: "Notification TestResendConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-remove",
-    description: "Delete a notification provider. Requires: notificationId. [POST /notification.remove]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.remove",
-    schema: z.object({ "notificationId": z.string().min(1) }),
-    annotations: {
-      title: "Notification Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-one",
-    description: "Get a notification provider by ID. Requires: notificationId. [GET /notification.one]",
-    tag: "notification",
-    method: "GET",
-    path: "/notification.one",
-    schema: z.object({ "notificationId": z.string().min(1) }),
-    annotations: {
-      title: "Notification One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-all",
-    description: "List notification providers. [GET /notification.all]",
-    tag: "notification",
-    method: "GET",
-    path: "/notification.all",
-    schema: z.object({}),
-    annotations: {
-      title: "Notification All",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-receiveNotification",
-    description: "Receive notification (notification provider). Requires: Type, Value, Threshold, Message, Timestamp, Token. [POST /notification.receiveNotification]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.receiveNotification",
-    schema: z.object({ "ServerType": z.enum(["Dokploy","Remote"]).default("Dokploy"), "Type": z.enum(["Memory","CPU"]), "Value": z.number(), "Threshold": z.number(), "Message": z.string(), "Timestamp": z.string(), "Token": z.string() }),
-    annotations: {
-      title: "Notification ReceiveNotification",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-createGotify",
-    description: "Create gotify (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, serverUrl, appToken, priority, decoration. [POST /notification.createGotify]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.createGotify",
-    schema: z.object({ "appBuildError": z.boolean(), "databaseBackup": z.boolean(), "dokployBackup": z.boolean(), "volumeBackup": z.boolean(), "dokployRestart": z.boolean(), "name": z.string(), "appDeploy": z.boolean(), "dockerCleanup": z.boolean(), "serverThreshold": z.boolean(), "serverUrl": z.string().min(1), "appToken": z.string().min(1), "priority": z.number().gte(1), "decoration": z.boolean() }),
-    annotations: {
-      title: "Notification CreateGotify",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-updateGotify",
-    description: "Update gotify (notification provider). Requires: notificationId, gotifyId. [POST /notification.updateGotify]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.updateGotify",
-    schema: z.object({ "appBuildError": z.boolean().optional(), "databaseBackup": z.boolean().optional(), "dokployBackup": z.boolean().optional(), "volumeBackup": z.boolean().optional(), "dokployRestart": z.boolean().optional(), "name": z.string().optional(), "appDeploy": z.boolean().optional(), "dockerCleanup": z.boolean().optional(), "serverThreshold": z.boolean().optional(), "serverUrl": z.string().min(1).optional(), "appToken": z.string().min(1).optional(), "priority": z.number().gte(1).optional(), "decoration": z.boolean().optional(), "notificationId": z.string().min(1), "gotifyId": z.string().min(1), "organizationId": z.string().optional() }),
-    annotations: {
-      title: "Notification UpdateGotify",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-testGotifyConnection",
-    description: "Test gotify connection (notification provider). Requires: serverUrl, appToken, priority. [POST /notification.testGotifyConnection]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.testGotifyConnection",
-    schema: z.object({ "serverUrl": z.string().min(1), "appToken": z.string().min(1), "priority": z.number().gte(1), "decoration": z.boolean().optional() }),
-    annotations: {
-      title: "Notification TestGotifyConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-createNtfy",
-    description: "Create ntfy (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, serverUrl, topic, accessToken, priority. [POST /notification.createNtfy]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.createNtfy",
-    schema: z.object({ "appBuildError": z.boolean(), "databaseBackup": z.boolean(), "dokployBackup": z.boolean(), "volumeBackup": z.boolean(), "dokployRestart": z.boolean(), "name": z.string(), "appDeploy": z.boolean(), "dockerCleanup": z.boolean(), "serverThreshold": z.boolean(), "serverUrl": z.string().min(1), "topic": z.string().min(1), "accessToken": z.string(), "priority": z.number().gte(1) }),
-    annotations: {
-      title: "Notification CreateNtfy",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-updateNtfy",
-    description: "Update ntfy (notification provider). Requires: notificationId, ntfyId. [POST /notification.updateNtfy]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.updateNtfy",
-    schema: z.object({ "appBuildError": z.boolean().optional(), "databaseBackup": z.boolean().optional(), "dokployBackup": z.boolean().optional(), "volumeBackup": z.boolean().optional(), "dokployRestart": z.boolean().optional(), "name": z.string().optional(), "appDeploy": z.boolean().optional(), "dockerCleanup": z.boolean().optional(), "serverThreshold": z.boolean().optional(), "serverUrl": z.string().min(1).optional(), "topic": z.string().min(1).optional(), "accessToken": z.string().optional(), "priority": z.number().gte(1).optional(), "notificationId": z.string().min(1), "ntfyId": z.string().min(1), "organizationId": z.string().optional() }),
-    annotations: {
-      title: "Notification UpdateNtfy",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-testNtfyConnection",
-    description: "Test ntfy connection (notification provider). Requires: serverUrl, topic, accessToken, priority. [POST /notification.testNtfyConnection]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.testNtfyConnection",
-    schema: z.object({ "serverUrl": z.string().min(1), "topic": z.string().min(1), "accessToken": z.string(), "priority": z.number().gte(1) }),
-    annotations: {
-      title: "Notification TestNtfyConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-createMattermost",
-    description: "Create mattermost (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, webhookUrl. [POST /notification.createMattermost]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.createMattermost",
-    schema: z.object({ "appBuildError": z.boolean(), "databaseBackup": z.boolean(), "dokployBackup": z.boolean(), "volumeBackup": z.boolean(), "dokployRestart": z.boolean(), "name": z.string(), "appDeploy": z.boolean(), "dockerCleanup": z.boolean(), "serverThreshold": z.boolean(), "webhookUrl": z.string().url(), "channel": z.string().optional(), "username": z.string().optional() }),
-    annotations: {
-      title: "Notification CreateMattermost",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-updateMattermost",
-    description: "Update mattermost (notification provider). Requires: notificationId, mattermostId. [POST /notification.updateMattermost]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.updateMattermost",
-    schema: z.object({ "appBuildError": z.boolean().optional(), "databaseBackup": z.boolean().optional(), "dokployBackup": z.boolean().optional(), "volumeBackup": z.boolean().optional(), "dokployRestart": z.boolean().optional(), "name": z.string().optional(), "appDeploy": z.boolean().optional(), "dockerCleanup": z.boolean().optional(), "serverThreshold": z.boolean().optional(), "webhookUrl": z.string().url().optional(), "channel": z.string().optional(), "username": z.string().optional(), "notificationId": z.string().min(1), "mattermostId": z.string().min(1), "organizationId": z.string().optional() }),
-    annotations: {
-      title: "Notification UpdateMattermost",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-testMattermostConnection",
-    description: "Test mattermost connection (notification provider). Requires: webhookUrl. [POST /notification.testMattermostConnection]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.testMattermostConnection",
-    schema: z.object({ "webhookUrl": z.string().url(), "channel": z.string().optional(), "username": z.string().optional() }),
-    annotations: {
-      title: "Notification TestMattermostConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-createCustom",
-    description: "Create custom (notification provider). Requires: name, endpoint. [POST /notification.createCustom]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.createCustom",
-    schema: z.object({ "appBuildError": z.boolean().optional(), "databaseBackup": z.boolean().optional(), "dokployBackup": z.boolean().optional(), "volumeBackup": z.boolean().optional(), "dokployRestart": z.boolean().optional(), "name": z.string(), "appDeploy": z.boolean().optional(), "dockerCleanup": z.boolean().optional(), "serverThreshold": z.boolean().optional(), "endpoint": z.string().min(1), "headers": z.record(z.string()).optional() }),
-    annotations: {
-      title: "Notification CreateCustom",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-updateCustom",
-    description: "Update custom (notification provider). Requires: notificationId, customId. [POST /notification.updateCustom]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.updateCustom",
-    schema: z.object({ "appBuildError": z.boolean().optional(), "databaseBackup": z.boolean().optional(), "dokployBackup": z.boolean().optional(), "volumeBackup": z.boolean().optional(), "dokployRestart": z.boolean().optional(), "name": z.string().optional(), "appDeploy": z.boolean().optional(), "dockerCleanup": z.boolean().optional(), "serverThreshold": z.boolean().optional(), "endpoint": z.string().min(1).optional(), "headers": z.record(z.string()).optional(), "notificationId": z.string().min(1), "customId": z.string().min(1), "organizationId": z.string().optional() }),
-    annotations: {
-      title: "Notification UpdateCustom",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-testCustomConnection",
-    description: "Test custom connection (notification provider). Requires: endpoint. [POST /notification.testCustomConnection]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.testCustomConnection",
-    schema: z.object({ "endpoint": z.string().min(1), "headers": z.record(z.string()).optional() }),
-    annotations: {
-      title: "Notification TestCustomConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-createLark",
-    description: "Create lark (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, webhookUrl. [POST /notification.createLark]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.createLark",
-    schema: z.object({ "appBuildError": z.boolean(), "databaseBackup": z.boolean(), "dokployBackup": z.boolean(), "volumeBackup": z.boolean(), "dokployRestart": z.boolean(), "name": z.string(), "appDeploy": z.boolean(), "dockerCleanup": z.boolean(), "serverThreshold": z.boolean(), "webhookUrl": z.string().min(1) }),
-    annotations: {
-      title: "Notification CreateLark",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-updateLark",
-    description: "Update lark (notification provider). Requires: notificationId, larkId. [POST /notification.updateLark]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.updateLark",
-    schema: z.object({ "appBuildError": z.boolean().optional(), "databaseBackup": z.boolean().optional(), "dokployBackup": z.boolean().optional(), "volumeBackup": z.boolean().optional(), "dokployRestart": z.boolean().optional(), "name": z.string().optional(), "appDeploy": z.boolean().optional(), "dockerCleanup": z.boolean().optional(), "serverThreshold": z.boolean().optional(), "webhookUrl": z.string().min(1).optional(), "notificationId": z.string().min(1), "larkId": z.string().min(1), "organizationId": z.string().optional() }),
-    annotations: {
-      title: "Notification UpdateLark",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-testLarkConnection",
-    description: "Test lark connection (notification provider). Requires: webhookUrl. [POST /notification.testLarkConnection]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.testLarkConnection",
-    schema: z.object({ "webhookUrl": z.string().min(1) }),
-    annotations: {
-      title: "Notification TestLarkConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-createTeams",
-    description: "Create teams (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, webhookUrl. [POST /notification.createTeams]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.createTeams",
-    schema: z.object({ "appBuildError": z.boolean(), "databaseBackup": z.boolean(), "dokployBackup": z.boolean(), "volumeBackup": z.boolean(), "dokployRestart": z.boolean(), "name": z.string(), "appDeploy": z.boolean(), "dockerCleanup": z.boolean(), "serverThreshold": z.boolean(), "webhookUrl": z.string().min(1) }),
-    annotations: {
-      title: "Notification CreateTeams",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-updateTeams",
-    description: "Update teams (notification provider). Requires: notificationId, teamsId. [POST /notification.updateTeams]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.updateTeams",
-    schema: z.object({ "appBuildError": z.boolean().optional(), "databaseBackup": z.boolean().optional(), "dokployBackup": z.boolean().optional(), "volumeBackup": z.boolean().optional(), "dokployRestart": z.boolean().optional(), "name": z.string().optional(), "appDeploy": z.boolean().optional(), "dockerCleanup": z.boolean().optional(), "serverThreshold": z.boolean().optional(), "webhookUrl": z.string().min(1).optional(), "notificationId": z.string().min(1), "teamsId": z.string().min(1), "organizationId": z.string().optional() }),
-    annotations: {
-      title: "Notification UpdateTeams",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-testTeamsConnection",
-    description: "Test teams connection (notification provider). Requires: webhookUrl. [POST /notification.testTeamsConnection]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.testTeamsConnection",
-    schema: z.object({ "webhookUrl": z.string().min(1) }),
-    annotations: {
-      title: "Notification TestTeamsConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-createPushover",
-    description: "Create pushover (notification provider). Requires: name, userKey, apiToken. [POST /notification.createPushover]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.createPushover",
-    schema: z.object({ "appBuildError": z.boolean().optional(), "databaseBackup": z.boolean().optional(), "dokployBackup": z.boolean().optional(), "volumeBackup": z.boolean().optional(), "dokployRestart": z.boolean().optional(), "name": z.string(), "appDeploy": z.boolean().optional(), "dockerCleanup": z.boolean().optional(), "serverThreshold": z.boolean().optional(), "userKey": z.string().min(1), "apiToken": z.string().min(1), "priority": z.number().gte(-2).lte(2).default(0), "retry": z.union([z.number().gte(30), z.null()]).optional(), "expire": z.union([z.number().gte(1).lte(10800), z.null()]).optional() }),
-    annotations: {
-      title: "Notification CreatePushover",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-updatePushover",
-    description: "Update pushover (notification provider). Requires: notificationId, pushoverId. [POST /notification.updatePushover]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.updatePushover",
-    schema: z.object({ "notificationId": z.string().min(1), "pushoverId": z.string().min(1), "organizationId": z.string().optional(), "userKey": z.string().min(1).optional(), "apiToken": z.string().min(1).optional(), "priority": z.number().gte(-2).lte(2).optional(), "retry": z.union([z.number().gte(30), z.null()]).optional(), "expire": z.union([z.number().gte(1).lte(10800), z.null()]).optional(), "appBuildError": z.boolean().optional(), "databaseBackup": z.boolean().optional(), "dokployBackup": z.boolean().optional(), "volumeBackup": z.boolean().optional(), "dokployRestart": z.boolean().optional(), "name": z.string().optional(), "appDeploy": z.boolean().optional(), "dockerCleanup": z.boolean().optional(), "serverThreshold": z.boolean().optional() }),
-    annotations: {
-      title: "Notification UpdatePushover",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-testPushoverConnection",
-    description: "Test pushover connection (notification provider). Requires: userKey, apiToken, priority. [POST /notification.testPushoverConnection]",
-    tag: "notification",
-    method: "POST",
-    path: "/notification.testPushoverConnection",
-    schema: z.object({ "userKey": z.string().min(1), "apiToken": z.string().min(1), "priority": z.number().gte(-2).lte(2), "retry": z.union([z.number().gte(30), z.null()]).optional(), "expire": z.union([z.number().gte(1).lte(10800), z.null()]).optional() }),
-    annotations: {
-      title: "Notification TestPushoverConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "notification-getEmailProviders",
-    description: "Get email providers (notification provider). [GET /notification.getEmailProviders]",
-    tag: "notification",
-    method: "GET",
-    path: "/notification.getEmailProviders",
-    schema: z.object({}),
-    annotations: {
-      title: "Notification GetEmailProviders",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "port-create",
-    description: "Create a port mapping. Requires: publishedPort, publishMode, targetPort, protocol, applicationId. [POST /port.create]",
-    tag: "port",
-    method: "POST",
-    path: "/port.create",
-    schema: z.object({ "publishedPort": z.number(), "publishMode": z.enum(["ingress","host"]).default("ingress"), "targetPort": z.number(), "protocol": z.enum(["tcp","udp"]).default("tcp"), "applicationId": z.string().min(1) }),
-    annotations: {
-      title: "Port Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "port-one",
-    description: "Get a port mapping by ID. Requires: portId. [GET /port.one]",
-    tag: "port",
-    method: "GET",
-    path: "/port.one",
-    schema: z.object({ "portId": z.string().min(1) }),
-    annotations: {
-      title: "Port One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "port-delete",
-    description: "Delete a port mapping. Requires: portId. [POST /port.delete]",
-    tag: "port",
-    method: "POST",
-    path: "/port.delete",
-    schema: z.object({ "portId": z.string().min(1) }),
-    annotations: {
-      title: "Port Delete",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "port-update",
-    description: "Update a port mapping. Requires: portId, publishedPort, publishMode, targetPort, protocol. [POST /port.update]",
-    tag: "port",
-    method: "POST",
-    path: "/port.update",
-    schema: z.object({ "portId": z.string().min(1), "publishedPort": z.number(), "publishMode": z.enum(["ingress","host"]).default("ingress"), "targetPort": z.number(), "protocol": z.enum(["tcp","udp"]).default("tcp") }),
-    annotations: {
-      title: "Port Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "postgres-create",
-    description: "Create a PostgreSQL database. Requires: name, databaseName, databaseUser, databasePassword, environmentId. [POST /postgres.create]",
-    tag: "postgres",
-    method: "POST",
-    path: "/postgres.create",
-    schema: z.object({ "name": z.string().min(1), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63).optional(), "databaseName": z.string().min(1), "databaseUser": z.string().min(1), "databasePassword": z.string().regex(new RegExp("^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$")), "dockerImage": z.string().default("postgres:18"), "environmentId": z.string(), "description": z.union([z.string(), z.null()]).optional(), "serverId": z.union([z.string(), z.null()]).optional() }),
-    annotations: {
-      title: "Postgres Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "postgres-one",
-    description: "Get a PostgreSQL database by ID. Requires: postgresId. [GET /postgres.one]",
-    tag: "postgres",
-    method: "GET",
-    path: "/postgres.one",
-    schema: z.object({ "postgresId": z.string().min(1) }),
-    annotations: {
-      title: "Postgres One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "postgres-start",
-    description: "Start a PostgreSQL database. Requires: postgresId. [POST /postgres.start]",
-    tag: "postgres",
-    method: "POST",
-    path: "/postgres.start",
-    schema: z.object({ "postgresId": z.string().min(1) }),
-    annotations: {
-      title: "Postgres Start",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "postgres-stop",
-    description: "Stop a PostgreSQL database. Requires: postgresId. [POST /postgres.stop]",
-    tag: "postgres",
-    method: "POST",
-    path: "/postgres.stop",
-    schema: z.object({ "postgresId": z.string().min(1) }),
-    annotations: {
-      title: "Postgres Stop",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "postgres-saveExternalPort",
-    description: "Set the external port of a PostgreSQL database. Requires: postgresId, externalPort. [POST /postgres.saveExternalPort]",
-    tag: "postgres",
-    method: "POST",
-    path: "/postgres.saveExternalPort",
-    schema: z.object({ "postgresId": z.string(), "externalPort": z.union([z.number(), z.null()]) }),
-    annotations: {
-      title: "Postgres SaveExternalPort",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "postgres-deploy",
-    description: "Deploy a PostgreSQL database. Requires: postgresId. [POST /postgres.deploy]",
-    tag: "postgres",
-    method: "POST",
-    path: "/postgres.deploy",
-    schema: z.object({ "postgresId": z.string() }),
-    annotations: {
-      title: "Postgres Deploy",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "postgres-changeStatus",
-    description: "Set the status of a PostgreSQL database. Requires: postgresId, applicationStatus. [POST /postgres.changeStatus]",
-    tag: "postgres",
-    method: "POST",
-    path: "/postgres.changeStatus",
-    schema: z.object({ "postgresId": z.string(), "applicationStatus": z.enum(["idle","running","done","error"]) }),
-    annotations: {
-      title: "Postgres ChangeStatus",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "postgres-remove",
-    description: "Delete a PostgreSQL database. Requires: postgresId. [POST /postgres.remove]",
-    tag: "postgres",
-    method: "POST",
-    path: "/postgres.remove",
-    schema: z.object({ "postgresId": z.string().min(1) }),
-    annotations: {
-      title: "Postgres Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "postgres-saveEnvironment",
-    description: "Replace the environment variables of a PostgreSQL database. Overwrites the whole block, so send the complete set of variables. Requires: postgresId, env. [POST /postgres.saveEnvironment]",
-    tag: "postgres",
-    method: "POST",
-    path: "/postgres.saveEnvironment",
-    schema: z.object({ "postgresId": z.string(), "env": z.union([z.string(), z.null()]) }),
-    annotations: {
-      title: "Postgres SaveEnvironment",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "postgres-reload",
-    description: "Reload a PostgreSQL database. Requires: postgresId, appName. [POST /postgres.reload]",
-    tag: "postgres",
-    method: "POST",
-    path: "/postgres.reload",
-    schema: z.object({ "postgresId": z.string(), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63) }),
-    annotations: {
-      title: "Postgres Reload",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "postgres-update",
-    description: "Update a PostgreSQL database. Requires: postgresId. [POST /postgres.update]",
-    tag: "postgres",
-    method: "POST",
-    path: "/postgres.update",
-    schema: z.object({ "postgresId": z.string().min(1), "name": z.string().min(1).optional(), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63).optional(), "databaseName": z.string().min(1).optional(), "databaseUser": z.string().min(1).optional(), "databasePassword": z.string().regex(new RegExp("^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$")).optional(), "description": z.union([z.string(), z.null()]).optional(), "dockerImage": z.string().optional(), "command": z.union([z.string(), z.null()]).optional(), "args": z.union([z.array(z.string()), z.null()]).optional(), "env": z.union([z.string(), z.null()]).optional(), "memoryReservation": z.union([z.string(), z.null()]).optional(), "externalPort": z.union([z.number(), z.null()]).optional(), "memoryLimit": z.union([z.string(), z.null()]).optional(), "cpuReservation": z.union([z.string(), z.null()]).optional(), "cpuLimit": z.union([z.string(), z.null()]).optional(), "shmSize": z.union([z.string().regex(new RegExp("^[1-9]\\d*$")), z.null()]).optional(), "applicationStatus": z.enum(["idle","running","done","error"]).optional(), "healthCheckSwarm": z.union([z.union([z.object({ "Test": z.array(z.string()).optional(), "Interval": z.number().optional(), "Timeout": z.number().optional(), "StartPeriod": z.number().optional(), "Retries": z.number().optional() }).strict(), z.null()]), z.null()]).optional(), "restartPolicySwarm": z.union([z.union([z.object({ "Condition": z.string().optional(), "Delay": z.number().optional(), "MaxAttempts": z.number().optional(), "Window": z.number().optional() }).strict(), z.null()]), z.null()]).optional(), "placementSwarm": z.union([z.union([z.object({ "Constraints": z.array(z.string()).optional(), "Preferences": z.array(z.object({ "Spread": z.object({ "SpreadDescriptor": z.string() }) }).strict()).optional(), "MaxReplicas": z.number().optional(), "Platforms": z.array(z.object({ "Architecture": z.string(), "OS": z.string() }).strict()).optional() }).strict(), z.null()]), z.null()]).optional(), "updateConfigSwarm": z.union([z.union([z.object({ "Parallelism": z.number(), "Delay": z.number().optional(), "FailureAction": z.string().optional(), "Monitor": z.number().optional(), "MaxFailureRatio": z.number().optional(), "Order": z.string() }).strict(), z.null()]), z.null()]).optional(), "rollbackConfigSwarm": z.union([z.union([z.object({ "Parallelism": z.number(), "Delay": z.number().optional(), "FailureAction": z.string().optional(), "Monitor": z.number().optional(), "MaxFailureRatio": z.number().optional(), "Order": z.string() }).strict(), z.null()]), z.null()]).optional(), "modeSwarm": z.union([z.union([z.object({ "Replicated": z.object({ "Replicas": z.number().optional() }).strict().optional(), "Global": z.object({}).optional(), "ReplicatedJob": z.object({ "MaxConcurrent": z.number().optional(), "TotalCompletions": z.number().optional() }).strict().optional(), "GlobalJob": z.object({}).optional() }).strict(), z.null()]), z.null()]).optional(), "labelsSwarm": z.union([z.union([z.record(z.string()), z.null()]), z.null()]).optional(), "networkSwarm": z.union([z.union([z.array(z.object({ "Target": z.string().optional(), "Aliases": z.array(z.string()).optional(), "DriverOpts": z.record(z.string()).optional() }).strict()), z.null()]), z.null()]).optional(), "stopGracePeriodSwarm": z.union([z.number(), z.null()]).optional(), "endpointSpecSwarm": z.union([z.union([z.object({ "Mode": z.string().optional(), "Ports": z.array(z.object({ "Protocol": z.string().optional(), "TargetPort": z.number().optional(), "PublishedPort": z.number().optional(), "PublishMode": z.string().optional() }).strict()).optional() }).strict(), z.null()]), z.null()]).optional(), "logDriverSwarm": z.union([z.union([z.object({ "Name": z.string().optional(), "Options": z.record(z.string()).optional() }).strict(), z.null()]), z.null()]).optional(), "ulimitsSwarm": z.union([z.union([z.array(z.object({ "Name": z.string().min(1), "Soft": z.number().int().gte(-1).lte(9007199254740991), "Hard": z.number().int().gte(-1).lte(9007199254740991) }).strict()), z.null()]), z.null()]).optional(), "replicas": z.number().optional(), "createdAt": z.string().optional(), "networkIds": z.union([z.array(z.string()), z.null()]).optional(), "detachDokployNetwork": z.boolean().optional() }),
-    annotations: {
-      title: "Postgres Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "postgres-changePassword",
-    description: "Change the password of a PostgreSQL database. Requires: postgresId, password. [POST /postgres.changePassword]",
-    tag: "postgres",
-    method: "POST",
-    path: "/postgres.changePassword",
-    schema: z.object({ "postgresId": z.string().min(1), "password": z.string().regex(new RegExp("^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$")).min(1) }),
-    annotations: {
-      title: "Postgres ChangePassword",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "postgres-move",
-    description: "Move a PostgreSQL database to another environment. Requires: postgresId, targetEnvironmentId. [POST /postgres.move]",
-    tag: "postgres",
-    method: "POST",
-    path: "/postgres.move",
-    schema: z.object({ "postgresId": z.string(), "targetEnvironmentId": z.string() }),
-    annotations: {
-      title: "Postgres Move",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "postgres-rebuild",
-    description: "Rebuild a PostgreSQL database. Requires: postgresId. [POST /postgres.rebuild]",
-    tag: "postgres",
-    method: "POST",
-    path: "/postgres.rebuild",
-    schema: z.object({ "postgresId": z.string() }),
-    annotations: {
-      title: "Postgres Rebuild",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "postgres-search",
-    description: "Search PostgreSQL databases. [GET /postgres.search]",
-    tag: "postgres",
-    method: "GET",
-    path: "/postgres.search",
-    schema: z.object({ "q": z.string().optional(), "name": z.string().optional(), "appName": z.string().optional(), "description": z.string().optional(), "projectId": z.string().optional(), "environmentId": z.string().optional(), "limit": z.number().gte(1).lte(100).default(20), "offset": z.number().gte(0).default(0) }),
-    annotations: {
-      title: "Postgres Search",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "postgres-readLogs",
-    description: "Read the logs of a PostgreSQL database. Requires: postgresId. [GET /postgres.readLogs]",
-    tag: "postgres",
-    method: "GET",
-    path: "/postgres.readLogs",
-    schema: z.object({ "postgresId": z.string().min(1), "tail": z.number().int().gte(1).lte(10000).default(100), "since": z.string().regex(new RegExp("^(all|\\d+[smhd])$")).default("all"), "search": z.string().regex(new RegExp("^[a-zA-Z0-9 ._-]{0,500}$")).optional() }),
-    annotations: {
-      title: "Postgres ReadLogs",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "previewDeployment-all",
-    description: "List preview deployments. Requires: applicationId. [GET /previewDeployment.all]",
-    tag: "previewDeployment",
-    method: "GET",
-    path: "/previewDeployment.all",
-    schema: z.object({ "applicationId": z.string().min(1) }),
-    annotations: {
-      title: "PreviewDeployment All",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "previewDeployment-one",
-    description: "Get a preview deployment by ID. Requires: previewDeploymentId. [GET /previewDeployment.one]",
-    tag: "previewDeployment",
-    method: "GET",
-    path: "/previewDeployment.one",
-    schema: z.object({ "previewDeploymentId": z.string() }),
-    annotations: {
-      title: "PreviewDeployment One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "previewDeployment-delete",
-    description: "Delete a preview deployment. Requires: previewDeploymentId. [POST /previewDeployment.delete]",
-    tag: "previewDeployment",
-    method: "POST",
-    path: "/previewDeployment.delete",
-    schema: z.object({ "previewDeploymentId": z.string() }),
-    annotations: {
-      title: "PreviewDeployment Delete",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "previewDeployment-redeploy",
-    description: "Redeploy a preview deployment. Requires: previewDeploymentId. [POST /previewDeployment.redeploy]",
-    tag: "previewDeployment",
-    method: "POST",
-    path: "/previewDeployment.redeploy",
-    schema: z.object({ "previewDeploymentId": z.string(), "title": z.string().optional(), "description": z.string().optional() }),
-    annotations: {
-      title: "PreviewDeployment Redeploy",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "project-create",
-    description: "Create a project. Requires: name. [POST /project.create]",
-    tag: "project",
-    method: "POST",
-    path: "/project.create",
-    schema: z.object({ "name": z.string().min(1), "description": z.union([z.string(), z.null()]).optional(), "env": z.string().optional() }),
-    annotations: {
-      title: "Project Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "project-one",
-    description: "Get a project by ID. Requires: projectId. [GET /project.one]",
-    tag: "project",
-    method: "GET",
-    path: "/project.one",
-    schema: z.object({ "projectId": z.string().min(1) }),
-    annotations: {
-      title: "Project One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "project-all",
-    description: "List projects, including their environments and services. [GET /project.all]",
-    tag: "project",
-    method: "GET",
-    path: "/project.all",
-    schema: z.object({}),
-    annotations: {
-      title: "Project All",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "project-reassign",
-    description: "Reassign (project). Requires: userId, projectIds, environmentIds, services. [POST /project.reassign]",
-    tag: "project",
-    method: "POST",
-    path: "/project.reassign",
-    schema: z.object({ "userId": z.string().min(1), "projectIds": z.array(z.string().min(1)), "environmentIds": z.array(z.string().min(1)), "services": z.array(z.object({ "id": z.string().min(1), "type": z.enum(["application","postgres","mysql","mariadb","mongo","redis","compose","libsql"]) })) }),
-    annotations: {
-      title: "Project Reassign",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "project-allForPermissions",
-    description: "All for permissions (project). [GET /project.allForPermissions]",
-    tag: "project",
-    method: "GET",
-    path: "/project.allForPermissions",
-    schema: z.object({}),
-    annotations: {
-      title: "Project AllForPermissions",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "project-homeStats",
-    description: "Home stats (project). [GET /project.homeStats]",
-    tag: "project",
-    method: "GET",
-    path: "/project.homeStats",
-    schema: z.object({}),
-    annotations: {
-      title: "Project HomeStats",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "project-onboardingStatus",
-    description: "Onboarding status (project). [GET /project.onboardingStatus]",
-    tag: "project",
-    method: "GET",
-    path: "/project.onboardingStatus",
-    schema: z.object({}),
-    annotations: {
-      title: "Project OnboardingStatus",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "project-saveOnboardingStep",
-    description: "Save onboarding step (project). Requires: step. [POST /project.saveOnboardingStep]",
-    tag: "project",
-    method: "POST",
-    path: "/project.saveOnboardingStep",
-    schema: z.object({ "step": z.string().min(1).max(60) }),
-    annotations: {
-      title: "Project SaveOnboardingStep",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "project-completeOnboarding",
-    description: "Complete onboarding (project). [POST /project.completeOnboarding]",
-    tag: "project",
-    method: "POST",
-    path: "/project.completeOnboarding",
-    schema: z.object({}),
-    annotations: {
-      title: "Project CompleteOnboarding",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "project-search",
-    description: "Search projects. [GET /project.search]",
-    tag: "project",
-    method: "GET",
-    path: "/project.search",
-    schema: z.object({ "q": z.string().optional(), "name": z.string().optional(), "description": z.string().optional(), "limit": z.number().gte(1).lte(100).default(20), "offset": z.number().gte(0).default(0) }),
-    annotations: {
-      title: "Project Search",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "project-remove",
-    description: "Delete a project. Requires: projectId. [POST /project.remove]",
-    tag: "project",
-    method: "POST",
-    path: "/project.remove",
-    schema: z.object({ "projectId": z.string().min(1) }),
-    annotations: {
-      title: "Project Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "project-update",
-    description: "Update a project. Requires: projectId. [POST /project.update]",
-    tag: "project",
-    method: "POST",
-    path: "/project.update",
-    schema: z.object({ "projectId": z.string().min(1), "name": z.string().min(1).optional(), "description": z.union([z.string(), z.null()]).optional(), "env": z.string().optional() }),
-    annotations: {
-      title: "Project Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "project-duplicate",
-    description: "Duplicate a project. Requires: sourceEnvironmentId, name. [POST /project.duplicate]",
-    tag: "project",
-    method: "POST",
-    path: "/project.duplicate",
-    schema: z.object({ "sourceEnvironmentId": z.string(), "name": z.string(), "description": z.string().optional(), "includeServices": z.boolean().default(true), "selectedServices": z.array(z.object({ "id": z.string(), "type": z.enum(["application","compose","libsql","mariadb","mongo","mysql","postgres","redis"]) })).optional(), "duplicateInSameProject": z.boolean().default(false) }),
-    annotations: {
-      title: "Project Duplicate",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "redirects-create",
-    description: "Create a redirect rule. Requires: regex, replacement, permanent, applicationId. [POST /redirects.create]",
-    tag: "redirects",
-    method: "POST",
-    path: "/redirects.create",
-    schema: z.object({ "regex": z.string().min(1), "replacement": z.string().min(1), "permanent": z.boolean(), "applicationId": z.string() }),
-    annotations: {
-      title: "Redirects Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "redirects-one",
-    description: "Get a redirect rule by ID. Requires: redirectId. [GET /redirects.one]",
-    tag: "redirects",
-    method: "GET",
-    path: "/redirects.one",
-    schema: z.object({ "redirectId": z.string().min(1) }),
-    annotations: {
-      title: "Redirects One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "redirects-delete",
-    description: "Delete a redirect rule. Requires: redirectId. [POST /redirects.delete]",
-    tag: "redirects",
-    method: "POST",
-    path: "/redirects.delete",
-    schema: z.object({ "redirectId": z.string().min(1) }),
-    annotations: {
-      title: "Redirects Delete",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "redirects-update",
-    description: "Update a redirect rule. Requires: redirectId, regex, replacement, permanent. [POST /redirects.update]",
-    tag: "redirects",
-    method: "POST",
-    path: "/redirects.update",
-    schema: z.object({ "redirectId": z.string().min(1), "regex": z.string().min(1), "replacement": z.string().min(1), "permanent": z.boolean() }),
-    annotations: {
-      title: "Redirects Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "redis-create",
-    description: "Create a Redis database. Requires: name, databasePassword, environmentId. [POST /redis.create]",
-    tag: "redis",
-    method: "POST",
-    path: "/redis.create",
-    schema: z.object({ "name": z.string().min(1), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63).optional(), "databasePassword": z.string(), "dockerImage": z.string().default("redis:8"), "environmentId": z.string(), "description": z.union([z.string(), z.null()]).optional(), "serverId": z.union([z.string(), z.null()]).optional() }),
-    annotations: {
-      title: "Redis Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "redis-one",
-    description: "Get a Redis database by ID. Requires: redisId. [GET /redis.one]",
-    tag: "redis",
-    method: "GET",
-    path: "/redis.one",
-    schema: z.object({ "redisId": z.string().min(1) }),
-    annotations: {
-      title: "Redis One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "redis-start",
-    description: "Start a Redis database. Requires: redisId. [POST /redis.start]",
-    tag: "redis",
-    method: "POST",
-    path: "/redis.start",
-    schema: z.object({ "redisId": z.string().min(1) }),
-    annotations: {
-      title: "Redis Start",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "redis-reload",
-    description: "Reload a Redis database. Requires: redisId, appName. [POST /redis.reload]",
-    tag: "redis",
-    method: "POST",
-    path: "/redis.reload",
-    schema: z.object({ "redisId": z.string(), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63) }),
-    annotations: {
-      title: "Redis Reload",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "redis-stop",
-    description: "Stop a Redis database. Requires: redisId. [POST /redis.stop]",
-    tag: "redis",
-    method: "POST",
-    path: "/redis.stop",
-    schema: z.object({ "redisId": z.string().min(1) }),
-    annotations: {
-      title: "Redis Stop",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "redis-saveExternalPort",
-    description: "Set the external port of a Redis database. Requires: redisId, externalPort. [POST /redis.saveExternalPort]",
-    tag: "redis",
-    method: "POST",
-    path: "/redis.saveExternalPort",
-    schema: z.object({ "redisId": z.string(), "externalPort": z.union([z.number(), z.null()]) }),
-    annotations: {
-      title: "Redis SaveExternalPort",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "redis-deploy",
-    description: "Deploy a Redis database. Requires: redisId. [POST /redis.deploy]",
-    tag: "redis",
-    method: "POST",
-    path: "/redis.deploy",
-    schema: z.object({ "redisId": z.string() }),
-    annotations: {
-      title: "Redis Deploy",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "redis-changeStatus",
-    description: "Set the status of a Redis database. Requires: redisId, applicationStatus. [POST /redis.changeStatus]",
-    tag: "redis",
-    method: "POST",
-    path: "/redis.changeStatus",
-    schema: z.object({ "redisId": z.string(), "applicationStatus": z.enum(["idle","running","done","error"]) }),
-    annotations: {
-      title: "Redis ChangeStatus",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "redis-remove",
-    description: "Delete a Redis database. Requires: redisId. [POST /redis.remove]",
-    tag: "redis",
-    method: "POST",
-    path: "/redis.remove",
-    schema: z.object({ "redisId": z.string().min(1) }),
-    annotations: {
-      title: "Redis Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "redis-saveEnvironment",
-    description: "Replace the environment variables of a Redis database. Overwrites the whole block, so send the complete set of variables. Requires: redisId, env. [POST /redis.saveEnvironment]",
-    tag: "redis",
-    method: "POST",
-    path: "/redis.saveEnvironment",
-    schema: z.object({ "redisId": z.string(), "env": z.union([z.string(), z.null()]) }),
-    annotations: {
-      title: "Redis SaveEnvironment",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "redis-update",
-    description: "Update a Redis database. Requires: redisId. [POST /redis.update]",
-    tag: "redis",
-    method: "POST",
-    path: "/redis.update",
-    schema: z.object({ "redisId": z.string().min(1), "name": z.string().min(1).optional(), "appName": z.string().regex(new RegExp("^[a-zA-Z0-9._-]+$")).min(1).max(63).optional(), "description": z.union([z.string(), z.null()]).optional(), "databasePassword": z.string().optional(), "dockerImage": z.string().optional(), "command": z.union([z.string(), z.null()]).optional(), "args": z.union([z.array(z.string()), z.null()]).optional(), "env": z.union([z.string(), z.null()]).optional(), "memoryReservation": z.union([z.string(), z.null()]).optional(), "memoryLimit": z.union([z.string(), z.null()]).optional(), "cpuReservation": z.union([z.string(), z.null()]).optional(), "cpuLimit": z.union([z.string(), z.null()]).optional(), "shmSize": z.union([z.string().regex(new RegExp("^[1-9]\\d*$")), z.null()]).optional(), "externalPort": z.union([z.number(), z.null()]).optional(), "createdAt": z.string().optional(), "applicationStatus": z.enum(["idle","running","done","error"]).optional(), "healthCheckSwarm": z.union([z.union([z.object({ "Test": z.array(z.string()).optional(), "Interval": z.number().optional(), "Timeout": z.number().optional(), "StartPeriod": z.number().optional(), "Retries": z.number().optional() }).strict(), z.null()]), z.null()]).optional(), "restartPolicySwarm": z.union([z.union([z.object({ "Condition": z.string().optional(), "Delay": z.number().optional(), "MaxAttempts": z.number().optional(), "Window": z.number().optional() }).strict(), z.null()]), z.null()]).optional(), "placementSwarm": z.union([z.union([z.object({ "Constraints": z.array(z.string()).optional(), "Preferences": z.array(z.object({ "Spread": z.object({ "SpreadDescriptor": z.string() }) }).strict()).optional(), "MaxReplicas": z.number().optional(), "Platforms": z.array(z.object({ "Architecture": z.string(), "OS": z.string() }).strict()).optional() }).strict(), z.null()]), z.null()]).optional(), "updateConfigSwarm": z.union([z.union([z.object({ "Parallelism": z.number(), "Delay": z.number().optional(), "FailureAction": z.string().optional(), "Monitor": z.number().optional(), "MaxFailureRatio": z.number().optional(), "Order": z.string() }).strict(), z.null()]), z.null()]).optional(), "rollbackConfigSwarm": z.union([z.union([z.object({ "Parallelism": z.number(), "Delay": z.number().optional(), "FailureAction": z.string().optional(), "Monitor": z.number().optional(), "MaxFailureRatio": z.number().optional(), "Order": z.string() }).strict(), z.null()]), z.null()]).optional(), "modeSwarm": z.union([z.union([z.object({ "Replicated": z.object({ "Replicas": z.number().optional() }).strict().optional(), "Global": z.object({}).optional(), "ReplicatedJob": z.object({ "MaxConcurrent": z.number().optional(), "TotalCompletions": z.number().optional() }).strict().optional(), "GlobalJob": z.object({}).optional() }).strict(), z.null()]), z.null()]).optional(), "labelsSwarm": z.union([z.union([z.record(z.string()), z.null()]), z.null()]).optional(), "networkSwarm": z.union([z.union([z.array(z.object({ "Target": z.string().optional(), "Aliases": z.array(z.string()).optional(), "DriverOpts": z.record(z.string()).optional() }).strict()), z.null()]), z.null()]).optional(), "stopGracePeriodSwarm": z.union([z.number(), z.null()]).optional(), "endpointSpecSwarm": z.union([z.union([z.object({ "Mode": z.string().optional(), "Ports": z.array(z.object({ "Protocol": z.string().optional(), "TargetPort": z.number().optional(), "PublishedPort": z.number().optional(), "PublishMode": z.string().optional() }).strict()).optional() }).strict(), z.null()]), z.null()]).optional(), "logDriverSwarm": z.union([z.union([z.object({ "Name": z.string().optional(), "Options": z.record(z.string()).optional() }).strict(), z.null()]), z.null()]).optional(), "ulimitsSwarm": z.union([z.union([z.array(z.object({ "Name": z.string().min(1), "Soft": z.number().int().gte(-1).lte(9007199254740991), "Hard": z.number().int().gte(-1).lte(9007199254740991) }).strict()), z.null()]), z.null()]).optional(), "replicas": z.number().optional(), "networkIds": z.union([z.array(z.string()), z.null()]).optional(), "detachDokployNetwork": z.boolean().optional() }),
-    annotations: {
-      title: "Redis Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "redis-changePassword",
-    description: "Change the password of a Redis database. Requires: redisId, password. [POST /redis.changePassword]",
-    tag: "redis",
-    method: "POST",
-    path: "/redis.changePassword",
-    schema: z.object({ "redisId": z.string().min(1), "password": z.string().regex(new RegExp("^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$")).min(1) }),
-    annotations: {
-      title: "Redis ChangePassword",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "redis-move",
-    description: "Move a Redis database to another environment. Requires: redisId, targetEnvironmentId. [POST /redis.move]",
-    tag: "redis",
-    method: "POST",
-    path: "/redis.move",
-    schema: z.object({ "redisId": z.string(), "targetEnvironmentId": z.string() }),
-    annotations: {
-      title: "Redis Move",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "redis-rebuild",
-    description: "Rebuild a Redis database. Requires: redisId. [POST /redis.rebuild]",
-    tag: "redis",
-    method: "POST",
-    path: "/redis.rebuild",
-    schema: z.object({ "redisId": z.string() }),
-    annotations: {
-      title: "Redis Rebuild",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "redis-search",
-    description: "Search Redis databases. [GET /redis.search]",
-    tag: "redis",
-    method: "GET",
-    path: "/redis.search",
-    schema: z.object({ "q": z.string().optional(), "name": z.string().optional(), "appName": z.string().optional(), "description": z.string().optional(), "projectId": z.string().optional(), "environmentId": z.string().optional(), "limit": z.number().gte(1).lte(100).default(20), "offset": z.number().gte(0).default(0) }),
-    annotations: {
-      title: "Redis Search",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "redis-readLogs",
-    description: "Read the logs of a Redis database. Requires: redisId. [GET /redis.readLogs]",
-    tag: "redis",
-    method: "GET",
-    path: "/redis.readLogs",
-    schema: z.object({ "redisId": z.string().min(1), "tail": z.number().int().gte(1).lte(10000).default(100), "since": z.string().regex(new RegExp("^(all|\\d+[smhd])$")).default("all"), "search": z.string().regex(new RegExp("^[a-zA-Z0-9 ._-]{0,500}$")).optional() }),
-    annotations: {
-      title: "Redis ReadLogs",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "registry-create",
-    description: "Create a Docker registry. Requires: registryName, username, password, registryUrl, registryType, imagePrefix. [POST /registry.create]",
-    tag: "registry",
-    method: "POST",
-    path: "/registry.create",
-    schema: z.object({ "registryName": z.string().min(1), "username": z.string().min(1), "password": z.string().min(1), "registryUrl": z.string(), "registryType": z.literal("cloud"), "imagePrefix": z.union([z.string(), z.null()]), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Registry Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "registry-remove",
-    description: "Delete a Docker registry. Requires: registryId. [POST /registry.remove]",
-    tag: "registry",
-    method: "POST",
-    path: "/registry.remove",
-    schema: z.object({ "registryId": z.string().min(1) }),
-    annotations: {
-      title: "Registry Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "registry-update",
-    description: "Update a Docker registry. Requires: registryId. [POST /registry.update]",
-    tag: "registry",
-    method: "POST",
-    path: "/registry.update",
-    schema: z.object({ "registryId": z.string().min(1), "registryName": z.string().min(1).optional(), "imagePrefix": z.union([z.string(), z.null()]).optional(), "username": z.string().min(1).optional(), "password": z.string().min(1).optional(), "registryUrl": z.string().optional(), "registryType": z.literal("cloud").optional(), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Registry Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "registry-all",
-    description: "List Docker registries. [GET /registry.all]",
-    tag: "registry",
-    method: "GET",
-    path: "/registry.all",
-    schema: z.object({}),
-    annotations: {
-      title: "Registry All",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "registry-one",
-    description: "Get a Docker registry by ID. Requires: registryId. [GET /registry.one]",
-    tag: "registry",
-    method: "GET",
-    path: "/registry.one",
-    schema: z.object({ "registryId": z.string().min(1) }),
-    annotations: {
-      title: "Registry One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "registry-testRegistry",
-    description: "Test registry (Docker registry). Requires: username, password, registryUrl, registryType. [POST /registry.testRegistry]",
-    tag: "registry",
-    method: "POST",
-    path: "/registry.testRegistry",
-    schema: z.object({ "registryName": z.string().optional(), "username": z.string().min(1), "password": z.string().min(1), "registryUrl": z.string(), "registryType": z.literal("cloud"), "imagePrefix": z.union([z.string(), z.null()]).optional(), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Registry TestRegistry",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "registry-testRegistryById",
-    description: "Test registry by ID (Docker registry). [POST /registry.testRegistryById]",
-    tag: "registry",
-    method: "POST",
-    path: "/registry.testRegistryById",
-    schema: z.object({ "registryId": z.string().min(1).optional(), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Registry TestRegistryById",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "security-create",
-    description: "Create a basic-auth credential. Requires: applicationId, username, password. [POST /security.create]",
-    tag: "security",
-    method: "POST",
-    path: "/security.create",
-    schema: z.object({ "applicationId": z.string(), "username": z.string().min(1), "password": z.string().min(1) }),
-    annotations: {
-      title: "Security Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "security-one",
-    description: "Get a basic-auth credential by ID. Requires: securityId. [GET /security.one]",
-    tag: "security",
-    method: "GET",
-    path: "/security.one",
-    schema: z.object({ "securityId": z.string().min(1) }),
-    annotations: {
-      title: "Security One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "security-delete",
-    description: "Delete a basic-auth credential. Requires: securityId. [POST /security.delete]",
-    tag: "security",
-    method: "POST",
-    path: "/security.delete",
-    schema: z.object({ "securityId": z.string().min(1) }),
-    annotations: {
-      title: "Security Delete",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "security-update",
-    description: "Update a basic-auth credential. Requires: securityId, username, password. [POST /security.update]",
-    tag: "security",
-    method: "POST",
-    path: "/security.update",
-    schema: z.object({ "securityId": z.string().min(1), "username": z.string().min(1), "password": z.string().min(1) }),
-    annotations: {
-      title: "Security Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-create",
-    description: "Create a server. Requires: name, description, ipAddress, port, username, sshKeyId, serverType. [POST /server.create]",
-    tag: "server",
-    method: "POST",
-    path: "/server.create",
-    schema: z.object({ "name": z.string().min(1), "description": z.union([z.string(), z.null()]), "ipAddress": z.string(), "port": z.number(), "username": z.string(), "sshKeyId": z.union([z.string(), z.null()]), "serverType": z.enum(["deploy","build"]), "enableDockerCleanup": z.boolean().default(true) }),
-    annotations: {
-      title: "Server Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-generateConnectCommand",
-    description: "Generate connect command (server). Requires: name. [POST /server.generateConnectCommand]",
-    tag: "server",
-    method: "POST",
-    path: "/server.generateConnectCommand",
-    schema: z.object({ "name": z.string().min(1).max(100), "description": z.string().max(200).optional(), "serverType": z.enum(["deploy","build"]).default("deploy"), "enableDockerCleanup": z.boolean().default(true), "onboarding": z.boolean().default(false) }),
-    annotations: {
-      title: "Server GenerateConnectCommand",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-connectStatus",
-    description: "Connect status (server). Requires: sshKeyId. [GET /server.connectStatus]",
-    tag: "server",
-    method: "GET",
-    path: "/server.connectStatus",
-    schema: z.object({ "sshKeyId": z.string().min(1) }),
-    annotations: {
-      title: "Server ConnectStatus",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-connectFailure",
-    description: "Connect failure (server). [GET /server.connectFailure]",
-    tag: "server",
-    method: "GET",
-    path: "/server.connectFailure",
-    schema: z.object({}),
-    annotations: {
-      title: "Server ConnectFailure",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-setupLog",
-    description: "Setup log (server). Requires: serverId. [GET /server.setupLog]",
-    tag: "server",
-    method: "GET",
-    path: "/server.setupLog",
-    schema: z.object({ "serverId": z.string().min(1) }),
-    annotations: {
-      title: "Server SetupLog",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-one",
-    description: "Get a server by ID. Requires: serverId. [GET /server.one]",
-    tag: "server",
-    method: "GET",
-    path: "/server.one",
-    schema: z.object({ "serverId": z.string().min(1) }),
-    annotations: {
-      title: "Server One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-getDefaultCommand",
-    description: "Get default command (server). Requires: serverId. [GET /server.getDefaultCommand]",
-    tag: "server",
-    method: "GET",
-    path: "/server.getDefaultCommand",
-    schema: z.object({ "serverId": z.string().min(1) }),
-    annotations: {
-      title: "Server GetDefaultCommand",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-getServices",
-    description: "Get services (server). Requires: serverId. [GET /server.getServices]",
-    tag: "server",
-    method: "GET",
-    path: "/server.getServices",
-    schema: z.object({ "serverId": z.string().min(1) }),
-    annotations: {
-      title: "Server GetServices",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-all",
-    description: "List servers. [GET /server.all]",
-    tag: "server",
-    method: "GET",
-    path: "/server.all",
-    schema: z.object({}),
-    annotations: {
-      title: "Server All",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-allForPermissions",
-    description: "All for permissions (server). [GET /server.allForPermissions]",
-    tag: "server",
-    method: "GET",
-    path: "/server.allForPermissions",
-    schema: z.object({}),
-    annotations: {
-      title: "Server AllForPermissions",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-count",
-    description: "Count (server). [GET /server.count]",
-    tag: "server",
-    method: "GET",
-    path: "/server.count",
-    schema: z.object({}),
-    annotations: {
-      title: "Server Count",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-withSSHKey",
-    description: "With SSH key (server). [GET /server.withSSHKey]",
-    tag: "server",
-    method: "GET",
-    path: "/server.withSSHKey",
-    schema: z.object({}),
-    annotations: {
-      title: "Server WithSSHKey",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-buildServers",
-    description: "Build servers (server). [GET /server.buildServers]",
-    tag: "server",
-    method: "GET",
-    path: "/server.buildServers",
-    schema: z.object({}),
-    annotations: {
-      title: "Server BuildServers",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-setup",
-    description: "Setup (server). Requires: serverId. [POST /server.setup]",
-    tag: "server",
-    method: "POST",
-    path: "/server.setup",
-    schema: z.object({ "serverId": z.string().min(1) }),
-    annotations: {
-      title: "Server Setup",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-validate",
-    description: "Validate (server). Requires: serverId. [GET /server.validate]",
-    tag: "server",
-    method: "GET",
-    path: "/server.validate",
-    schema: z.object({ "serverId": z.string().min(1) }),
-    annotations: {
-      title: "Server Validate",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-security",
-    description: "Security (server). Requires: serverId. [GET /server.security]",
-    tag: "server",
-    method: "GET",
-    path: "/server.security",
-    schema: z.object({ "serverId": z.string().min(1) }),
-    annotations: {
-      title: "Server Security",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-setupMonitoring",
-    description: "Setup monitoring (server). Requires: serverId, metricsConfig. [POST /server.setupMonitoring]",
-    tag: "server",
-    method: "POST",
-    path: "/server.setupMonitoring",
-    schema: z.object({ "serverId": z.string().min(1), "metricsConfig": z.object({ "server": z.object({ "refreshRate": z.number().gte(2), "port": z.number().gte(1), "token": z.string(), "urlCallback": z.string().url(), "retentionDays": z.number().gte(1), "cronJob": z.string().min(1), "thresholds": z.object({ "cpu": z.number().gte(0), "memory": z.number().gte(0) }) }), "containers": z.object({ "refreshRate": z.number().gte(2), "services": z.object({ "include": z.array(z.string()).optional(), "exclude": z.array(z.string()).optional() }) }) }) }),
-    annotations: {
-      title: "Server SetupMonitoring",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-remove",
-    description: "Delete a server. Requires: serverId. [POST /server.remove]",
-    tag: "server",
-    method: "POST",
-    path: "/server.remove",
-    schema: z.object({ "serverId": z.string().min(1) }),
-    annotations: {
-      title: "Server Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-update",
-    description: "Update a server. Requires: name, description, serverId, ipAddress, port, username, sshKeyId, serverType. [POST /server.update]",
-    tag: "server",
-    method: "POST",
-    path: "/server.update",
-    schema: z.object({ "name": z.string().min(1), "description": z.union([z.string(), z.null()]), "serverId": z.string().min(1), "ipAddress": z.string(), "port": z.number(), "username": z.string(), "sshKeyId": z.union([z.string(), z.null()]), "serverType": z.enum(["deploy","build"]), "enableDockerCleanup": z.boolean().default(true), "command": z.string().optional() }),
-    annotations: {
-      title: "Server Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-updateBuildsConcurrency",
-    description: "Update builds concurrency (server). Requires: serverId, buildsConcurrency. [POST /server.updateBuildsConcurrency]",
-    tag: "server",
-    method: "POST",
-    path: "/server.updateBuildsConcurrency",
-    schema: z.object({ "serverId": z.string().min(1), "buildsConcurrency": z.number().int().gte(1).lte(100) }),
-    annotations: {
-      title: "Server UpdateBuildsConcurrency",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-publicIp",
-    description: "Public IP (server). [GET /server.publicIp]",
-    tag: "server",
-    method: "GET",
-    path: "/server.publicIp",
-    schema: z.object({}),
-    annotations: {
-      title: "Server PublicIp",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-getServerTime",
-    description: "Get server time (server). [GET /server.getServerTime]",
-    tag: "server",
-    method: "GET",
-    path: "/server.getServerTime",
-    schema: z.object({}),
-    annotations: {
-      title: "Server GetServerTime",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "server-getServerMetrics",
-    description: "Get server metrics (server). Requires: url, token, dataPoints. [GET /server.getServerMetrics]",
-    tag: "server",
-    method: "GET",
-    path: "/server.getServerMetrics",
-    schema: z.object({ "url": z.string(), "token": z.string(), "dataPoints": z.string() }),
-    annotations: {
-      title: "Server GetServerMetrics",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "serverSecurity-fail2banStatus",
-    description: "Fail2ban status (server security). Requires: serverId. [GET /serverSecurity.fail2banStatus]",
-    tag: "serverSecurity",
-    method: "GET",
-    path: "/serverSecurity.fail2banStatus",
-    schema: z.object({ "serverId": z.string().min(1) }),
-    annotations: {
-      title: "ServerSecurity Fail2banStatus",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "serverSecurity-configureFail2ban",
-    description: "Configure fail2ban (server security). Requires: serverId, bantime, findtime, maxretry, ignoreip. [POST /serverSecurity.configureFail2ban]",
-    tag: "serverSecurity",
-    method: "POST",
-    path: "/serverSecurity.configureFail2ban",
-    schema: z.object({ "serverId": z.string().min(1), "bantime": z.union([z.literal(-1), z.number().int().gte(60).lte(31536000)]), "findtime": z.number().int().gte(60).lte(86400), "maxretry": z.number().int().gte(1).lte(100), "ignoreip": z.array(z.union([z.string().ip({ version: "v4" }).regex(new RegExp("^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$")), z.string().ip({ version: "v6" }).regex(new RegExp("^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))$")), z.string().regex(new RegExp("^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\\/([0-9]|[1-2][0-9]|3[0-2])$")), z.string().regex(new RegExp("^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))\\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$"))])).max(50) }),
-    annotations: {
-      title: "ServerSecurity ConfigureFail2ban",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "serverSecurity-setFail2banEnabled",
-    description: "Set fail2ban enabled (server security). Requires: serverId, enabled. [POST /serverSecurity.setFail2banEnabled]",
-    tag: "serverSecurity",
-    method: "POST",
-    path: "/serverSecurity.setFail2banEnabled",
-    schema: z.object({ "serverId": z.string().min(1), "enabled": z.boolean() }),
-    annotations: {
-      title: "ServerSecurity SetFail2banEnabled",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "serverSecurity-banIp",
-    description: "Ban IP (server security). Requires: serverId, ip. [POST /serverSecurity.banIp]",
-    tag: "serverSecurity",
-    method: "POST",
-    path: "/serverSecurity.banIp",
-    schema: z.object({ "serverId": z.string().min(1), "ip": z.union([z.string().ip({ version: "v4" }).regex(new RegExp("^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$")), z.string().ip({ version: "v6" }).regex(new RegExp("^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))$"))]) }),
-    annotations: {
-      title: "ServerSecurity BanIp",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "serverSecurity-unbanIp",
-    description: "Unban IP (server security). Requires: serverId, jail, ip. [POST /serverSecurity.unbanIp]",
-    tag: "serverSecurity",
-    method: "POST",
-    path: "/serverSecurity.unbanIp",
-    schema: z.object({ "serverId": z.string().min(1), "jail": z.string().regex(new RegExp("^[\\w.-]+$")), "ip": z.union([z.string().ip({ version: "v4" }).regex(new RegExp("^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$")), z.string().ip({ version: "v6" }).regex(new RegExp("^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))$"))]) }),
-    annotations: {
-      title: "ServerSecurity UnbanIp",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "serverSecurity-exposedPorts",
-    description: "Exposed ports (server security). Requires: serverId. [GET /serverSecurity.exposedPorts]",
-    tag: "serverSecurity",
-    method: "GET",
-    path: "/serverSecurity.exposedPorts",
-    schema: z.object({ "serverId": z.string().min(1) }),
-    annotations: {
-      title: "ServerSecurity ExposedPorts",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "serverSecurity-sshSecurity",
-    description: "SSH security (server security). Requires: serverId. [GET /serverSecurity.sshSecurity]",
-    tag: "serverSecurity",
-    method: "GET",
-    path: "/serverSecurity.sshSecurity",
-    schema: z.object({ "serverId": z.string().min(1) }),
-    annotations: {
-      title: "ServerSecurity SshSecurity",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "serverSecurity-updateSshSettings",
-    description: "Update SSH settings (server security). Requires: serverId, passwordAuthentication, permitRootLogin, maxAuthTries. [POST /serverSecurity.updateSshSettings]",
-    tag: "serverSecurity",
-    method: "POST",
-    path: "/serverSecurity.updateSshSettings",
-    schema: z.object({ "serverId": z.string().min(1), "passwordAuthentication": z.boolean(), "permitRootLogin": z.enum(["yes","prohibit-password","no"]), "maxAuthTries": z.number().int().gte(1).lte(10) }),
-    annotations: {
-      title: "ServerSecurity UpdateSshSettings",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "serverSecurity-removeAuthorizedKey",
-    description: "Remove authorized key (server security). Requires: serverId, fingerprint. [POST /serverSecurity.removeAuthorizedKey]",
-    tag: "serverSecurity",
-    method: "POST",
-    path: "/serverSecurity.removeAuthorizedKey",
-    schema: z.object({ "serverId": z.string().min(1), "fingerprint": z.string().regex(new RegExp("^SHA256:[A-Za-z0-9+/]{43}$")) }),
-    annotations: {
-      title: "ServerSecurity RemoveAuthorizedKey",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "serverSecurity-pendingUpdates",
-    description: "Pending updates (server security). Requires: serverId. [GET /serverSecurity.pendingUpdates]",
-    tag: "serverSecurity",
-    method: "GET",
-    path: "/serverSecurity.pendingUpdates",
-    schema: z.object({ "serverId": z.string().min(1) }),
-    annotations: {
-      title: "ServerSecurity PendingUpdates",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "serverSecurity-disconnectSession",
-    description: "Disconnect session (server security). Requires: serverId, terminal. [POST /serverSecurity.disconnectSession]",
-    tag: "serverSecurity",
-    method: "POST",
-    path: "/serverSecurity.disconnectSession",
-    schema: z.object({ "serverId": z.string().min(1), "terminal": z.string().regex(new RegExp("^(pts\\/\\d+|tty\\d+)$")), "banIp": z.union([z.string().ip({ version: "v4" }).regex(new RegExp("^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$")), z.string().ip({ version: "v6" }).regex(new RegExp("^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))$"))]).optional() }),
-    annotations: {
-      title: "ServerSecurity DisconnectSession",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "serverSecurity-activity",
-    description: "Activity (server security). Requires: serverId. [GET /serverSecurity.activity]",
-    tag: "serverSecurity",
-    method: "GET",
-    path: "/serverSecurity.activity",
-    schema: z.object({ "serverId": z.string().min(1) }),
-    annotations: {
-      title: "ServerSecurity Activity",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-getWebServerSettings",
-    description: "Get web server settings (settings). [GET /settings.getWebServerSettings]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.getWebServerSettings",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings GetWebServerSettings",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-reloadServer",
-    description: "Reload server (settings). [POST /settings.reloadServer]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.reloadServer",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings ReloadServer",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-cleanAllDeploymentQueue",
-    description: "Clean all deployment queue (settings). [POST /settings.cleanAllDeploymentQueue]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.cleanAllDeploymentQueue",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings CleanAllDeploymentQueue",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-reloadTraefik",
-    description: "Reload Traefik (settings). [POST /settings.reloadTraefik]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.reloadTraefik",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings ReloadTraefik",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-certificateConflicts",
-    description: "Certificate conflicts (settings). [GET /settings.certificateConflicts]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.certificateConflicts",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings CertificateConflicts",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-fixCertificateConflicts",
-    description: "Fix certificate conflicts (settings). Requires: hosts. [POST /settings.fixCertificateConflicts]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.fixCertificateConflicts",
-    schema: z.object({ "serverId": z.string().optional(), "hosts": z.array(z.string().min(1)).min(1) }),
-    annotations: {
-      title: "Settings FixCertificateConflicts",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-toggleDashboard",
-    description: "Toggle dashboard (settings). [POST /settings.toggleDashboard]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.toggleDashboard",
-    schema: z.object({ "enableDashboard": z.boolean().optional(), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings ToggleDashboard",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-cleanUnusedImages",
-    description: "Clean unused images (settings). [POST /settings.cleanUnusedImages]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.cleanUnusedImages",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings CleanUnusedImages",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-cleanUnusedVolumes",
-    description: "Clean unused volumes (settings). [POST /settings.cleanUnusedVolumes]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.cleanUnusedVolumes",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings CleanUnusedVolumes",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-cleanStoppedContainers",
-    description: "Clean stopped containers (settings). [POST /settings.cleanStoppedContainers]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.cleanStoppedContainers",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings CleanStoppedContainers",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-cleanDockerBuilder",
-    description: "Clean Docker builder (settings). [POST /settings.cleanDockerBuilder]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.cleanDockerBuilder",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings CleanDockerBuilder",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-cleanDockerPrune",
-    description: "Clean Docker prune (settings). [POST /settings.cleanDockerPrune]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.cleanDockerPrune",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings CleanDockerPrune",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-cleanAll",
-    description: "Clean all (settings). [POST /settings.cleanAll]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.cleanAll",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings CleanAll",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-cleanMonitoring",
-    description: "Clean monitoring (settings). [POST /settings.cleanMonitoring]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.cleanMonitoring",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings CleanMonitoring",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-getDockerDiskUsage",
-    description: "Get Docker disk usage (settings). [GET /settings.getDockerDiskUsage]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.getDockerDiskUsage",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings GetDockerDiskUsage",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-saveSSHPrivateKey",
-    description: "Save SSH private key (settings). Requires: sshPrivateKey. [POST /settings.saveSSHPrivateKey]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.saveSSHPrivateKey",
-    schema: z.object({ "sshPrivateKey": z.string() }),
-    annotations: {
-      title: "Settings SaveSSHPrivateKey",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-assignDomainServer",
-    description: "Assign domain server (settings). Requires: host, certificateType. [POST /settings.assignDomainServer]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.assignDomainServer",
-    schema: z.object({ "host": z.string(), "certificateType": z.enum(["letsencrypt","none","custom"]), "letsEncryptEmail": z.union([z.union([z.string().email().regex(new RegExp("^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$")), z.literal("")]), z.null()]).optional(), "https": z.boolean().optional() }),
-    annotations: {
-      title: "Settings AssignDomainServer",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-cleanSSHPrivateKey",
-    description: "Clean SSH private key (settings). [POST /settings.cleanSSHPrivateKey]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.cleanSSHPrivateKey",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings CleanSSHPrivateKey",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-updateDockerCleanup",
-    description: "Update Docker cleanup (settings). Requires: enableDockerCleanup. [POST /settings.updateDockerCleanup]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.updateDockerCleanup",
-    schema: z.object({ "enableDockerCleanup": z.boolean(), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings UpdateDockerCleanup",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-updateRemoteServersOnly",
-    description: "Update remote servers only (settings). Requires: remoteServersOnly. [POST /settings.updateRemoteServersOnly]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.updateRemoteServersOnly",
-    schema: z.object({ "remoteServersOnly": z.boolean() }),
-    annotations: {
-      title: "Settings UpdateRemoteServersOnly",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-updateBuildsConcurrency",
-    description: "Update builds concurrency (settings). Requires: buildsConcurrency. [POST /settings.updateBuildsConcurrency]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.updateBuildsConcurrency",
-    schema: z.object({ "buildsConcurrency": z.number().int().gte(1).lte(100) }),
-    annotations: {
-      title: "Settings UpdateBuildsConcurrency",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-updateEnforceSSO",
-    description: "Update enforce SSO (settings). Requires: enforceSSO. [POST /settings.updateEnforceSSO]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.updateEnforceSSO",
-    schema: z.object({ "enforceSSO": z.boolean() }),
-    annotations: {
-      title: "Settings UpdateEnforceSSO",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-readTraefikConfig",
-    description: "Read Traefik config (settings). [GET /settings.readTraefikConfig]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.readTraefikConfig",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings ReadTraefikConfig",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-updateTraefikConfig",
-    description: "Update Traefik config (settings). Requires: traefikConfig. [POST /settings.updateTraefikConfig]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.updateTraefikConfig",
-    schema: z.object({ "traefikConfig": z.string().min(1) }),
-    annotations: {
-      title: "Settings UpdateTraefikConfig",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-readWebServerTraefikConfig",
-    description: "Read web server Traefik config (settings). [GET /settings.readWebServerTraefikConfig]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.readWebServerTraefikConfig",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings ReadWebServerTraefikConfig",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-updateWebServerTraefikConfig",
-    description: "Update web server Traefik config (settings). Requires: traefikConfig. [POST /settings.updateWebServerTraefikConfig]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.updateWebServerTraefikConfig",
-    schema: z.object({ "traefikConfig": z.string().min(1) }),
-    annotations: {
-      title: "Settings UpdateWebServerTraefikConfig",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-readMiddlewareTraefikConfig",
-    description: "Read middleware Traefik config (settings). [GET /settings.readMiddlewareTraefikConfig]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.readMiddlewareTraefikConfig",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings ReadMiddlewareTraefikConfig",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-updateMiddlewareTraefikConfig",
-    description: "Update middleware Traefik config (settings). Requires: traefikConfig. [POST /settings.updateMiddlewareTraefikConfig]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.updateMiddlewareTraefikConfig",
-    schema: z.object({ "traefikConfig": z.string().min(1) }),
-    annotations: {
-      title: "Settings UpdateMiddlewareTraefikConfig",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-getUpdateData",
-    description: "Get update data (settings). [POST /settings.getUpdateData]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.getUpdateData",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings GetUpdateData",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-updateServer",
-    description: "Update server (settings). [POST /settings.updateServer]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.updateServer",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings UpdateServer",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-getDokployVersion",
-    description: "Get dokploy version (settings). [GET /settings.getDokployVersion]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.getDokployVersion",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings GetDokployVersion",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-getReleaseTag",
-    description: "Get release tag (settings). [GET /settings.getReleaseTag]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.getReleaseTag",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings GetReleaseTag",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-readDirectories",
-    description: "Read directories (settings). [GET /settings.readDirectories]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.readDirectories",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings ReadDirectories",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-updateTraefikFile",
-    description: "Update Traefik file (settings). Requires: path, traefikConfig. [POST /settings.updateTraefikFile]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.updateTraefikFile",
-    schema: z.object({ "path": z.string().min(1), "traefikConfig": z.string().min(1), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings UpdateTraefikFile",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-readTraefikFile",
-    description: "Read Traefik file (settings). Requires: path. [GET /settings.readTraefikFile]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.readTraefikFile",
-    schema: z.object({ "path": z.string().min(1), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings ReadTraefikFile",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-getIp",
-    description: "Get IP (settings). [GET /settings.getIp]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.getIp",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings GetIp",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-updateServerIp",
-    description: "Update server IP (settings). Requires: serverIp. [POST /settings.updateServerIp]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.updateServerIp",
-    schema: z.object({ "serverIp": z.string() }),
-    annotations: {
-      title: "Settings UpdateServerIp",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-getOpenApiDocument",
-    description: "Get open API document (settings). [GET /settings.getOpenApiDocument]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.getOpenApiDocument",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings GetOpenApiDocument",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-readTraefikEnv",
-    description: "Read Traefik env (settings). [GET /settings.readTraefikEnv]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.readTraefikEnv",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings ReadTraefikEnv",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-writeTraefikEnv",
-    description: "Write Traefik env (settings). Requires: env. [POST /settings.writeTraefikEnv]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.writeTraefikEnv",
-    schema: z.object({ "env": z.string(), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings WriteTraefikEnv",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-getPanelPortStatus",
-    description: "Get panel port status (settings). [GET /settings.getPanelPortStatus]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.getPanelPortStatus",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings GetPanelPortStatus",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-togglePanelPort",
-    description: "Toggle panel port (settings). Requires: enable. [POST /settings.togglePanelPort]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.togglePanelPort",
-    schema: z.object({ "enable": z.boolean() }),
-    annotations: {
-      title: "Settings TogglePanelPort",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-haveTraefikDashboardPortEnabled",
-    description: "Have Traefik dashboard port enabled (settings). [GET /settings.haveTraefikDashboardPortEnabled]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.haveTraefikDashboardPortEnabled",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings HaveTraefikDashboardPortEnabled",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-haveActivateRequests",
-    description: "Have activate requests (settings). [GET /settings.haveActivateRequests]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.haveActivateRequests",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings HaveActivateRequests",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-toggleRequests",
-    description: "Toggle requests (settings). Requires: enable. [POST /settings.toggleRequests]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.toggleRequests",
-    schema: z.object({ "enable": z.boolean() }),
-    annotations: {
-      title: "Settings ToggleRequests",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-isCloud",
-    description: "Is cloud (settings). [GET /settings.isCloud]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.isCloud",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings IsCloud",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-isAdminPresent",
-    description: "Is admin present (settings). [GET /settings.isAdminPresent]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.isAdminPresent",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings IsAdminPresent",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-getPostHogConfig",
-    description: "Get post hog config (settings). [GET /settings.getPostHogConfig]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.getPostHogConfig",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings GetPostHogConfig",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-isUserSubscribed",
-    description: "Is user subscribed (settings). [GET /settings.isUserSubscribed]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.isUserSubscribed",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings IsUserSubscribed",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-health",
-    description: "Health (settings). [GET /settings.health]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.health",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings Health",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-checkInfrastructureHealth",
-    description: "Check infrastructure health (settings). [GET /settings.checkInfrastructureHealth]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.checkInfrastructureHealth",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings CheckInfrastructureHealth",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-setupGPU",
-    description: "Setup GPU (settings). [POST /settings.setupGPU]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.setupGPU",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings SetupGPU",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-checkGPUStatus",
-    description: "Check GPU status (settings). [GET /settings.checkGPUStatus]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.checkGPUStatus",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings CheckGPUStatus",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-updateTraefikPorts",
-    description: "Update Traefik ports (settings). Requires: additionalPorts. [POST /settings.updateTraefikPorts]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.updateTraefikPorts",
-    schema: z.object({ "serverId": z.string().optional(), "additionalPorts": z.array(z.object({ "targetPort": z.number(), "publishedPort": z.number(), "protocol": z.enum(["tcp","udp","sctp"]) })) }),
-    annotations: {
-      title: "Settings UpdateTraefikPorts",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-getTraefikPorts",
-    description: "Get Traefik ports (settings). [GET /settings.getTraefikPorts]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.getTraefikPorts",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings GetTraefikPorts",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-getTraefikOverview",
-    description: "Get Traefik overview (settings). [GET /settings.getTraefikOverview]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.getTraefikOverview",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings GetTraefikOverview",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-updateTraefik",
-    description: "Update Traefik (settings). [POST /settings.updateTraefik]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.updateTraefik",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Settings UpdateTraefik",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-updateLogCleanup",
-    description: "Update log cleanup (settings). Requires: cronExpression. [POST /settings.updateLogCleanup]",
-    tag: "settings",
-    method: "POST",
-    path: "/settings.updateLogCleanup",
-    schema: z.object({ "cronExpression": z.union([z.string(), z.null()]) }),
-    annotations: {
-      title: "Settings UpdateLogCleanup",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-getLogCleanupStatus",
-    description: "Get log cleanup status (settings). [GET /settings.getLogCleanupStatus]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.getLogCleanupStatus",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings GetLogCleanupStatus",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "settings-getDokployCloudIps",
-    description: "Get dokploy cloud ips (settings). [GET /settings.getDokployCloudIps]",
-    tag: "settings",
-    method: "GET",
-    path: "/settings.getDokployCloudIps",
-    schema: z.object({}),
-    annotations: {
-      title: "Settings GetDokployCloudIps",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sshKey-create",
-    description: "Create an SSH key. Requires: name, privateKey, publicKey, organizationId. [POST /sshKey.create]",
-    tag: "sshKey",
-    method: "POST",
-    path: "/sshKey.create",
-    schema: z.object({ "name": z.string().min(1), "description": z.union([z.string(), z.null()]).optional(), "privateKey": z.string(), "publicKey": z.string(), "organizationId": z.string() }),
-    annotations: {
-      title: "SshKey Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "sshKey-remove",
-    description: "Delete an SSH key. Requires: sshKeyId. [POST /sshKey.remove]",
-    tag: "sshKey",
-    method: "POST",
-    path: "/sshKey.remove",
-    schema: z.object({ "sshKeyId": z.string() }),
-    annotations: {
-      title: "SshKey Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sshKey-one",
-    description: "Get an SSH key by ID. Requires: sshKeyId. [GET /sshKey.one]",
-    tag: "sshKey",
-    method: "GET",
-    path: "/sshKey.one",
-    schema: z.object({ "sshKeyId": z.string().min(1) }),
-    annotations: {
-      title: "SshKey One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sshKey-all",
-    description: "List SSH keys. [GET /sshKey.all]",
-    tag: "sshKey",
-    method: "GET",
-    path: "/sshKey.all",
-    schema: z.object({}),
-    annotations: {
-      title: "SshKey All",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sshKey-allForApps",
-    description: "All for apps (SSH key). [GET /sshKey.allForApps]",
-    tag: "sshKey",
-    method: "GET",
-    path: "/sshKey.allForApps",
-    schema: z.object({}),
-    annotations: {
-      title: "SshKey AllForApps",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sshKey-generate",
-    description: "Generate (SSH key). [POST /sshKey.generate]",
-    tag: "sshKey",
-    method: "POST",
-    path: "/sshKey.generate",
-    schema: z.object({ "type": z.enum(["rsa","ed25519"]).optional() }),
-    annotations: {
-      title: "SshKey Generate",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "sshKey-update",
-    description: "Update an SSH key. Requires: sshKeyId. [POST /sshKey.update]",
-    tag: "sshKey",
-    method: "POST",
-    path: "/sshKey.update",
-    schema: z.object({ "name": z.string().min(1).optional(), "description": z.union([z.string(), z.null()]).optional(), "lastUsedAt": z.union([z.string(), z.null()]).optional(), "sshKeyId": z.string() }),
-    annotations: {
-      title: "SshKey Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "stripe-getCurrentPlan",
-    description: "Get current plan (Stripe). [GET /stripe.getCurrentPlan]",
-    tag: "stripe",
-    method: "GET",
-    path: "/stripe.getCurrentPlan",
-    schema: z.object({}),
-    annotations: {
-      title: "Stripe GetCurrentPlan",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "stripe-getBillingStatus",
-    description: "Get billing status (Stripe). [GET /stripe.getBillingStatus]",
-    tag: "stripe",
-    method: "GET",
-    path: "/stripe.getBillingStatus",
-    schema: z.object({}),
-    annotations: {
-      title: "Stripe GetBillingStatus",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "stripe-getProducts",
-    description: "Get products (Stripe). [GET /stripe.getProducts]",
-    tag: "stripe",
-    method: "GET",
-    path: "/stripe.getProducts",
-    schema: z.object({}),
-    annotations: {
-      title: "Stripe GetProducts",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "stripe-createCheckoutSession",
-    description: "Create checkout session (Stripe). Requires: tier, productId, serverQuantity, isAnnual. [POST /stripe.createCheckoutSession]",
-    tag: "stripe",
-    method: "POST",
-    path: "/stripe.createCheckoutSession",
-    schema: z.object({ "tier": z.enum(["legacy","hobby","startup"]), "productId": z.string(), "serverQuantity": z.number().gte(1), "isAnnual": z.boolean(), "fromOnboarding": z.boolean().default(false) }),
-    annotations: {
-      title: "Stripe CreateCheckoutSession",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "stripe-createCustomerPortalSession",
-    description: "Create customer portal session (Stripe). [POST /stripe.createCustomerPortalSession]",
-    tag: "stripe",
-    method: "POST",
-    path: "/stripe.createCustomerPortalSession",
-    schema: z.object({}),
-    annotations: {
-      title: "Stripe CreateCustomerPortalSession",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "stripe-upgradeSubscription",
-    description: "Upgrade subscription (Stripe). Requires: tier, serverQuantity, isAnnual. [POST /stripe.upgradeSubscription]",
-    tag: "stripe",
-    method: "POST",
-    path: "/stripe.upgradeSubscription",
-    schema: z.object({ "tier": z.enum(["hobby","startup"]), "serverQuantity": z.number().gte(1), "isAnnual": z.boolean() }),
-    annotations: {
-      title: "Stripe UpgradeSubscription",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "stripe-canCreateMoreServers",
-    description: "Can create more servers (Stripe). [GET /stripe.canCreateMoreServers]",
-    tag: "stripe",
-    method: "GET",
-    path: "/stripe.canCreateMoreServers",
-    schema: z.object({}),
-    annotations: {
-      title: "Stripe CanCreateMoreServers",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "stripe-updateInvoiceNotifications",
-    description: "Update invoice notifications (Stripe). Requires: enabled. [POST /stripe.updateInvoiceNotifications]",
-    tag: "stripe",
-    method: "POST",
-    path: "/stripe.updateInvoiceNotifications",
-    schema: z.object({ "enabled": z.boolean() }),
-    annotations: {
-      title: "Stripe UpdateInvoiceNotifications",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "stripe-getInvoices",
-    description: "Get invoices (Stripe). [GET /stripe.getInvoices]",
-    tag: "stripe",
-    method: "GET",
-    path: "/stripe.getInvoices",
-    schema: z.object({}),
-    annotations: {
-      title: "Stripe GetInvoices",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "swarm-getNodes",
-    description: "Get nodes (swarm). [GET /swarm.getNodes]",
-    tag: "swarm",
-    method: "GET",
-    path: "/swarm.getNodes",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Swarm GetNodes",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "swarm-getNodeInfo",
-    description: "Get node info (swarm). Requires: nodeId. [GET /swarm.getNodeInfo]",
-    tag: "swarm",
-    method: "GET",
-    path: "/swarm.getNodeInfo",
-    schema: z.object({ "nodeId": z.string(), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Swarm GetNodeInfo",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "swarm-getNodeApps",
-    description: "Get node apps (swarm). [GET /swarm.getNodeApps]",
-    tag: "swarm",
-    method: "GET",
-    path: "/swarm.getNodeApps",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Swarm GetNodeApps",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "swarm-getContainerStats",
-    description: "Get container stats (swarm). [GET /swarm.getContainerStats]",
-    tag: "swarm",
-    method: "GET",
-    path: "/swarm.getContainerStats",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Swarm GetContainerStats",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-all",
-    description: "List users. [GET /user.all]",
-    tag: "user",
-    method: "GET",
-    path: "/user.all",
-    schema: z.object({}),
-    annotations: {
-      title: "User All",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-one",
-    description: "Get a user by ID. Requires: userId. [GET /user.one]",
-    tag: "user",
-    method: "GET",
-    path: "/user.one",
-    schema: z.object({ "userId": z.string() }),
-    annotations: {
-      title: "User One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-session",
-    description: "Session (user). [GET /user.session]",
-    tag: "user",
-    method: "GET",
-    path: "/user.session",
-    schema: z.object({}),
-    annotations: {
-      title: "User Session",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-get",
-    description: "Get (user). [GET /user.get]",
-    tag: "user",
-    method: "GET",
-    path: "/user.get",
-    schema: z.object({}),
-    annotations: {
-      title: "User Get",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-signInRequirementStatus",
-    description: "Sign in requirement status (user). [GET /user.signInRequirementStatus]",
-    tag: "user",
-    method: "GET",
-    path: "/user.signInRequirementStatus",
-    schema: z.object({}),
-    annotations: {
-      title: "User SignInRequirementStatus",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-signInRequirementOrgs",
-    description: "Sign in requirement orgs (user). [GET /user.signInRequirementOrgs]",
-    tag: "user",
-    method: "GET",
-    path: "/user.signInRequirementOrgs",
-    schema: z.object({}),
-    annotations: {
-      title: "User SignInRequirementOrgs",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-getPermissions",
-    description: "Get permissions (user). [GET /user.getPermissions]",
-    tag: "user",
-    method: "GET",
-    path: "/user.getPermissions",
-    schema: z.object({}),
-    annotations: {
-      title: "User GetPermissions",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-listPasskeys",
-    description: "List passkeys (user). [GET /user.listPasskeys]",
-    tag: "user",
-    method: "GET",
-    path: "/user.listPasskeys",
-    schema: z.object({}),
-    annotations: {
-      title: "User ListPasskeys",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-haveRootAccess",
-    description: "Have root access (user). [GET /user.haveRootAccess]",
-    tag: "user",
-    method: "GET",
-    path: "/user.haveRootAccess",
-    schema: z.object({}),
-    annotations: {
-      title: "User HaveRootAccess",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-getBackups",
-    description: "Get backups (user). [GET /user.getBackups]",
-    tag: "user",
-    method: "GET",
-    path: "/user.getBackups",
-    schema: z.object({}),
-    annotations: {
-      title: "User GetBackups",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-getServerMetrics",
-    description: "Get server metrics (user). [GET /user.getServerMetrics]",
-    tag: "user",
-    method: "GET",
-    path: "/user.getServerMetrics",
-    schema: z.object({}),
-    annotations: {
-      title: "User GetServerMetrics",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-update",
-    description: "Update a user. [POST /user.update]",
-    tag: "user",
-    method: "POST",
-    path: "/user.update",
-    schema: z.object({ "image": z.union([z.string(), z.null()]).optional(), "allowImpersonation": z.boolean().optional(), "email": z.string().email().regex(new RegExp("^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$")).min(1).optional(), "password": z.string().regex(new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{8,}$")).optional(), "currentPassword": z.string().optional(), "firstName": z.string().optional(), "lastName": z.string().optional() }),
-    annotations: {
-      title: "User Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-listSessions",
-    description: "List sessions (user). [GET /user.listSessions]",
-    tag: "user",
-    method: "GET",
-    path: "/user.listSessions",
-    schema: z.object({}),
-    annotations: {
-      title: "User ListSessions",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-revokeSession",
-    description: "Revoke session (user). Requires: sessionId. [POST /user.revokeSession]",
-    tag: "user",
-    method: "POST",
-    path: "/user.revokeSession",
-    schema: z.object({ "sessionId": z.string() }),
-    annotations: {
-      title: "User RevokeSession",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-getUserByToken",
-    description: "Get user by token (user). Requires: token. [GET /user.getUserByToken]",
-    tag: "user",
-    method: "GET",
-    path: "/user.getUserByToken",
-    schema: z.object({ "token": z.string().min(1) }),
-    annotations: {
-      title: "User GetUserByToken",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-getMetricsToken",
-    description: "Get metrics token (user). [GET /user.getMetricsToken]",
-    tag: "user",
-    method: "GET",
-    path: "/user.getMetricsToken",
-    schema: z.object({}),
-    annotations: {
-      title: "User GetMetricsToken",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-remove",
-    description: "Delete a user. Requires: userId. [POST /user.remove]",
-    tag: "user",
-    method: "POST",
-    path: "/user.remove",
-    schema: z.object({ "userId": z.string() }),
-    annotations: {
-      title: "User Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-hasPassword",
-    description: "Has password (user). [GET /user.hasPassword]",
-    tag: "user",
-    method: "GET",
-    path: "/user.hasPassword",
-    schema: z.object({}),
-    annotations: {
-      title: "User HasPassword",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-requestAccountDeletionCode",
-    description: "Request account deletion code (user). [POST /user.requestAccountDeletionCode]",
-    tag: "user",
-    method: "POST",
-    path: "/user.requestAccountDeletionCode",
-    schema: z.object({ "password": z.string().optional() }),
-    annotations: {
-      title: "User RequestAccountDeletionCode",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-deleteAccount",
-    description: "Delete account (user). Requires: code. [POST /user.deleteAccount]",
-    tag: "user",
-    method: "POST",
-    path: "/user.deleteAccount",
-    schema: z.object({ "code": z.string().min(1) }),
-    annotations: {
-      title: "User DeleteAccount",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-deleteAccountByEmail",
-    description: "Delete account by email (user). Requires: email. [POST /user.deleteAccountByEmail]",
-    tag: "user",
-    method: "POST",
-    path: "/user.deleteAccountByEmail",
-    schema: z.object({ "email": z.string().email().regex(new RegExp("^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$")) }),
-    annotations: {
-      title: "User DeleteAccountByEmail",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-assignPermissions",
-    description: "Assign permissions (user). Requires: id, accessedProjects, accessedEnvironments, accessedServices, accessedGitProviders, accessedServers, canCreateProjects, canCreateServices, canDeleteProjects, canDeleteServices, canAccessToDocker, canAccessToTraefikFiles, canAccessToAPI, canAccessToSSHKeys, canAccessToGitProviders, canDeleteEnvironments, canCreateEnvironments. [POST /user.assignPermissions]",
-    tag: "user",
-    method: "POST",
-    path: "/user.assignPermissions",
-    schema: z.object({ "id": z.string().min(1), "accessedProjects": z.array(z.string()), "accessedEnvironments": z.array(z.string()), "accessedServices": z.array(z.string()), "accessedGitProviders": z.array(z.string()), "accessedServers": z.array(z.string()), "canCreateProjects": z.boolean(), "canCreateServices": z.boolean(), "canDeleteProjects": z.boolean(), "canDeleteServices": z.boolean(), "canAccessToDocker": z.boolean(), "canAccessToTraefikFiles": z.boolean(), "canAccessToAPI": z.boolean(), "canAccessToSSHKeys": z.boolean(), "canAccessToGitProviders": z.boolean(), "canDeleteEnvironments": z.boolean(), "canCreateEnvironments": z.boolean() }),
-    annotations: {
-      title: "User AssignPermissions",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-getInvitations",
-    description: "Get invitations (user). [GET /user.getInvitations]",
-    tag: "user",
-    method: "GET",
-    path: "/user.getInvitations",
-    schema: z.object({}),
-    annotations: {
-      title: "User GetInvitations",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-getContainerMetrics",
-    description: "Get container metrics (user). Requires: url, token, appName, dataPoints. [GET /user.getContainerMetrics]",
-    tag: "user",
-    method: "GET",
-    path: "/user.getContainerMetrics",
-    schema: z.object({ "url": z.string(), "token": z.string(), "appName": z.string(), "dataPoints": z.string() }),
-    annotations: {
-      title: "User GetContainerMetrics",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-generateToken",
-    description: "Generate token (user). [POST /user.generateToken]",
-    tag: "user",
-    method: "POST",
-    path: "/user.generateToken",
-    schema: z.object({}),
-    annotations: {
-      title: "User GenerateToken",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-deleteApiKey",
-    description: "Delete API key (user). Requires: apiKeyId. [POST /user.deleteApiKey]",
-    tag: "user",
-    method: "POST",
-    path: "/user.deleteApiKey",
-    schema: z.object({ "apiKeyId": z.string() }),
-    annotations: {
-      title: "User DeleteApiKey",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-createApiKey",
-    description: "Create API key (user). Requires: name, metadata. [POST /user.createApiKey]",
-    tag: "user",
-    method: "POST",
-    path: "/user.createApiKey",
-    schema: z.object({ "name": z.string().min(1).max(32), "prefix": z.string().optional(), "expiresIn": z.number().optional(), "metadata": z.object({ "organizationId": z.string() }), "rateLimitEnabled": z.boolean().optional(), "rateLimitTimeWindow": z.number().optional(), "rateLimitMax": z.number().optional(), "remaining": z.number().optional(), "refillAmount": z.number().optional(), "refillInterval": z.number().optional() }),
-    annotations: {
-      title: "User CreateApiKey",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-checkUserOrganizations",
-    description: "Check user organizations (user). Requires: userId. [GET /user.checkUserOrganizations]",
-    tag: "user",
-    method: "GET",
-    path: "/user.checkUserOrganizations",
-    schema: z.object({ "userId": z.string() }),
-    annotations: {
-      title: "User CheckUserOrganizations",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-createUserWithCredentials",
-    description: "Create user with credentials (user). Requires: email, password, role. [POST /user.createUserWithCredentials]",
-    tag: "user",
-    method: "POST",
-    path: "/user.createUserWithCredentials",
-    schema: z.object({ "email": z.string().email().regex(new RegExp("^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$")), "password": z.string().regex(new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{8,}$")), "role": z.string().min(1) }),
-    annotations: {
-      title: "User CreateUserWithCredentials",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-sendInvitation",
-    description: "Send invitation (user). Requires: invitationId, notificationId. [POST /user.sendInvitation]",
-    tag: "user",
-    method: "POST",
-    path: "/user.sendInvitation",
-    schema: z.object({ "invitationId": z.string().min(1), "notificationId": z.string().min(1) }),
-    annotations: {
-      title: "User SendInvitation",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-getBookmarkedTemplates",
-    description: "Get bookmarked templates (user). [GET /user.getBookmarkedTemplates]",
-    tag: "user",
-    method: "GET",
-    path: "/user.getBookmarkedTemplates",
-    schema: z.object({}),
-    annotations: {
-      title: "User GetBookmarkedTemplates",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "user-toggleTemplateBookmark",
-    description: "Toggle template bookmark (user). Requires: templateId. [POST /user.toggleTemplateBookmark]",
-    tag: "user",
-    method: "POST",
-    path: "/user.toggleTemplateBookmark",
-    schema: z.object({ "templateId": z.string().min(1) }),
-    annotations: {
-      title: "User ToggleTemplateBookmark",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "vaultProvider-create",
-    description: "Create a vault provider. Requires: name, config, assignments. [POST /vaultProvider.create]",
-    tag: "vaultProvider",
-    method: "POST",
-    path: "/vaultProvider.create",
-    schema: z.object({ "name": z.string().regex(new RegExp("^[a-zA-Z0-9_-]+$")).min(1).max(64), "config": z.union([z.object({ "providerType": z.literal("hashicorp"), "url": z.string().url(), "token": z.string().min(1), "namespace": z.string().optional(), "mount": z.string().min(1).default("secret") }), z.object({ "providerType": z.literal("infisical"), "siteUrl": z.string().url().default("https://app.infisical.com"), "clientId": z.string().min(1), "clientSecret": z.string().min(1), "projectId": z.string().min(1), "environmentSlug": z.string().min(1), "secretPath": z.string().default("/") }), z.object({ "providerType": z.literal("aws"), "region": z.string().min(1), "accessKeyId": z.string().min(1), "secretAccessKey": z.string().min(1), "endpoint": z.string().url().optional() }), z.object({ "providerType": z.literal("aws-parameter-store"), "region": z.string().min(1), "accessKeyId": z.string().min(1), "secretAccessKey": z.string().min(1), "endpoint": z.string().url().optional(), "parameterPath": z.string().optional() }), z.object({ "providerType": z.literal("doppler"), "serviceToken": z.string().min(1), "project": z.string().optional(), "config": z.string().optional() }), z.object({ "providerType": z.literal("azure"), "vaultUri": z.string().url(), "tenantId": z.string().min(1), "clientId": z.string().min(1), "clientSecret": z.string().min(1) }), z.object({ "providerType": z.literal("scaleway"), "region": z.string().min(1).default("fr-par"), "projectId": z.string().min(1), "secretKey": z.string().min(1), "apiUrl": z.string().url().default("https://api.scaleway.com") }), z.object({ "providerType": z.literal("phase"), "token": z.string().min(1), "appId": z.string().min(1), "env": z.string().min(1), "path": z.string().default("/"), "apiUrl": z.string().url().default("https://api.phase.dev") })]), "assignments": z.array(z.object({ "projectId": z.string().min(1), "environmentIds": z.array(z.string().min(1)).default([]) })) }),
-    annotations: {
-      title: "VaultProvider Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "vaultProvider-update",
-    description: "Update a vault provider. Requires: vaultProviderId, name, config, assignments. [POST /vaultProvider.update]",
-    tag: "vaultProvider",
-    method: "POST",
-    path: "/vaultProvider.update",
-    schema: z.object({ "vaultProviderId": z.string().min(1), "name": z.string().regex(new RegExp("^[a-zA-Z0-9_-]+$")).min(1).max(64), "config": z.union([z.object({ "providerType": z.literal("hashicorp"), "url": z.string().url(), "token": z.string().min(1), "namespace": z.string().optional(), "mount": z.string().min(1).default("secret") }), z.object({ "providerType": z.literal("infisical"), "siteUrl": z.string().url().default("https://app.infisical.com"), "clientId": z.string().min(1), "clientSecret": z.string().min(1), "projectId": z.string().min(1), "environmentSlug": z.string().min(1), "secretPath": z.string().default("/") }), z.object({ "providerType": z.literal("aws"), "region": z.string().min(1), "accessKeyId": z.string().min(1), "secretAccessKey": z.string().min(1), "endpoint": z.string().url().optional() }), z.object({ "providerType": z.literal("aws-parameter-store"), "region": z.string().min(1), "accessKeyId": z.string().min(1), "secretAccessKey": z.string().min(1), "endpoint": z.string().url().optional(), "parameterPath": z.string().optional() }), z.object({ "providerType": z.literal("doppler"), "serviceToken": z.string().min(1), "project": z.string().optional(), "config": z.string().optional() }), z.object({ "providerType": z.literal("azure"), "vaultUri": z.string().url(), "tenantId": z.string().min(1), "clientId": z.string().min(1), "clientSecret": z.string().min(1) }), z.object({ "providerType": z.literal("scaleway"), "region": z.string().min(1).default("fr-par"), "projectId": z.string().min(1), "secretKey": z.string().min(1), "apiUrl": z.string().url().default("https://api.scaleway.com") }), z.object({ "providerType": z.literal("phase"), "token": z.string().min(1), "appId": z.string().min(1), "env": z.string().min(1), "path": z.string().default("/"), "apiUrl": z.string().url().default("https://api.phase.dev") })]), "assignments": z.array(z.object({ "projectId": z.string().min(1), "environmentIds": z.array(z.string().min(1)).default([]) })) }),
-    annotations: {
-      title: "VaultProvider Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "vaultProvider-remove",
-    description: "Delete a vault provider. Requires: vaultProviderId. [POST /vaultProvider.remove]",
-    tag: "vaultProvider",
-    method: "POST",
-    path: "/vaultProvider.remove",
-    schema: z.object({ "vaultProviderId": z.string().min(1) }),
-    annotations: {
-      title: "VaultProvider Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "vaultProvider-all",
-    description: "List vault providers. [GET /vaultProvider.all]",
-    tag: "vaultProvider",
-    method: "GET",
-    path: "/vaultProvider.all",
-    schema: z.object({}),
-    annotations: {
-      title: "VaultProvider All",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "vaultProvider-one",
-    description: "Get a vault provider by ID. Requires: vaultProviderId. [GET /vaultProvider.one]",
-    tag: "vaultProvider",
-    method: "GET",
-    path: "/vaultProvider.one",
-    schema: z.object({ "vaultProviderId": z.string().min(1) }),
-    annotations: {
-      title: "VaultProvider One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "vaultProvider-testConnection",
-    description: "Test the connection to a vault provider. [POST /vaultProvider.testConnection]",
-    tag: "vaultProvider",
-    method: "POST",
-    path: "/vaultProvider.testConnection",
-    schema: z.object({ "vaultProviderId": z.string().min(1).optional(), "config": z.union([z.object({ "providerType": z.literal("hashicorp"), "url": z.string().url(), "token": z.string().min(1), "namespace": z.string().optional(), "mount": z.string().min(1).default("secret") }), z.object({ "providerType": z.literal("infisical"), "siteUrl": z.string().url().default("https://app.infisical.com"), "clientId": z.string().min(1), "clientSecret": z.string().min(1), "projectId": z.string().min(1), "environmentSlug": z.string().min(1), "secretPath": z.string().default("/") }), z.object({ "providerType": z.literal("aws"), "region": z.string().min(1), "accessKeyId": z.string().min(1), "secretAccessKey": z.string().min(1), "endpoint": z.string().url().optional() }), z.object({ "providerType": z.literal("aws-parameter-store"), "region": z.string().min(1), "accessKeyId": z.string().min(1), "secretAccessKey": z.string().min(1), "endpoint": z.string().url().optional(), "parameterPath": z.string().optional() }), z.object({ "providerType": z.literal("doppler"), "serviceToken": z.string().min(1), "project": z.string().optional(), "config": z.string().optional() }), z.object({ "providerType": z.literal("azure"), "vaultUri": z.string().url(), "tenantId": z.string().min(1), "clientId": z.string().min(1), "clientSecret": z.string().min(1) }), z.object({ "providerType": z.literal("scaleway"), "region": z.string().min(1).default("fr-par"), "projectId": z.string().min(1), "secretKey": z.string().min(1), "apiUrl": z.string().url().default("https://api.scaleway.com") }), z.object({ "providerType": z.literal("phase"), "token": z.string().min(1), "appId": z.string().min(1), "env": z.string().min(1), "path": z.string().default("/"), "apiUrl": z.string().url().default("https://api.phase.dev") })]).optional() }),
-    annotations: {
-      title: "VaultProvider TestConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "vaultProvider-listSecretNames",
-    description: "List secret names (vault provider). Requires: vaultProviderId, projectId. [GET /vaultProvider.listSecretNames]",
-    tag: "vaultProvider",
-    method: "GET",
-    path: "/vaultProvider.listSecretNames",
-    schema: z.object({ "vaultProviderId": z.string().min(1), "projectId": z.string().min(1), "environmentId": z.string().optional() }),
-    annotations: {
-      title: "VaultProvider ListSecretNames",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "ai-one",
-    description: "Get an AI provider configuration by ID. Requires: aiId. [GET /ai.one]",
-    tag: "ai",
-    method: "GET",
-    path: "/ai.one",
-    schema: z.object({ "aiId": z.string() }),
-    annotations: {
-      title: "Ai One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "ai-getModels",
-    description: "Get models (AI provider configuration). Requires: apiUrl, apiKey. [GET /ai.getModels]",
-    tag: "ai",
-    method: "GET",
-    path: "/ai.getModels",
-    schema: z.object({ "apiUrl": z.string().min(1), "apiKey": z.string(), "aiId": z.string().optional() }),
-    annotations: {
-      title: "Ai GetModels",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "ai-create",
-    description: "Create an AI provider configuration. Requires: name, apiUrl, apiKey, model, isEnabled. [POST /ai.create]",
-    tag: "ai",
-    method: "POST",
-    path: "/ai.create",
-    schema: z.object({ "name": z.string().min(1), "apiUrl": z.string().url(), "apiKey": z.string(), "model": z.string().min(1), "isEnabled": z.boolean() }),
-    annotations: {
-      title: "Ai Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "ai-update",
-    description: "Update an AI provider configuration. Requires: aiId. [POST /ai.update]",
-    tag: "ai",
-    method: "POST",
-    path: "/ai.update",
-    schema: z.object({ "aiId": z.string().min(1), "name": z.string().min(1).optional(), "apiUrl": z.string().url().optional(), "apiKey": z.string().optional(), "model": z.string().min(1).optional(), "isEnabled": z.boolean().optional(), "createdAt": z.string().optional() }),
-    annotations: {
-      title: "Ai Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "ai-getAll",
-    description: "Get all (AI provider configuration). [GET /ai.getAll]",
-    tag: "ai",
-    method: "GET",
-    path: "/ai.getAll",
-    schema: z.object({}),
-    annotations: {
-      title: "Ai GetAll",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "ai-delete",
-    description: "Delete an AI provider configuration. Requires: aiId. [POST /ai.delete]",
-    tag: "ai",
-    method: "POST",
-    path: "/ai.delete",
-    schema: z.object({ "aiId": z.string() }),
-    annotations: {
-      title: "Ai Delete",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "ai-getCustomProviders",
-    description: "Get custom providers (AI provider configuration). [GET /ai.getCustomProviders]",
-    tag: "ai",
-    method: "GET",
-    path: "/ai.getCustomProviders",
-    schema: z.object({}),
-    annotations: {
-      title: "Ai GetCustomProviders",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "ai-saveCustomProviders",
-    description: "Save custom providers (AI provider configuration). Requires: providers. [POST /ai.saveCustomProviders]",
-    tag: "ai",
-    method: "POST",
-    path: "/ai.saveCustomProviders",
-    schema: z.object({ "providers": z.array(z.object({ "name": z.string().min(1), "apiUrl": z.string().url() })) }),
-    annotations: {
-      title: "Ai SaveCustomProviders",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "ai-getEnabledProviders",
-    description: "Get enabled providers (AI provider configuration). [GET /ai.getEnabledProviders]",
-    tag: "ai",
-    method: "GET",
-    path: "/ai.getEnabledProviders",
-    schema: z.object({}),
-    annotations: {
-      title: "Ai GetEnabledProviders",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "ai-analyzeLogs",
-    description: "Analyze logs (AI provider configuration). Requires: aiId, logs, context. [POST /ai.analyzeLogs]",
-    tag: "ai",
-    method: "POST",
-    path: "/ai.analyzeLogs",
-    schema: z.object({ "aiId": z.string().min(1), "logs": z.string().min(1), "context": z.enum(["build","runtime"]) }),
-    annotations: {
-      title: "Ai AnalyzeLogs",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "ai-testConnection",
-    description: "Test the connection to an AI provider configuration. Requires: apiUrl, apiKey, model. [POST /ai.testConnection]",
-    tag: "ai",
-    method: "POST",
-    path: "/ai.testConnection",
-    schema: z.object({ "apiUrl": z.string().min(1), "apiKey": z.string(), "model": z.string().min(1), "aiId": z.string().optional() }),
-    annotations: {
-      title: "Ai TestConnection",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "ai-suggest",
-    description: "Suggest (AI provider configuration). Requires: aiId, input. [POST /ai.suggest]",
-    tag: "ai",
-    method: "POST",
-    path: "/ai.suggest",
-    schema: z.object({ "aiId": z.string(), "input": z.string(), "serverId": z.string().optional() }),
-    annotations: {
-      title: "Ai Suggest",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "ai-deploy",
-    description: "Deploy an AI provider configuration. Requires: environmentId, id, dockerCompose, envVariables, name, description. [POST /ai.deploy]",
-    tag: "ai",
-    method: "POST",
-    path: "/ai.deploy",
-    schema: z.object({ "environmentId": z.string().min(1), "id": z.string().min(1), "dockerCompose": z.string().min(1), "envVariables": z.string(), "serverId": z.string().optional(), "name": z.string().min(1), "description": z.string(), "domains": z.array(z.object({ "host": z.string().min(1), "port": z.number().gte(1), "serviceName": z.string().min(1) })).optional(), "configFiles": z.array(z.object({ "filePath": z.string().min(1), "content": z.string().min(1) })).optional() }),
-    annotations: {
-      title: "Ai Deploy",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "organization-create",
-    description: "Create an organization. Requires: name. [POST /organization.create]",
-    tag: "organization",
-    method: "POST",
-    path: "/organization.create",
-    schema: z.object({ "name": z.string().min(1), "logo": z.string().optional() }),
-    annotations: {
-      title: "Organization Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "organization-all",
-    description: "List organizations. [GET /organization.all]",
-    tag: "organization",
-    method: "GET",
-    path: "/organization.all",
-    schema: z.object({}),
-    annotations: {
-      title: "Organization All",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "organization-one",
-    description: "Get an organization by ID. Requires: organizationId. [GET /organization.one]",
-    tag: "organization",
-    method: "GET",
-    path: "/organization.one",
-    schema: z.object({ "organizationId": z.string() }),
-    annotations: {
-      title: "Organization One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "organization-update",
-    description: "Update an organization. Requires: organizationId, name. [POST /organization.update]",
-    tag: "organization",
-    method: "POST",
-    path: "/organization.update",
-    schema: z.object({ "organizationId": z.string(), "name": z.string().min(1), "logo": z.string().optional(), "defaultRole": z.union([z.string().min(1), z.null()]).optional() }),
-    annotations: {
-      title: "Organization Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "organization-updateSensitiveActionVerification",
-    description: "Update sensitive action verification (organization). Requires: enabled. [POST /organization.updateSensitiveActionVerification]",
-    tag: "organization",
-    method: "POST",
-    path: "/organization.updateSensitiveActionVerification",
-    schema: z.object({ "enabled": z.boolean() }),
-    annotations: {
-      title: "Organization UpdateSensitiveActionVerification",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "organization-updateSignInRequirement",
-    description: "Update sign in requirement (organization). Requires: requirement. [POST /organization.updateSignInRequirement]",
-    tag: "organization",
-    method: "POST",
-    path: "/organization.updateSignInRequirement",
-    schema: z.object({ "requirement": z.enum(["none","two_factor","passkey"]) }),
-    annotations: {
-      title: "Organization UpdateSignInRequirement",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "organization-signInCompliance",
-    description: "Sign in compliance (organization). [GET /organization.signInCompliance]",
-    tag: "organization",
-    method: "GET",
-    path: "/organization.signInCompliance",
-    schema: z.object({}),
-    annotations: {
-      title: "Organization SignInCompliance",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "organization-delete",
-    description: "Delete an organization. Requires: organizationId. [POST /organization.delete]",
-    tag: "organization",
-    method: "POST",
-    path: "/organization.delete",
-    schema: z.object({ "organizationId": z.string() }),
-    annotations: {
-      title: "Organization Delete",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "organization-inviteMember",
-    description: "Invite member (organization). Requires: email, role. [POST /organization.inviteMember]",
-    tag: "organization",
-    method: "POST",
-    path: "/organization.inviteMember",
-    schema: z.object({ "email": z.string().email().regex(new RegExp("^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$")), "role": z.string().min(1) }),
-    annotations: {
-      title: "Organization InviteMember",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "organization-allInvitations",
-    description: "All invitations (organization). [GET /organization.allInvitations]",
-    tag: "organization",
-    method: "GET",
-    path: "/organization.allInvitations",
-    schema: z.object({}),
-    annotations: {
-      title: "Organization AllInvitations",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "organization-removeInvitation",
-    description: "Remove invitation (organization). Requires: invitationId. [POST /organization.removeInvitation]",
-    tag: "organization",
-    method: "POST",
-    path: "/organization.removeInvitation",
-    schema: z.object({ "invitationId": z.string() }),
-    annotations: {
-      title: "Organization RemoveInvitation",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "organization-updateMemberRole",
-    description: "Update member role (organization). Requires: memberId, role. [POST /organization.updateMemberRole]",
-    tag: "organization",
-    method: "POST",
-    path: "/organization.updateMemberRole",
-    schema: z.object({ "memberId": z.string(), "role": z.string().min(1) }),
-    annotations: {
-      title: "Organization UpdateMemberRole",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "organization-setDefault",
-    description: "Set default (organization). Requires: organizationId. [POST /organization.setDefault]",
-    tag: "organization",
-    method: "POST",
-    path: "/organization.setDefault",
-    schema: z.object({ "organizationId": z.string().min(1) }),
-    annotations: {
-      title: "Organization SetDefault",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "organization-active",
-    description: "Active (organization). [GET /organization.active]",
-    tag: "organization",
-    method: "GET",
-    path: "/organization.active",
-    schema: z.object({}),
-    annotations: {
-      title: "Organization Active",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "ownershipTransfer-status",
-    description: "Status (ownership transfer). [GET /ownershipTransfer.status]",
-    tag: "ownershipTransfer",
-    method: "GET",
-    path: "/ownershipTransfer.status",
-    schema: z.object({}),
-    annotations: {
-      title: "OwnershipTransfer Status",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "ownershipTransfer-recipients",
-    description: "Recipients (ownership transfer). [GET /ownershipTransfer.recipients]",
-    tag: "ownershipTransfer",
-    method: "GET",
-    path: "/ownershipTransfer.recipients",
-    schema: z.object({}),
-    annotations: {
-      title: "OwnershipTransfer Recipients",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "ownershipTransfer-create",
-    description: "Create an ownership transfer. Requires: email, password. [POST /ownershipTransfer.create]",
-    tag: "ownershipTransfer",
-    method: "POST",
-    path: "/ownershipTransfer.create",
-    schema: z.object({ "email": z.string().email().regex(new RegExp("^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$")), "password": z.string().min(1) }),
-    annotations: {
-      title: "OwnershipTransfer Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "ownershipTransfer-cancel",
-    description: "Cancel (ownership transfer). [POST /ownershipTransfer.cancel]",
-    tag: "ownershipTransfer",
-    method: "POST",
-    path: "/ownershipTransfer.cancel",
-    schema: z.object({}),
-    annotations: {
-      title: "OwnershipTransfer Cancel",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "ownershipTransfer-incoming",
-    description: "Incoming (ownership transfer). [GET /ownershipTransfer.incoming]",
-    tag: "ownershipTransfer",
-    method: "GET",
-    path: "/ownershipTransfer.incoming",
-    schema: z.object({}),
-    annotations: {
-      title: "OwnershipTransfer Incoming",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "ownershipTransfer-accept",
-    description: "Accept (ownership transfer). [POST /ownershipTransfer.accept]",
-    tag: "ownershipTransfer",
-    method: "POST",
-    path: "/ownershipTransfer.accept",
-    schema: z.object({}),
-    annotations: {
-      title: "OwnershipTransfer Accept",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "ownershipTransfer-decline",
-    description: "Decline (ownership transfer). [POST /ownershipTransfer.decline]",
-    tag: "ownershipTransfer",
-    method: "POST",
-    path: "/ownershipTransfer.decline",
-    schema: z.object({}),
-    annotations: {
-      title: "OwnershipTransfer Decline",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "sensitiveAction-methods",
-    description: "Methods (sensitive action). [GET /sensitiveAction.methods]",
-    tag: "sensitiveAction",
-    method: "GET",
-    path: "/sensitiveAction.methods",
-    schema: z.object({}),
-    annotations: {
-      title: "SensitiveAction Methods",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sensitiveAction-verifyPassword",
-    description: "Verify password (sensitive action). Requires: password. [POST /sensitiveAction.verifyPassword]",
-    tag: "sensitiveAction",
-    method: "POST",
-    path: "/sensitiveAction.verifyPassword",
-    schema: z.object({ "password": z.string().min(1), "totpCode": z.string().optional() }),
-    annotations: {
-      title: "SensitiveAction VerifyPassword",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "sensitiveAction-ensureVerified",
-    description: "Ensure verified (sensitive action). [POST /sensitiveAction.ensureVerified]",
-    tag: "sensitiveAction",
-    method: "POST",
-    path: "/sensitiveAction.ensureVerified",
-    schema: z.object({}),
-    annotations: {
-      title: "SensitiveAction EnsureVerified",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "licenseKey-activate",
-    description: "Activate (license key). Requires: licenseKey. [POST /licenseKey.activate]",
-    tag: "licenseKey",
-    method: "POST",
-    path: "/licenseKey.activate",
-    schema: z.object({ "licenseKey": z.string().min(1) }),
-    annotations: {
-      title: "LicenseKey Activate",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "licenseKey-validate",
-    description: "Validate (license key). [POST /licenseKey.validate]",
-    tag: "licenseKey",
-    method: "POST",
-    path: "/licenseKey.validate",
-    schema: z.object({}),
-    annotations: {
-      title: "LicenseKey Validate",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "licenseKey-deactivate",
-    description: "Deactivate (license key). [POST /licenseKey.deactivate]",
-    tag: "licenseKey",
-    method: "POST",
-    path: "/licenseKey.deactivate",
-    schema: z.object({}),
-    annotations: {
-      title: "LicenseKey Deactivate",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "licenseKey-getEnterpriseSettings",
-    description: "Get enterprise settings (license key). [GET /licenseKey.getEnterpriseSettings]",
-    tag: "licenseKey",
-    method: "GET",
-    path: "/licenseKey.getEnterpriseSettings",
-    schema: z.object({}),
-    annotations: {
-      title: "LicenseKey GetEnterpriseSettings",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "licenseKey-haveValidLicenseKey",
-    description: "Have valid license key (license key). [GET /licenseKey.haveValidLicenseKey]",
-    tag: "licenseKey",
-    method: "GET",
-    path: "/licenseKey.haveValidLicenseKey",
-    schema: z.object({}),
-    annotations: {
-      title: "LicenseKey HaveValidLicenseKey",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "licenseKey-updateEnterpriseSettings",
-    description: "Update enterprise settings (license key). [POST /licenseKey.updateEnterpriseSettings]",
-    tag: "licenseKey",
-    method: "POST",
-    path: "/licenseKey.updateEnterpriseSettings",
-    schema: z.object({ "enableEnterpriseFeatures": z.boolean().optional() }),
-    annotations: {
-      title: "LicenseKey UpdateEnterpriseSettings",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sso-showSignInWithSSO",
-    description: "Show sign in with SSO (SSO provider). [GET /sso.showSignInWithSSO]",
-    tag: "sso",
-    method: "GET",
-    path: "/sso.showSignInWithSSO",
-    schema: z.object({}),
-    annotations: {
-      title: "Sso ShowSignInWithSSO",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sso-enforceSSO",
-    description: "Enforce SSO (SSO provider). [GET /sso.enforceSSO]",
-    tag: "sso",
-    method: "GET",
-    path: "/sso.enforceSSO",
-    schema: z.object({}),
-    annotations: {
-      title: "Sso EnforceSSO",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sso-listProviders",
-    description: "List providers (SSO provider). [GET /sso.listProviders]",
-    tag: "sso",
-    method: "GET",
-    path: "/sso.listProviders",
-    schema: z.object({}),
-    annotations: {
-      title: "Sso ListProviders",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sso-getTrustedOrigins",
-    description: "Get trusted origins (SSO provider). [GET /sso.getTrustedOrigins]",
-    tag: "sso",
-    method: "GET",
-    path: "/sso.getTrustedOrigins",
-    schema: z.object({}),
-    annotations: {
-      title: "Sso GetTrustedOrigins",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sso-one",
-    description: "Get an SSO provider by ID. Requires: providerId. [GET /sso.one]",
-    tag: "sso",
-    method: "GET",
-    path: "/sso.one",
-    schema: z.object({ "providerId": z.string().min(1) }),
-    annotations: {
-      title: "Sso One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sso-update",
-    description: "Update an SSO provider. Requires: providerId, issuer, domains. [POST /sso.update]",
-    tag: "sso",
-    method: "POST",
-    path: "/sso.update",
-    schema: z.object({ "providerId": z.string(), "issuer": z.string(), "domains": z.array(z.string()), "oidcConfig": z.object({ "clientId": z.string(), "clientSecret": z.string(), "authorizationEndpoint": z.string().optional(), "tokenEndpoint": z.string().optional(), "userInfoEndpoint": z.string().optional(), "tokenEndpointAuthentication": z.enum(["client_secret_post","client_secret_basic"]).optional(), "jwksEndpoint": z.string().optional(), "discoveryEndpoint": z.string().optional(), "skipDiscovery": z.boolean().optional(), "scopes": z.array(z.string()).optional(), "pkce": z.boolean().default(true), "mapping": z.object({ "id": z.string(), "email": z.string(), "emailVerified": z.string().optional(), "name": z.string(), "image": z.string().optional(), "extraFields": z.record(z.any()).optional() }).optional() }).optional(), "samlConfig": z.object({ "entryPoint": z.string(), "cert": z.string(), "callbackUrl": z.string(), "audience": z.string().optional(), "idpMetadata": z.object({ "metadata": z.string().optional(), "entityID": z.string().optional(), "cert": z.string().optional(), "privateKey": z.string().optional(), "privateKeyPass": z.string().optional(), "isAssertionEncrypted": z.boolean().optional(), "encPrivateKey": z.string().optional(), "encPrivateKeyPass": z.string().optional(), "singleSignOnService": z.array(z.object({ "Binding": z.string(), "Location": z.string() })).optional() }).optional(), "spMetadata": z.object({ "metadata": z.string().optional(), "entityID": z.string().optional(), "binding": z.string().optional(), "privateKey": z.string().optional(), "privateKeyPass": z.string().optional(), "isAssertionEncrypted": z.boolean().optional(), "encPrivateKey": z.string().optional(), "encPrivateKeyPass": z.string().optional() }), "wantAssertionsSigned": z.boolean().optional(), "authnRequestsSigned": z.boolean().optional(), "signatureAlgorithm": z.string().optional(), "digestAlgorithm": z.string().optional(), "identifierFormat": z.string().optional(), "privateKey": z.string().optional(), "decryptionPvk": z.string().optional(), "additionalParams": z.record(z.any()).optional(), "mapping": z.object({ "id": z.string(), "email": z.string(), "emailVerified": z.string().optional(), "name": z.string(), "firstName": z.string().optional(), "lastName": z.string().optional(), "extraFields": z.record(z.any()).optional() }).optional() }).optional(), "organizationId": z.string().optional(), "overrideUserInfo": z.boolean().default(false) }),
-    annotations: {
-      title: "Sso Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sso-deleteProvider",
-    description: "Delete provider (SSO provider). Requires: providerId. [POST /sso.deleteProvider]",
-    tag: "sso",
-    method: "POST",
-    path: "/sso.deleteProvider",
-    schema: z.object({ "providerId": z.string().min(1) }),
-    annotations: {
-      title: "Sso DeleteProvider",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sso-register",
-    description: "Register (SSO provider). Requires: providerId, issuer, domains. [POST /sso.register]",
-    tag: "sso",
-    method: "POST",
-    path: "/sso.register",
-    schema: z.object({ "providerId": z.string(), "issuer": z.string(), "domains": z.array(z.string()), "oidcConfig": z.object({ "clientId": z.string(), "clientSecret": z.string(), "authorizationEndpoint": z.string().optional(), "tokenEndpoint": z.string().optional(), "userInfoEndpoint": z.string().optional(), "tokenEndpointAuthentication": z.enum(["client_secret_post","client_secret_basic"]).optional(), "jwksEndpoint": z.string().optional(), "discoveryEndpoint": z.string().optional(), "skipDiscovery": z.boolean().optional(), "scopes": z.array(z.string()).optional(), "pkce": z.boolean().default(true), "mapping": z.object({ "id": z.string(), "email": z.string(), "emailVerified": z.string().optional(), "name": z.string(), "image": z.string().optional(), "extraFields": z.record(z.any()).optional() }).optional() }).optional(), "samlConfig": z.object({ "entryPoint": z.string(), "cert": z.string(), "callbackUrl": z.string(), "audience": z.string().optional(), "idpMetadata": z.object({ "metadata": z.string().optional(), "entityID": z.string().optional(), "cert": z.string().optional(), "privateKey": z.string().optional(), "privateKeyPass": z.string().optional(), "isAssertionEncrypted": z.boolean().optional(), "encPrivateKey": z.string().optional(), "encPrivateKeyPass": z.string().optional(), "singleSignOnService": z.array(z.object({ "Binding": z.string(), "Location": z.string() })).optional() }).optional(), "spMetadata": z.object({ "metadata": z.string().optional(), "entityID": z.string().optional(), "binding": z.string().optional(), "privateKey": z.string().optional(), "privateKeyPass": z.string().optional(), "isAssertionEncrypted": z.boolean().optional(), "encPrivateKey": z.string().optional(), "encPrivateKeyPass": z.string().optional() }), "wantAssertionsSigned": z.boolean().optional(), "authnRequestsSigned": z.boolean().optional(), "signatureAlgorithm": z.string().optional(), "digestAlgorithm": z.string().optional(), "identifierFormat": z.string().optional(), "privateKey": z.string().optional(), "decryptionPvk": z.string().optional(), "additionalParams": z.record(z.any()).optional(), "mapping": z.object({ "id": z.string(), "email": z.string(), "emailVerified": z.string().optional(), "name": z.string(), "firstName": z.string().optional(), "lastName": z.string().optional(), "extraFields": z.record(z.any()).optional() }).optional() }).optional(), "organizationId": z.string().optional(), "overrideUserInfo": z.boolean().default(false) }),
-    annotations: {
-      title: "Sso Register",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "sso-addTrustedOrigin",
-    description: "Add trusted origin (SSO provider). Requires: origin. [POST /sso.addTrustedOrigin]",
-    tag: "sso",
-    method: "POST",
-    path: "/sso.addTrustedOrigin",
-    schema: z.object({ "origin": z.string().min(1) }),
-    annotations: {
-      title: "Sso AddTrustedOrigin",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "sso-removeTrustedOrigin",
-    description: "Remove trusted origin (SSO provider). Requires: origin. [POST /sso.removeTrustedOrigin]",
-    tag: "sso",
-    method: "POST",
-    path: "/sso.removeTrustedOrigin",
-    schema: z.object({ "origin": z.string().min(1) }),
-    annotations: {
-      title: "Sso RemoveTrustedOrigin",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sso-updateTrustedOrigin",
-    description: "Update trusted origin (SSO provider). Requires: oldOrigin, newOrigin. [POST /sso.updateTrustedOrigin]",
-    tag: "sso",
-    method: "POST",
-    path: "/sso.updateTrustedOrigin",
-    schema: z.object({ "oldOrigin": z.string().min(1), "newOrigin": z.string().min(1) }),
-    annotations: {
-      title: "Sso UpdateTrustedOrigin",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "scim-listProviders",
-    description: "List providers (SCIM). [GET /scim.listProviders]",
-    tag: "scim",
-    method: "GET",
-    path: "/scim.listProviders",
-    schema: z.object({}),
-    annotations: {
-      title: "Scim ListProviders",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "scim-generateToken",
-    description: "Generate token (SCIM). Requires: providerId. [POST /scim.generateToken]",
-    tag: "scim",
-    method: "POST",
-    path: "/scim.generateToken",
-    schema: z.object({ "providerId": z.string().regex(new RegExp("^[a-z0-9][a-z0-9-]*$")).min(1).max(64) }),
-    annotations: {
-      title: "Scim GenerateToken",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "scim-deleteProvider",
-    description: "Delete provider (SCIM). Requires: providerId. [POST /scim.deleteProvider]",
-    tag: "scim",
-    method: "POST",
-    path: "/scim.deleteProvider",
-    schema: z.object({ "providerId": z.string().regex(new RegExp("^[a-z0-9][a-z0-9-]*$")).min(1).max(64) }),
-    annotations: {
-      title: "Scim DeleteProvider",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "forwardAuth-getAuthDomain",
-    description: "Get auth domain (forward-auth configuration). Requires: serverId. [GET /forwardAuth.getAuthDomain]",
-    tag: "forwardAuth",
-    method: "GET",
-    path: "/forwardAuth.getAuthDomain",
-    schema: z.object({ "serverId": z.union([z.string(), z.null()]) }),
-    annotations: {
-      title: "ForwardAuth GetAuthDomain",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "forwardAuth-setAuthDomain",
-    description: "Set auth domain (forward-auth configuration). Requires: serverId, authDomain. [POST /forwardAuth.setAuthDomain]",
-    tag: "forwardAuth",
-    method: "POST",
-    path: "/forwardAuth.setAuthDomain",
-    schema: z.object({ "serverId": z.union([z.string(), z.null()]), "authDomain": z.string(), "https": z.boolean().default(true), "certificateType": z.enum(["none","letsencrypt","custom"]).default("letsencrypt"), "customCertResolver": z.string().optional() }),
-    annotations: {
-      title: "ForwardAuth SetAuthDomain",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "forwardAuth-removeAuthDomain",
-    description: "Remove auth domain (forward-auth configuration). Requires: serverId. [POST /forwardAuth.removeAuthDomain]",
-    tag: "forwardAuth",
-    method: "POST",
-    path: "/forwardAuth.removeAuthDomain",
-    schema: z.object({ "serverId": z.union([z.string(), z.null()]) }),
-    annotations: {
-      title: "ForwardAuth RemoveAuthDomain",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "forwardAuth-listProviders",
-    description: "List providers (forward-auth configuration). [GET /forwardAuth.listProviders]",
-    tag: "forwardAuth",
-    method: "GET",
-    path: "/forwardAuth.listProviders",
-    schema: z.object({}),
-    annotations: {
-      title: "ForwardAuth ListProviders",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "forwardAuth-serverStatus",
-    description: "Server status (forward-auth configuration). [GET /forwardAuth.serverStatus]",
-    tag: "forwardAuth",
-    method: "GET",
-    path: "/forwardAuth.serverStatus",
-    schema: z.object({}),
-    annotations: {
-      title: "ForwardAuth ServerStatus",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "forwardAuth-deployOnServer",
-    description: "Deploy on server (forward-auth configuration). Requires: serverId, providerId. [POST /forwardAuth.deployOnServer]",
-    tag: "forwardAuth",
-    method: "POST",
-    path: "/forwardAuth.deployOnServer",
-    schema: z.object({ "serverId": z.union([z.string(), z.null()]), "providerId": z.string().min(1) }),
-    annotations: {
-      title: "ForwardAuth DeployOnServer",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "forwardAuth-removeOnServer",
-    description: "Remove on server (forward-auth configuration). Requires: serverId. [POST /forwardAuth.removeOnServer]",
-    tag: "forwardAuth",
-    method: "POST",
-    path: "/forwardAuth.removeOnServer",
-    schema: z.object({ "serverId": z.union([z.string(), z.null()]) }),
-    annotations: {
-      title: "ForwardAuth RemoveOnServer",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "forwardAuth-status",
-    description: "Status (forward-auth configuration). Requires: domainId. [GET /forwardAuth.status]",
-    tag: "forwardAuth",
-    method: "GET",
-    path: "/forwardAuth.status",
-    schema: z.object({ "domainId": z.string().min(1) }),
-    annotations: {
-      title: "ForwardAuth Status",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "forwardAuth-enable",
-    description: "Enable (forward-auth configuration). Requires: domainId. [POST /forwardAuth.enable]",
-    tag: "forwardAuth",
-    method: "POST",
-    path: "/forwardAuth.enable",
-    schema: z.object({ "domainId": z.string().min(1) }),
-    annotations: {
-      title: "ForwardAuth Enable",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "forwardAuth-disable",
-    description: "Disable (forward-auth configuration). Requires: domainId. [POST /forwardAuth.disable]",
-    tag: "forwardAuth",
-    method: "POST",
-    path: "/forwardAuth.disable",
-    schema: z.object({ "domainId": z.string().min(1) }),
-    annotations: {
-      title: "ForwardAuth Disable",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "forwardAuth-setPreviewEnabled",
-    description: "Set preview enabled (forward-auth configuration). Requires: applicationId, enabled. [POST /forwardAuth.setPreviewEnabled]",
-    tag: "forwardAuth",
-    method: "POST",
-    path: "/forwardAuth.setPreviewEnabled",
-    schema: z.object({ "applicationId": z.string().min(1), "enabled": z.boolean() }),
-    annotations: {
-      title: "ForwardAuth SetPreviewEnabled",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "forwardAuth-setAllowlist",
-    description: "Set allowlist (forward-auth configuration). Requires: applicationId, emails, groups, emailDomains. [POST /forwardAuth.setAllowlist]",
-    tag: "forwardAuth",
-    method: "POST",
-    path: "/forwardAuth.setAllowlist",
-    schema: z.object({ "applicationId": z.string().min(1), "emails": z.union([z.array(z.string().min(1)), z.null()]), "groups": z.union([z.array(z.string().min(1)), z.null()]), "emailDomains": z.union([z.array(z.string().min(1)), z.null()]) }),
-    annotations: {
-      title: "ForwardAuth SetAllowlist",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "whitelabeling-get",
-    description: "Get (whitelabeling configuration). [GET /whitelabeling.get]",
-    tag: "whitelabeling",
-    method: "GET",
-    path: "/whitelabeling.get",
-    schema: z.object({}),
-    annotations: {
-      title: "Whitelabeling Get",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "whitelabeling-update",
-    description: "Update a whitelabeling configuration. Requires: whitelabelingConfig. [POST /whitelabeling.update]",
-    tag: "whitelabeling",
-    method: "POST",
-    path: "/whitelabeling.update",
-    schema: z.object({ "whitelabelingConfig": z.object({ "appName": z.union([z.string(), z.null()]), "appDescription": z.union([z.string(), z.null()]), "logoUrl": z.union([z.string(), z.null()]), "faviconUrl": z.union([z.string(), z.null()]), "customCss": z.union([z.string(), z.null()]), "loginLogoUrl": z.union([z.string(), z.null()]), "supportUrl": z.union([z.string(), z.null()]), "docsUrl": z.union([z.string(), z.null()]), "errorPageTitle": z.union([z.string(), z.null()]), "errorPageDescription": z.union([z.string(), z.null()]), "footerText": z.union([z.string(), z.null()]), "ogImageUrl": z.union([z.string(), z.null()]), "passwordResetGuide": z.union([z.string(), z.null()]), "supportEmail": z.union([z.string().email().regex(new RegExp("^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$")), z.null()]), "logoLightUrl": z.union([z.string(), z.null()]), "loginLogoLightUrl": z.union([z.string(), z.null()]), "faviconLightUrl": z.union([z.string(), z.null()]), "dualModeBranding": z.boolean() }) }),
-    annotations: {
-      title: "Whitelabeling Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "whitelabeling-reset",
-    description: "Reset (whitelabeling configuration). [POST /whitelabeling.reset]",
-    tag: "whitelabeling",
-    method: "POST",
-    path: "/whitelabeling.reset",
-    schema: z.object({}),
-    annotations: {
-      title: "Whitelabeling Reset",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "whitelabeling-getPublic",
-    description: "Get public (whitelabeling configuration). [GET /whitelabeling.getPublic]",
-    tag: "whitelabeling",
-    method: "GET",
-    path: "/whitelabeling.getPublic",
-    schema: z.object({}),
-    annotations: {
-      title: "Whitelabeling GetPublic",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "customRole-all",
-    description: "List custom roles. [GET /customRole.all]",
-    tag: "customRole",
-    method: "GET",
-    path: "/customRole.all",
-    schema: z.object({}),
-    annotations: {
-      title: "CustomRole All",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "customRole-create",
-    description: "Create a custom role. Requires: roleName, permissions. [POST /customRole.create]",
-    tag: "customRole",
-    method: "POST",
-    path: "/customRole.create",
-    schema: z.object({ "roleName": z.string().min(1).max(50), "permissions": z.record(z.array(z.string())), "allowedDomains": z.array(z.string()).optional(), "requireHttps": z.boolean().optional() }),
-    annotations: {
-      title: "CustomRole Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "customRole-update",
-    description: "Update a custom role. Requires: roleName, permissions. [POST /customRole.update]",
-    tag: "customRole",
-    method: "POST",
-    path: "/customRole.update",
-    schema: z.object({ "roleName": z.string().min(1), "newRoleName": z.string().min(1).max(50).optional(), "permissions": z.record(z.array(z.string())), "allowedDomains": z.array(z.string()).optional(), "requireHttps": z.boolean().optional() }),
-    annotations: {
-      title: "CustomRole Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "customRole-remove",
-    description: "Delete a custom role. Requires: roleName. [POST /customRole.remove]",
-    tag: "customRole",
-    method: "POST",
-    path: "/customRole.remove",
-    schema: z.object({ "roleName": z.string().min(1) }),
-    annotations: {
-      title: "CustomRole Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "customRole-membersByRole",
-    description: "Members by role (custom role). Requires: roleName. [GET /customRole.membersByRole]",
-    tag: "customRole",
-    method: "GET",
-    path: "/customRole.membersByRole",
-    schema: z.object({ "roleName": z.string().min(1) }),
-    annotations: {
-      title: "CustomRole MembersByRole",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "customRole-getStatements",
-    description: "Get statements (custom role). [GET /customRole.getStatements]",
-    tag: "customRole",
-    method: "GET",
-    path: "/customRole.getStatements",
-    schema: z.object({}),
-    annotations: {
-      title: "CustomRole GetStatements",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "auditLog-all",
-    description: "List audit log entries. [GET /auditLog.all]",
-    tag: "auditLog",
-    method: "GET",
-    path: "/auditLog.all",
-    schema: z.object({ "userId": z.string().optional(), "userEmail": z.string().optional(), "resourceName": z.string().optional(), "action": z.enum(["create","update","delete","deploy","cancel","redeploy","login","logout","download"]).optional(), "resourceType": z.enum(["project","service","environment","deployment","user","customRole","domain","certificate","registry","server","sshKey","gitProvider","notification","settings","session"]).optional(), "from": z.string().optional(), "to": z.string().optional(), "limit": z.number().gte(1).lte(500).default(50), "offset": z.number().gte(0).default(0) }),
-    annotations: {
-      title: "AuditLog All",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "auditLog-export",
-    description: "Export (audit log entry). [GET /auditLog.export]",
-    tag: "auditLog",
-    method: "GET",
-    path: "/auditLog.export",
-    schema: z.object({ "userId": z.string().optional(), "userEmail": z.string().optional(), "resourceName": z.string().optional(), "action": z.enum(["create","update","delete","deploy","cancel","redeploy","login","logout","download"]).optional(), "resourceType": z.enum(["project","service","environment","deployment","user","customRole","domain","certificate","registry","server","sshKey","gitProvider","notification","settings","session"]).optional(), "from": z.string().optional(), "to": z.string().optional() }),
-    annotations: {
-      title: "AuditLog Export",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "schedule-create",
-    description: "Create a scheduled job. Requires: name, cronExpression, command. [POST /schedule.create]",
-    tag: "schedule",
-    method: "POST",
-    path: "/schedule.create",
-    schema: z.object({ "scheduleId": z.string().optional(), "name": z.string(), "description": z.union([z.string(), z.null()]).optional(), "cronExpression": z.string(), "serviceName": z.union([z.string(), z.null()]).optional(), "shellType": z.enum(["bash","sh"]).optional(), "scheduleType": z.enum(["application","compose","server","dokploy-server"]).optional(), "command": z.string(), "script": z.union([z.string(), z.null()]).optional(), "applicationId": z.union([z.string(), z.null()]).optional(), "composeId": z.union([z.string(), z.null()]).optional(), "serverId": z.union([z.string(), z.null()]).optional(), "enabled": z.boolean().optional(), "timezone": z.union([z.string(), z.null()]).optional(), "createdAt": z.string().optional() }),
-    annotations: {
-      title: "Schedule Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "schedule-update",
-    description: "Update a scheduled job. Requires: scheduleId, name, cronExpression, command. [POST /schedule.update]",
-    tag: "schedule",
-    method: "POST",
-    path: "/schedule.update",
-    schema: z.object({ "scheduleId": z.string().min(1), "name": z.string(), "description": z.union([z.string(), z.null()]).optional(), "cronExpression": z.string(), "serviceName": z.union([z.string(), z.null()]).optional(), "shellType": z.enum(["bash","sh"]).optional(), "scheduleType": z.enum(["application","compose","server","dokploy-server"]).optional(), "command": z.string(), "script": z.union([z.string(), z.null()]).optional(), "applicationId": z.union([z.string(), z.null()]).optional(), "composeId": z.union([z.string(), z.null()]).optional(), "serverId": z.union([z.string(), z.null()]).optional(), "enabled": z.boolean().optional(), "timezone": z.union([z.string(), z.null()]).optional(), "createdAt": z.string().optional() }),
-    annotations: {
-      title: "Schedule Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "schedule-delete",
-    description: "Delete a scheduled job. Requires: scheduleId. [POST /schedule.delete]",
-    tag: "schedule",
-    method: "POST",
-    path: "/schedule.delete",
-    schema: z.object({ "scheduleId": z.string() }),
-    annotations: {
-      title: "Schedule Delete",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "schedule-list",
-    description: "List scheduled jobs. Requires: id, scheduleType. [GET /schedule.list]",
-    tag: "schedule",
-    method: "GET",
-    path: "/schedule.list",
-    schema: z.object({ "id": z.string(), "scheduleType": z.enum(["application","compose","server","dokploy-server"]) }),
-    annotations: {
-      title: "Schedule List",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "schedule-one",
-    description: "Get a scheduled job by ID. Requires: scheduleId. [GET /schedule.one]",
-    tag: "schedule",
-    method: "GET",
-    path: "/schedule.one",
-    schema: z.object({ "scheduleId": z.string() }),
-    annotations: {
-      title: "Schedule One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "schedule-runManually",
-    description: "Run manually (scheduled job). Requires: scheduleId. [POST /schedule.runManually]",
-    tag: "schedule",
-    method: "POST",
-    path: "/schedule.runManually",
-    schema: z.object({ "scheduleId": z.string().min(1) }),
-    annotations: {
-      title: "Schedule RunManually",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "rollback-delete",
-    description: "Delete a rollback. Requires: rollbackId. [POST /rollback.delete]",
-    tag: "rollback",
-    method: "POST",
-    path: "/rollback.delete",
-    schema: z.object({ "rollbackId": z.string().min(1) }),
-    annotations: {
-      title: "Rollback Delete",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "rollback-rollback",
-    description: "Roll back an application to a previous deployment. Requires: rollbackId. [POST /rollback.rollback]",
-    tag: "rollback",
-    method: "POST",
-    path: "/rollback.rollback",
-    schema: z.object({ "rollbackId": z.string().min(1) }),
-    annotations: {
-      title: "Rollback Rollback",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "volumeBackups-list",
-    description: "List volume backups. Requires: id, volumeBackupType. [GET /volumeBackups.list]",
-    tag: "volumeBackups",
-    method: "GET",
-    path: "/volumeBackups.list",
-    schema: z.object({ "id": z.string().min(1), "volumeBackupType": z.enum(["application","postgres","mysql","mariadb","mongo","redis","compose","libsql"]) }),
-    annotations: {
-      title: "VolumeBackups List",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "volumeBackups-create",
-    description: "Create a volume backup. Requires: name, volumeName, prefix, cronExpression, destinationId. [POST /volumeBackups.create]",
-    tag: "volumeBackups",
-    method: "POST",
-    path: "/volumeBackups.create",
-    schema: z.object({ "name": z.string(), "volumeName": z.string().regex(new RegExp("^[a-zA-Z0-9][a-zA-Z0-9_.-]*$")), "prefix": z.string(), "serviceType": z.enum(["application","postgres","mysql","mariadb","mongo","redis","compose","libsql"]).optional(), "serviceName": z.union([z.union([z.string().regex(new RegExp("^[a-zA-Z0-9._-]*$")), z.null()]), z.null()]).optional(), "turnOff": z.boolean().optional(), "cronExpression": z.string(), "keepLatestCount": z.union([z.number(), z.null()]).optional(), "enabled": z.union([z.boolean(), z.null()]).optional(), "applicationId": z.union([z.string(), z.null()]).optional(), "postgresId": z.union([z.string(), z.null()]).optional(), "mariadbId": z.union([z.string(), z.null()]).optional(), "mongoId": z.union([z.string(), z.null()]).optional(), "mysqlId": z.union([z.string(), z.null()]).optional(), "redisId": z.union([z.string(), z.null()]).optional(), "libsqlId": z.union([z.string(), z.null()]).optional(), "composeId": z.union([z.string(), z.null()]).optional(), "createdAt": z.string().optional(), "destinationId": z.string() }),
-    annotations: {
-      title: "VolumeBackups Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "volumeBackups-one",
-    description: "Get a volume backup by ID. Requires: volumeBackupId. [GET /volumeBackups.one]",
-    tag: "volumeBackups",
-    method: "GET",
-    path: "/volumeBackups.one",
-    schema: z.object({ "volumeBackupId": z.string().min(1) }),
-    annotations: {
-      title: "VolumeBackups One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "volumeBackups-delete",
-    description: "Delete a volume backup. Requires: volumeBackupId. [POST /volumeBackups.delete]",
-    tag: "volumeBackups",
-    method: "POST",
-    path: "/volumeBackups.delete",
-    schema: z.object({ "volumeBackupId": z.string().min(1) }),
-    annotations: {
-      title: "VolumeBackups Delete",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "volumeBackups-update",
-    description: "Update a volume backup. Requires: name, volumeName, prefix, cronExpression, destinationId, volumeBackupId. [POST /volumeBackups.update]",
-    tag: "volumeBackups",
-    method: "POST",
-    path: "/volumeBackups.update",
-    schema: z.object({ "name": z.string(), "volumeName": z.string().regex(new RegExp("^[a-zA-Z0-9][a-zA-Z0-9_.-]*$")), "prefix": z.string(), "serviceType": z.enum(["application","postgres","mysql","mariadb","mongo","redis","compose","libsql"]).optional(), "serviceName": z.union([z.union([z.string().regex(new RegExp("^[a-zA-Z0-9._-]*$")), z.null()]), z.null()]).optional(), "turnOff": z.boolean().optional(), "cronExpression": z.string(), "keepLatestCount": z.union([z.number(), z.null()]).optional(), "enabled": z.union([z.boolean(), z.null()]).optional(), "applicationId": z.union([z.string(), z.null()]).optional(), "postgresId": z.union([z.string(), z.null()]).optional(), "mariadbId": z.union([z.string(), z.null()]).optional(), "mongoId": z.union([z.string(), z.null()]).optional(), "mysqlId": z.union([z.string(), z.null()]).optional(), "redisId": z.union([z.string(), z.null()]).optional(), "libsqlId": z.union([z.string(), z.null()]).optional(), "composeId": z.union([z.string(), z.null()]).optional(), "createdAt": z.string().optional(), "destinationId": z.string(), "volumeBackupId": z.string().min(1) }),
-    annotations: {
-      title: "VolumeBackups Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "volumeBackups-runManually",
-    description: "Run manually (volume backup). Requires: volumeBackupId. [POST /volumeBackups.runManually]",
-    tag: "volumeBackups",
-    method: "POST",
-    path: "/volumeBackups.runManually",
-    schema: z.object({ "volumeBackupId": z.string().min(1) }),
-    annotations: {
-      title: "VolumeBackups RunManually",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "environment-create",
-    description: "Create an environment. Requires: name, projectId. [POST /environment.create]",
-    tag: "environment",
-    method: "POST",
-    path: "/environment.create",
-    schema: z.object({ "name": z.string().min(1), "description": z.string().optional(), "projectId": z.string().min(1) }),
-    annotations: {
-      title: "Environment Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "environment-one",
-    description: "Get an environment by ID. Requires: environmentId. [GET /environment.one]",
-    tag: "environment",
-    method: "GET",
-    path: "/environment.one",
-    schema: z.object({ "environmentId": z.string().min(1) }),
-    annotations: {
-      title: "Environment One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "environment-byProjectId",
-    description: "By project ID (environment). Requires: projectId. [GET /environment.byProjectId]",
-    tag: "environment",
-    method: "GET",
-    path: "/environment.byProjectId",
-    schema: z.object({ "projectId": z.string() }),
-    annotations: {
-      title: "Environment ByProjectId",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "environment-remove",
-    description: "Delete an environment. Requires: environmentId. [POST /environment.remove]",
-    tag: "environment",
-    method: "POST",
-    path: "/environment.remove",
-    schema: z.object({ "environmentId": z.string().min(1) }),
-    annotations: {
-      title: "Environment Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "environment-update",
-    description: "Update an environment. Requires: environmentId. [POST /environment.update]",
-    tag: "environment",
-    method: "POST",
-    path: "/environment.update",
-    schema: z.object({ "environmentId": z.string().min(1), "name": z.string().min(1).optional(), "description": z.string().optional(), "env": z.string().optional() }),
-    annotations: {
-      title: "Environment Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "environment-duplicate",
-    description: "Duplicate an environment. Requires: environmentId, name. [POST /environment.duplicate]",
-    tag: "environment",
-    method: "POST",
-    path: "/environment.duplicate",
-    schema: z.object({ "environmentId": z.string().min(1), "name": z.string().min(1), "description": z.string().optional() }),
-    annotations: {
-      title: "Environment Duplicate",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "environment-search",
-    description: "Search environments. [GET /environment.search]",
-    tag: "environment",
-    method: "GET",
-    path: "/environment.search",
-    schema: z.object({ "q": z.string().optional(), "name": z.string().optional(), "description": z.string().optional(), "projectId": z.string().optional(), "limit": z.number().gte(1).lte(100).default(20), "offset": z.number().gte(0).default(0) }),
-    annotations: {
-      title: "Environment Search",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "tag-create",
-    description: "Create a tag. Requires: name. [POST /tag.create]",
-    tag: "tag",
-    method: "POST",
-    path: "/tag.create",
-    schema: z.object({ "name": z.string().min(1), "color": z.union([z.string(), z.null()]).optional() }),
-    annotations: {
-      title: "Tag Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "tag-all",
-    description: "List tags. [GET /tag.all]",
-    tag: "tag",
-    method: "GET",
-    path: "/tag.all",
-    schema: z.object({}),
-    annotations: {
-      title: "Tag All",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "tag-one",
-    description: "Get a tag by ID. Requires: tagId. [GET /tag.one]",
-    tag: "tag",
-    method: "GET",
-    path: "/tag.one",
-    schema: z.object({ "tagId": z.string().min(1) }),
-    annotations: {
-      title: "Tag One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "tag-update",
-    description: "Update a tag. Requires: tagId. [POST /tag.update]",
-    tag: "tag",
-    method: "POST",
-    path: "/tag.update",
-    schema: z.object({ "tagId": z.string().min(1), "name": z.string().min(1).optional(), "color": z.union([z.string(), z.null()]).optional(), "createdAt": z.string().optional(), "organizationId": z.string().optional() }),
-    annotations: {
-      title: "Tag Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "tag-remove",
-    description: "Delete a tag. Requires: tagId. [POST /tag.remove]",
-    tag: "tag",
-    method: "POST",
-    path: "/tag.remove",
-    schema: z.object({ "tagId": z.string().min(1) }),
-    annotations: {
-      title: "Tag Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "tag-assignToProject",
-    description: "Assign to project (tag). Requires: projectId, tagId. [POST /tag.assignToProject]",
-    tag: "tag",
-    method: "POST",
-    path: "/tag.assignToProject",
-    schema: z.object({ "projectId": z.string().min(1), "tagId": z.string().min(1) }),
-    annotations: {
-      title: "Tag AssignToProject",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "tag-removeFromProject",
-    description: "Remove from project (tag). Requires: projectId, tagId. [POST /tag.removeFromProject]",
-    tag: "tag",
-    method: "POST",
-    path: "/tag.removeFromProject",
-    schema: z.object({ "projectId": z.string().min(1), "tagId": z.string().min(1) }),
-    annotations: {
-      title: "Tag RemoveFromProject",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "tag-bulkAssign",
-    description: "Bulk assign (tag). Requires: projectId, tagIds. [POST /tag.bulkAssign]",
-    tag: "tag",
-    method: "POST",
-    path: "/tag.bulkAssign",
-    schema: z.object({ "projectId": z.string().min(1), "tagIds": z.array(z.string().min(1)) }),
-    annotations: {
-      title: "Tag BulkAssign",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "patch-create",
-    description: "Create a patch. Requires: filePath, content. [POST /patch.create]",
-    tag: "patch",
-    method: "POST",
-    path: "/patch.create",
-    schema: z.object({ "filePath": z.string().min(1), "content": z.string(), "type": z.enum(["create","update","delete"]).optional(), "enabled": z.boolean().optional(), "applicationId": z.union([z.string(), z.null()]).optional(), "composeId": z.union([z.string(), z.null()]).optional() }),
-    annotations: {
-      title: "Patch Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "patch-one",
-    description: "Get a patch by ID. Requires: patchId. [GET /patch.one]",
-    tag: "patch",
-    method: "GET",
-    path: "/patch.one",
-    schema: z.object({ "patchId": z.string().min(1) }),
-    annotations: {
-      title: "Patch One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "patch-byEntityId",
-    description: "By entity ID (patch). Requires: id, type. [GET /patch.byEntityId]",
-    tag: "patch",
-    method: "GET",
-    path: "/patch.byEntityId",
-    schema: z.object({ "id": z.string(), "type": z.enum(["application","compose"]) }),
-    annotations: {
-      title: "Patch ByEntityId",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "patch-update",
-    description: "Update a patch. Requires: patchId. [POST /patch.update]",
-    tag: "patch",
-    method: "POST",
-    path: "/patch.update",
-    schema: z.object({ "patchId": z.string().min(1), "type": z.enum(["create","update","delete"]).optional(), "filePath": z.string().min(1).optional(), "enabled": z.boolean().optional(), "content": z.string().optional(), "createdAt": z.string().optional(), "updatedAt": z.union([z.string(), z.null()]).optional() }),
-    annotations: {
-      title: "Patch Update",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "patch-delete",
-    description: "Delete a patch. Requires: patchId. [POST /patch.delete]",
-    tag: "patch",
-    method: "POST",
-    path: "/patch.delete",
-    schema: z.object({ "patchId": z.string().min(1) }),
-    annotations: {
-      title: "Patch Delete",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "patch-toggleEnabled",
-    description: "Toggle enabled (patch). Requires: patchId, enabled. [POST /patch.toggleEnabled]",
-    tag: "patch",
-    method: "POST",
-    path: "/patch.toggleEnabled",
-    schema: z.object({ "patchId": z.string().min(1), "enabled": z.boolean() }),
-    annotations: {
-      title: "Patch ToggleEnabled",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "patch-ensureRepo",
-    description: "Ensure repo (patch). Requires: id, type. [POST /patch.ensureRepo]",
-    tag: "patch",
-    method: "POST",
-    path: "/patch.ensureRepo",
-    schema: z.object({ "id": z.string(), "type": z.enum(["application","compose"]) }),
-    annotations: {
-      title: "Patch EnsureRepo",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "patch-readRepoDirectories",
-    description: "Read repo directories (patch). Requires: id, type, repoPath. [GET /patch.readRepoDirectories]",
-    tag: "patch",
-    method: "GET",
-    path: "/patch.readRepoDirectories",
-    schema: z.object({ "id": z.string().min(1), "type": z.enum(["application","compose"]), "repoPath": z.string() }),
-    annotations: {
-      title: "Patch ReadRepoDirectories",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "patch-readRepoFile",
-    description: "Read repo file (patch). Requires: id, type, filePath. [GET /patch.readRepoFile]",
-    tag: "patch",
-    method: "GET",
-    path: "/patch.readRepoFile",
-    schema: z.object({ "id": z.string().min(1), "type": z.enum(["application","compose"]), "filePath": z.string() }),
-    annotations: {
-      title: "Patch ReadRepoFile",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "patch-saveFileAsPatch",
-    description: "Save file as patch (patch). Requires: id, type, filePath, content. [POST /patch.saveFileAsPatch]",
-    tag: "patch",
-    method: "POST",
-    path: "/patch.saveFileAsPatch",
-    schema: z.object({ "id": z.string().min(1), "type": z.enum(["application","compose"]), "filePath": z.string(), "content": z.string(), "patchType": z.enum(["create","update"]).default("update") }),
-    annotations: {
-      title: "Patch SaveFileAsPatch",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "patch-markFileForDeletion",
-    description: "Mark file for deletion (patch). Requires: id, type, filePath. [POST /patch.markFileForDeletion]",
-    tag: "patch",
-    method: "POST",
-    path: "/patch.markFileForDeletion",
-    schema: z.object({ "id": z.string().min(1), "type": z.enum(["application","compose"]), "filePath": z.string() }),
-    annotations: {
-      title: "Patch MarkFileForDeletion",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "patch-cleanPatchRepos",
-    description: "Clean patch repos (patch). [POST /patch.cleanPatchRepos]",
-    tag: "patch",
-    method: "POST",
-    path: "/patch.cleanPatchRepos",
-    schema: z.object({ "serverId": z.string().optional() }),
-    annotations: {
-      title: "Patch CleanPatchRepos",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "overview-services",
-    description: "Services (overview). [GET /overview.services]",
-    tag: "overview",
-    method: "GET",
-    path: "/overview.services",
-    schema: z.object({}),
-    annotations: {
-      title: "Overview Services",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "overview-backups",
-    description: "Backups (overview). [GET /overview.backups]",
-    tag: "overview",
-    method: "GET",
-    path: "/overview.backups",
-    schema: z.object({}),
-    annotations: {
-      title: "Overview Backups",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "overview-domains",
-    description: "Domains (overview). [GET /overview.domains]",
-    tag: "overview",
-    method: "GET",
-    path: "/overview.domains",
-    schema: z.object({}),
-    annotations: {
-      title: "Overview Domains",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sandbox-templates",
-    description: "Templates (sandbox). [GET /sandbox.templates]",
-    tag: "sandbox",
-    method: "GET",
-    path: "/sandbox.templates",
-    schema: z.object({}),
-    annotations: {
-      title: "Sandbox Templates",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sandbox-create",
-    description: "Create a sandbox. [POST /sandbox.create]",
-    tag: "sandbox",
-    method: "POST",
-    path: "/sandbox.create",
-    schema: z.object({ "name": z.string().min(1).max(64).optional(), "template": z.enum(["base","alpine","python","node","bun","deno","go","rust","ruby","java","php"]).optional(), "image": z.string().min(1).max(255).optional(), "serverId": z.union([z.string(), z.null()]).optional(), "cpu": z.number().gte(0.1).lte(64).optional(), "memoryMb": z.number().int().gte(64).lte(262144).optional(), "pidsLimit": z.number().int().gte(16).lte(65536).optional(), "timeoutMs": z.number().int().gte(10000).lte(86400000).optional(), "maxLifetimeMs": z.number().int().gte(60000).lte(86400000).optional(), "networkMode": z.enum(["isolated","internet"]).optional(), "envVars": z.string().max(65536).optional(), "workdir": z.string().min(1).max(4096).optional(), "runtime": z.string().regex(new RegExp("^[a-zA-Z0-9][a-zA-Z0-9_.-]*$")).max(64).optional() }),
-    annotations: {
-      title: "Sandbox Create",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "sandbox-one",
-    description: "Get a sandbox by ID. Requires: sandboxId. [GET /sandbox.one]",
-    tag: "sandbox",
-    method: "GET",
-    path: "/sandbox.one",
-    schema: z.object({ "sandboxId": z.string().min(1) }),
-    annotations: {
-      title: "Sandbox One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sandbox-list",
-    description: "List sandboxes. [GET /sandbox.list]",
-    tag: "sandbox",
-    method: "GET",
-    path: "/sandbox.list",
-    schema: z.object({ "serverId": z.union([z.string().min(1), z.null()]).optional() }),
-    annotations: {
-      title: "Sandbox List",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sandbox-exec",
-    description: "Exec (sandbox). Requires: sandboxId, cmd. [POST /sandbox.exec]",
-    tag: "sandbox",
-    method: "POST",
-    path: "/sandbox.exec",
-    schema: z.object({ "sandboxId": z.string().min(1), "cmd": z.string().min(1).max(65536), "cwd": z.string().min(1).max(4096).optional(), "env": z.record(z.string()).optional(), "timeoutMs": z.number().int().gte(1000).lte(600000).optional() }),
-    annotations: {
-      title: "Sandbox Exec",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "sandbox-writeFile",
-    description: "Write file (sandbox). Requires: sandboxId, path, content. [POST /sandbox.writeFile]",
-    tag: "sandbox",
-    method: "POST",
-    path: "/sandbox.writeFile",
-    schema: z.object({ "sandboxId": z.string().min(1), "path": z.string().min(1).max(4096), "content": z.string(), "encoding": z.enum(["utf8","base64"]).default("utf8"), "mode": z.number().int().gte(0).lte(4095).optional() }),
-    annotations: {
-      title: "Sandbox WriteFile",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "sandbox-readFile",
-    description: "Read file (sandbox). Requires: sandboxId, path. [GET /sandbox.readFile]",
-    tag: "sandbox",
-    method: "GET",
-    path: "/sandbox.readFile",
-    schema: z.object({ "sandboxId": z.string().min(1), "path": z.string().min(1).max(4096), "encoding": z.enum(["utf8","base64"]).default("utf8") }),
-    annotations: {
-      title: "Sandbox ReadFile",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sandbox-listFiles",
-    description: "List files (sandbox). Requires: sandboxId. [GET /sandbox.listFiles]",
-    tag: "sandbox",
-    method: "GET",
-    path: "/sandbox.listFiles",
-    schema: z.object({ "sandboxId": z.string().min(1), "path": z.string().min(1).max(4096).optional() }),
-    annotations: {
-      title: "Sandbox ListFiles",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sandbox-setTimeout",
-    description: "Set timeout (sandbox). Requires: sandboxId, timeoutMs. [POST /sandbox.setTimeout]",
-    tag: "sandbox",
-    method: "POST",
-    path: "/sandbox.setTimeout",
-    schema: z.object({ "sandboxId": z.string().min(1), "timeoutMs": z.number().int().gte(10000).lte(86400000) }),
-    annotations: {
-      title: "Sandbox SetTimeout",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sandbox-kill",
-    description: "Kill (sandbox). Requires: sandboxId. [POST /sandbox.kill]",
-    tag: "sandbox",
-    method: "POST",
-    path: "/sandbox.kill",
-    schema: z.object({ "sandboxId": z.string().min(1) }),
-    annotations: {
-      title: "Sandbox Kill",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "sandbox-remove",
-    description: "Delete a sandbox. Requires: sandboxId. [POST /sandbox.remove]",
-    tag: "sandbox",
-    method: "POST",
-    path: "/sandbox.remove",
-    schema: z.object({ "sandboxId": z.string().min(1) }),
-    annotations: {
-      title: "Sandbox Remove",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "projectExportImport-export",
-    description: "Export (project export/import). Requires: projectId, passphrase. [POST /projectExportImport.export]",
-    tag: "projectExportImport",
-    method: "POST",
-    path: "/projectExportImport.export",
-    schema: z.object({ "projectId": z.string(), "serviceIds": z.array(z.string()).optional(), "passphrase": z.string().min(12) }),
-    annotations: {
-      title: "ProjectExportImport Export",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "projectExportImport-importPreview",
-    description: "Import preview (project export/import). Requires: bundle, passphrase. [POST /projectExportImport.importPreview]",
-    tag: "projectExportImport",
-    method: "POST",
-    path: "/projectExportImport.importPreview",
-    schema: z.object({ "bundle": z.string().max(67108864), "passphrase": z.string().min(12) }),
-    annotations: {
-      title: "ProjectExportImport ImportPreview",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "projectExportImport-import",
-    description: "Import (project export/import). Requires: bundle, passphrase. [POST /projectExportImport.import]",
-    tag: "projectExportImport",
-    method: "POST",
-    path: "/projectExportImport.import",
-    schema: z.object({ "bundle": z.string().max(67108864), "passphrase": z.string().min(12), "serverId": z.string().optional() }),
-    annotations: {
-      title: "ProjectExportImport Import",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "cloudServer-getPlans",
-    description: "Get plans (cloud server). [GET /cloudServer.getPlans]",
-    tag: "cloudServer",
-    method: "GET",
-    path: "/cloudServer.getPlans",
-    schema: z.object({}),
-    annotations: {
-      title: "CloudServer GetPlans",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "cloudServer-getDataCenters",
-    description: "Get data centers (cloud server). [GET /cloudServer.getDataCenters]",
-    tag: "cloudServer",
-    method: "GET",
-    path: "/cloudServer.getDataCenters",
-    schema: z.object({}),
-    annotations: {
-      title: "CloudServer GetDataCenters",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "cloudServer-list",
-    description: "List cloud servers. [GET /cloudServer.list]",
-    tag: "cloudServer",
-    method: "GET",
-    path: "/cloudServer.list",
-    schema: z.object({}),
-    annotations: {
-      title: "CloudServer List",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "cloudServer-creditBalance",
-    description: "Credit balance (cloud server). [GET /cloudServer.creditBalance]",
-    tag: "cloudServer",
-    method: "GET",
-    path: "/cloudServer.creditBalance",
-    schema: z.object({}),
-    annotations: {
-      title: "CloudServer CreditBalance",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "cloudServer-one",
-    description: "Get a cloud server by ID. Requires: cloudServerId. [GET /cloudServer.one]",
-    tag: "cloudServer",
-    method: "GET",
-    path: "/cloudServer.one",
-    schema: z.object({ "cloudServerId": z.string().min(1) }),
-    annotations: {
-      title: "CloudServer One",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "cloudServer-purchase",
-    description: "Purchase (cloud server). Requires: plan, zone. [POST /cloudServer.purchase]",
-    tag: "cloudServer",
-    method: "POST",
-    path: "/cloudServer.purchase",
-    schema: z.object({ "plan": z.string().min(1), "zone": z.string().min(1), "fromOnboarding": z.boolean().default(false) }),
-    annotations: {
-      title: "CloudServer Purchase",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "cloudServer-delete",
-    description: "Delete a cloud server. Requires: cloudServerId. [POST /cloudServer.delete]",
-    tag: "cloudServer",
-    method: "POST",
-    path: "/cloudServer.delete",
-    schema: z.object({ "cloudServerId": z.string().min(1) }),
-    annotations: {
-      title: "CloudServer Delete",
-      ...{"destructiveHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "cloudServer-reconnect",
-    description: "Reconnect (cloud server). Requires: cloudServerId. [POST /cloudServer.reconnect]",
-    tag: "cloudServer",
-    method: "POST",
-    path: "/cloudServer.reconnect",
-    schema: z.object({ "cloudServerId": z.string().min(1) }),
-    annotations: {
-      title: "CloudServer Reconnect",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "cloudServer-vmInfo",
-    description: "VM info (cloud server). Requires: cloudServerId. [GET /cloudServer.vmInfo]",
-    tag: "cloudServer",
-    method: "GET",
-    path: "/cloudServer.vmInfo",
-    schema: z.object({ "cloudServerId": z.string().min(1) }),
-    annotations: {
-      title: "CloudServer VmInfo",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "cloudServer-powerAction",
-    description: "Power action (cloud server). Requires: cloudServerId, action. [POST /cloudServer.powerAction]",
-    tag: "cloudServer",
-    method: "POST",
-    path: "/cloudServer.powerAction",
-    schema: z.object({ "cloudServerId": z.string().min(1), "action": z.enum(["reboot","shutdown","power_on"]) }),
-    annotations: {
-      title: "CloudServer PowerAction",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "cloudServer-powerActionStatus",
-    description: "Power action status (cloud server). Requires: cloudServerId, actionId. [GET /cloudServer.powerActionStatus]",
-    tag: "cloudServer",
-    method: "GET",
-    path: "/cloudServer.powerActionStatus",
-    schema: z.object({ "cloudServerId": z.string().min(1), "actionId": z.number().int().gte(-9007199254740991).lte(9007199254740991) }),
-    annotations: {
-      title: "CloudServer PowerActionStatus",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "cloudServer-upgradeOptions",
-    description: "Upgrade options (cloud server). Requires: cloudServerId. [GET /cloudServer.upgradeOptions]",
-    tag: "cloudServer",
-    method: "GET",
-    path: "/cloudServer.upgradeOptions",
-    schema: z.object({ "cloudServerId": z.string().min(1) }),
-    annotations: {
-      title: "CloudServer UpgradeOptions",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "cloudServer-upgradePreview",
-    description: "Upgrade preview (cloud server). Requires: cloudServerId, plan. [GET /cloudServer.upgradePreview]",
-    tag: "cloudServer",
-    method: "GET",
-    path: "/cloudServer.upgradePreview",
-    schema: z.object({ "cloudServerId": z.string().min(1), "plan": z.string().min(1) }),
-    annotations: {
-      title: "CloudServer UpgradePreview",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "cloudServer-upgrade",
-    description: "Upgrade (cloud server). Requires: cloudServerId, plan, prorationDate. [POST /cloudServer.upgrade]",
-    tag: "cloudServer",
-    method: "POST",
-    path: "/cloudServer.upgrade",
-    schema: z.object({ "cloudServerId": z.string().min(1), "plan": z.string().min(1), "prorationDate": z.number().int().gte(-9007199254740991).lte(9007199254740991) }),
-    annotations: {
-      title: "CloudServer Upgrade",
-      ...{"openWorldHint":true},
-    },
-  },
-  {
-    name: "cloudServer-firewall",
-    description: "Firewall (cloud server). Requires: cloudServerId. [GET /cloudServer.firewall]",
-    tag: "cloudServer",
-    method: "GET",
-    path: "/cloudServer.firewall",
-    schema: z.object({ "cloudServerId": z.string().min(1) }),
-    annotations: {
-      title: "CloudServer Firewall",
-      ...{"readOnlyHint":true,"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "cloudServer-updateFirewall",
-    description: "Update firewall (cloud server). Requires: cloudServerId, rules. [POST /cloudServer.updateFirewall]",
-    tag: "cloudServer",
-    method: "POST",
-    path: "/cloudServer.updateFirewall",
-    schema: z.object({ "cloudServerId": z.string().min(1), "rules": z.array(z.union([z.object({ "protocol": z.enum(["tcp","udp"]), "ports": z.string().regex(new RegExp("^\\d{1,5}(-\\d{1,5})?$")), "sources": z.array(z.union([z.string().ip({ version: "v4" }).regex(new RegExp("^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$")), z.string().ip({ version: "v6" }).regex(new RegExp("^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))$")), z.string().regex(new RegExp("^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\\/([0-9]|[1-2][0-9]|3[0-2])$")), z.string().regex(new RegExp("^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))\\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$"))])).min(1).max(20) }), z.object({ "protocol": z.literal("icmp"), "sources": z.array(z.union([z.string().ip({ version: "v4" }).regex(new RegExp("^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$")), z.string().ip({ version: "v6" }).regex(new RegExp("^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))$")), z.string().regex(new RegExp("^((25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\\/([0-9]|[1-2][0-9]|3[0-2])$")), z.string().regex(new RegExp("^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:))\\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$"))])).min(1).max(20) })])).max(40) }),
-    annotations: {
-      title: "CloudServer UpdateFirewall",
-      ...{"idempotentHint":true,"openWorldHint":true},
-    },
-  },
-  {
-    name: "cloudServer-disableFirewall",
-    description: "Disable firewall (cloud server). Requires: cloudServerId. [POST /cloudServer.disableFirewall]",
-    tag: "cloudServer",
-    method: "POST",
-    path: "/cloudServer.disableFirewall",
-    schema: z.object({ "cloudServerId": z.string().min(1) }),
-    annotations: {
-      title: "CloudServer DisableFirewall",
-      ...{"openWorldHint":true},
-    },
-  },
+	{
+		name: "admin-setupMonitoring",
+		description:
+			"Setup monitoring (admin). Requires: metricsConfig. [POST /admin.setupMonitoring]",
+		tag: "admin",
+		method: "POST",
+		path: "/admin.setupMonitoring",
+		schema: z.object({
+			metricsConfig: z.object({
+				server: z.object({
+					refreshRate: z.number().gte(2),
+					port: z.number().gte(1),
+					token: z.string(),
+					urlCallback: z.url(),
+					retentionDays: z.number().gte(1),
+					cronJob: z.string().min(1),
+					thresholds: z.object({
+						cpu: z.number().gte(0),
+						memory: z.number().gte(0),
+					}),
+				}),
+				containers: z.object({
+					refreshRate: z.number().gte(2),
+					services: z.object({
+						include: z.array(z.string()).optional(),
+						exclude: z.array(z.string()).optional(),
+					}),
+				}),
+			}),
+		}),
+		annotations: {
+			title: "Admin SetupMonitoring",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "application-create",
+		description:
+			"Create an application. Requires: name, environmentId. [POST /application.create]",
+		tag: "application",
+		method: "POST",
+		path: "/application.create",
+		schema: z.object({
+			name: z.string().min(1),
+			appName: z.string().min(1).max(63).optional(),
+			description: z.union([z.string(), z.null()]).optional(),
+			environmentId: z.string(),
+			serverId: z.union([z.string(), z.null()]).optional(),
+			sourceType: z
+				.enum([
+					"github",
+					"docker",
+					"git",
+					"gitlab",
+					"bitbucket",
+					"gitea",
+					"drop",
+				])
+				.optional(),
+		}),
+		annotations: {
+			title: "Application Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "application-deployNginxQuickstart",
+		description:
+			"Deploy Nginx quickstart (application). Requires: environmentId. [POST /application.deployNginxQuickstart]",
+		tag: "application",
+		method: "POST",
+		path: "/application.deployNginxQuickstart",
+		schema: z.object({
+			environmentId: z.string().min(1),
+			serverId: z.string().min(1).optional(),
+		}),
+		annotations: {
+			title: "Application DeployNginxQuickstart",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "application-one",
+		description:
+			"Get an application by ID. Requires: applicationId. [GET /application.one]",
+		tag: "application",
+		method: "GET",
+		path: "/application.one",
+		schema: z.object({ applicationId: z.string().min(1) }),
+		annotations: {
+			title: "Application One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "application-reload",
+		description:
+			"Reload an application. Requires: appName, applicationId. [POST /application.reload]",
+		tag: "application",
+		method: "POST",
+		path: "/application.reload",
+		schema: z.object({
+			appName: z.string().min(1).max(63),
+			applicationId: z.string(),
+		}),
+		annotations: {
+			title: "Application Reload",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "application-delete",
+		description:
+			"Delete an application. Requires: applicationId. [POST /application.delete]",
+		tag: "application",
+		method: "POST",
+		path: "/application.delete",
+		schema: z.object({ applicationId: z.string().min(1) }),
+		annotations: {
+			title: "Application Delete",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "application-stop",
+		description:
+			"Stop an application. Requires: applicationId. [POST /application.stop]",
+		tag: "application",
+		method: "POST",
+		path: "/application.stop",
+		schema: z.object({ applicationId: z.string().min(1) }),
+		annotations: {
+			title: "Application Stop",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "application-start",
+		description:
+			"Start an application. Requires: applicationId. [POST /application.start]",
+		tag: "application",
+		method: "POST",
+		path: "/application.start",
+		schema: z.object({ applicationId: z.string().min(1) }),
+		annotations: {
+			title: "Application Start",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "application-redeploy",
+		description:
+			"Queue a redeployment of an application. Returns before the build finishes; use deployment-all to check its status. Requires: applicationId. [POST /application.redeploy]",
+		tag: "application",
+		method: "POST",
+		path: "/application.redeploy",
+		schema: z.object({
+			applicationId: z.string().min(1),
+			title: z.string().optional(),
+			description: z.string().optional(),
+		}),
+		annotations: {
+			title: "Application Redeploy",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "application-saveEnvironment",
+		description:
+			"Replace the environment variables of an application. Overwrites the whole block, so send the complete set of variables. Requires: applicationId, env, buildArgs, buildSecrets, createEnvFile. [POST /application.saveEnvironment]",
+		tag: "application",
+		method: "POST",
+		path: "/application.saveEnvironment",
+		schema: z.object({
+			applicationId: z.string(),
+			env: z.union([z.string(), z.null()]),
+			buildArgs: z.union([z.string(), z.null()]),
+			buildSecrets: z.union([z.string(), z.null()]),
+			createEnvFile: z.boolean(),
+		}),
+		annotations: {
+			title: "Application SaveEnvironment",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "application-saveBuildType",
+		description:
+			"Save build type (application). Requires: applicationId, buildType, dockerfile, dockerContextPath, dockerBuildStage, herokuVersion, railpackVersion. [POST /application.saveBuildType]",
+		tag: "application",
+		method: "POST",
+		path: "/application.saveBuildType",
+		schema: z.object({
+			applicationId: z.string(),
+			buildType: z.enum([
+				"dockerfile",
+				"heroku_buildpacks",
+				"paketo_buildpacks",
+				"nixpacks",
+				"static",
+				"railpack",
+			]),
+			dockerfile: z.union([z.string(), z.null()]),
+			dockerContextPath: z.union([z.string(), z.null()]),
+			dockerBuildStage: z.union([z.string(), z.null()]),
+			herokuVersion: z.union([z.string(), z.null()]),
+			railpackVersion: z.union([z.string(), z.null()]),
+			publishDirectory: z.union([z.string(), z.null()]).optional(),
+			isStaticSpa: z.union([z.boolean(), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Application SaveBuildType",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "application-saveGithubProvider",
+		description:
+			"Save GitHub provider (application). Requires: applicationId, repository, owner, buildPath, githubId, branch, triggerType. [POST /application.saveGithubProvider]",
+		tag: "application",
+		method: "POST",
+		path: "/application.saveGithubProvider",
+		schema: z.object({
+			applicationId: z.string(),
+			repository: z.union([z.string(), z.null()]),
+			owner: z.union([z.string(), z.null()]),
+			buildPath: z.union([z.string(), z.null()]),
+			githubId: z.union([z.string(), z.null()]),
+			branch: z.string().min(1),
+			triggerType: z.enum(["push", "tag"]).default("push"),
+			enableSubmodules: z.boolean().optional(),
+			watchPaths: z.union([z.array(z.string()), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Application SaveGithubProvider",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "application-saveGitlabProvider",
+		description:
+			"Save GitLab provider (application). Requires: applicationId, gitlabBuildPath, gitlabOwner, gitlabRepository, gitlabId, gitlabProjectId, gitlabPathNamespace, gitlabBranch. [POST /application.saveGitlabProvider]",
+		tag: "application",
+		method: "POST",
+		path: "/application.saveGitlabProvider",
+		schema: z.object({
+			applicationId: z.string(),
+			gitlabBuildPath: z.union([z.string(), z.null()]),
+			gitlabOwner: z.union([z.string(), z.null()]),
+			gitlabRepository: z.union([z.string(), z.null()]),
+			gitlabId: z.union([z.string(), z.null()]),
+			gitlabProjectId: z.union([z.number(), z.null()]),
+			gitlabPathNamespace: z.union([z.string(), z.null()]),
+			gitlabBranch: z.string().min(1),
+			enableSubmodules: z.boolean().optional(),
+			watchPaths: z.union([z.array(z.string()), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Application SaveGitlabProvider",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "application-saveBitbucketProvider",
+		description:
+			"Save Bitbucket provider (application). Requires: bitbucketBuildPath, bitbucketOwner, bitbucketRepository, bitbucketRepositorySlug, bitbucketId, applicationId, bitbucketBranch. [POST /application.saveBitbucketProvider]",
+		tag: "application",
+		method: "POST",
+		path: "/application.saveBitbucketProvider",
+		schema: z.object({
+			bitbucketBuildPath: z.union([z.string(), z.null()]),
+			bitbucketOwner: z.union([z.string(), z.null()]),
+			bitbucketRepository: z.union([z.string(), z.null()]),
+			bitbucketRepositorySlug: z.union([z.string(), z.null()]),
+			bitbucketId: z.union([z.string(), z.null()]),
+			applicationId: z.string(),
+			bitbucketBranch: z.string().min(1),
+			enableSubmodules: z.boolean().optional(),
+			watchPaths: z.union([z.array(z.string()), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Application SaveBitbucketProvider",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "application-saveGiteaProvider",
+		description:
+			"Save Gitea provider (application). Requires: applicationId, giteaBuildPath, giteaOwner, giteaRepository, giteaId, giteaBranch. [POST /application.saveGiteaProvider]",
+		tag: "application",
+		method: "POST",
+		path: "/application.saveGiteaProvider",
+		schema: z.object({
+			applicationId: z.string(),
+			giteaBuildPath: z.union([z.string(), z.null()]),
+			giteaOwner: z.union([z.string(), z.null()]),
+			giteaRepository: z.union([z.string(), z.null()]),
+			giteaId: z.union([z.string(), z.null()]),
+			giteaBranch: z.string().min(1),
+			enableSubmodules: z.boolean().optional(),
+			watchPaths: z.union([z.array(z.string()), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Application SaveGiteaProvider",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "application-saveDockerProvider",
+		description:
+			"Save Docker provider (application). Requires: dockerImage, applicationId, username, password, registryUrl. [POST /application.saveDockerProvider]",
+		tag: "application",
+		method: "POST",
+		path: "/application.saveDockerProvider",
+		schema: z.object({
+			dockerImage: z.union([z.string(), z.null()]),
+			applicationId: z.string(),
+			username: z.union([z.string(), z.null()]),
+			password: z.union([z.string(), z.null()]),
+			registryUrl: z.union([z.string(), z.null()]),
+		}),
+		annotations: {
+			title: "Application SaveDockerProvider",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "application-saveGitProvider",
+		description:
+			"Save git provider (application). Requires: applicationId, customGitBuildPath, customGitUrl, watchPaths, customGitBranch. [POST /application.saveGitProvider]",
+		tag: "application",
+		method: "POST",
+		path: "/application.saveGitProvider",
+		schema: z.object({
+			applicationId: z.string(),
+			customGitBuildPath: z.union([z.string(), z.null()]),
+			customGitUrl: z.union([z.string(), z.null()]),
+			watchPaths: z.union([z.array(z.string()), z.null()]),
+			enableSubmodules: z.boolean().optional(),
+			customGitBranch: z.string().min(1),
+			customGitSSHKeyId: z.union([z.string(), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Application SaveGitProvider",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "application-disconnectGitProvider",
+		description:
+			"Disconnect git provider (application). Requires: applicationId. [POST /application.disconnectGitProvider]",
+		tag: "application",
+		method: "POST",
+		path: "/application.disconnectGitProvider",
+		schema: z.object({ applicationId: z.string().min(1) }),
+		annotations: {
+			title: "Application DisconnectGitProvider",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "application-markRunning",
+		description:
+			"Mark running (application). Requires: applicationId. [POST /application.markRunning]",
+		tag: "application",
+		method: "POST",
+		path: "/application.markRunning",
+		schema: z.object({ applicationId: z.string().min(1) }),
+		annotations: {
+			title: "Application MarkRunning",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "application-update",
+		description:
+			"Update an application. Requires: applicationId. [POST /application.update]",
+		tag: "application",
+		method: "POST",
+		path: "/application.update",
+		schema: z.object({
+			applicationId: z.string().min(1),
+			name: z.string().min(1).optional(),
+			appName: z.string().min(1).max(63).optional(),
+			description: z.union([z.string(), z.null()]).optional(),
+			env: z.union([z.string(), z.null()]).optional(),
+			previewEnv: z.union([z.string(), z.null()]).optional(),
+			watchPaths: z.union([z.array(z.string()), z.null()]).optional(),
+			previewBuildArgs: z.union([z.string(), z.null()]).optional(),
+			previewBuildSecrets: z.union([z.string(), z.null()]).optional(),
+			previewLabels: z.union([z.array(z.string()), z.null()]).optional(),
+			previewWildcard: z.union([z.string(), z.null()]).optional(),
+			previewPort: z.union([z.number(), z.null()]).optional(),
+			previewHttps: z.boolean().optional(),
+			previewPath: z.union([z.string(), z.null()]).optional(),
+			previewCertificateType: z
+				.enum(["letsencrypt", "none", "custom"])
+				.optional(),
+			previewCustomCertResolver: z.union([z.string(), z.null()]).optional(),
+			previewLimit: z.union([z.number(), z.null()]).optional(),
+			isPreviewDeploymentsActive: z.union([z.boolean(), z.null()]).optional(),
+			previewRequireCollaboratorPermissions: z
+				.union([z.boolean(), z.null()])
+				.optional(),
+			rollbackActive: z.union([z.boolean(), z.null()]).optional(),
+			buildArgs: z.union([z.string(), z.null()]).optional(),
+			buildSecrets: z.union([z.string(), z.null()]).optional(),
+			memoryReservation: z.union([z.string(), z.null()]).optional(),
+			memoryLimit: z.union([z.string(), z.null()]).optional(),
+			cpuReservation: z.union([z.string(), z.null()]).optional(),
+			cpuLimit: z.union([z.string(), z.null()]).optional(),
+			title: z.union([z.string(), z.null()]).optional(),
+			enabled: z.union([z.boolean(), z.null()]).optional(),
+			subtitle: z.union([z.string(), z.null()]).optional(),
+			command: z.union([z.string(), z.null()]).optional(),
+			args: z.union([z.array(z.string()), z.null()]).optional(),
+			icon: z
+				.union([z.union([z.string().max(2097152), z.null()]), z.null()])
+				.optional(),
+			refreshToken: z.union([z.string(), z.null()]).optional(),
+			sourceType: z
+				.enum([
+					"github",
+					"docker",
+					"git",
+					"gitlab",
+					"bitbucket",
+					"gitea",
+					"drop",
+				])
+				.optional(),
+			cleanCache: z.union([z.boolean(), z.null()]).optional(),
+			repository: z.union([z.string(), z.null()]).optional(),
+			owner: z.union([z.string(), z.null()]).optional(),
+			branch: z.union([z.string(), z.null()]).optional(),
+			buildPath: z.union([z.string(), z.null()]).optional(),
+			triggerType: z.union([z.enum(["push", "tag"]), z.null()]).optional(),
+			autoDeploy: z.union([z.boolean(), z.null()]).optional(),
+			gitlabProjectId: z.union([z.number(), z.null()]).optional(),
+			gitlabRepository: z.union([z.string(), z.null()]).optional(),
+			gitlabOwner: z.union([z.string(), z.null()]).optional(),
+			gitlabBranch: z.union([z.string(), z.null()]).optional(),
+			gitlabBuildPath: z.union([z.string(), z.null()]).optional(),
+			gitlabPathNamespace: z.union([z.string(), z.null()]).optional(),
+			giteaRepository: z.union([z.string(), z.null()]).optional(),
+			giteaOwner: z.union([z.string(), z.null()]).optional(),
+			giteaBranch: z.union([z.string(), z.null()]).optional(),
+			giteaBuildPath: z.union([z.string(), z.null()]).optional(),
+			bitbucketRepository: z.union([z.string(), z.null()]).optional(),
+			bitbucketRepositorySlug: z.union([z.string(), z.null()]).optional(),
+			bitbucketOwner: z.union([z.string(), z.null()]).optional(),
+			bitbucketBranch: z.union([z.string(), z.null()]).optional(),
+			bitbucketBuildPath: z.union([z.string(), z.null()]).optional(),
+			username: z.union([z.string(), z.null()]).optional(),
+			password: z.union([z.string(), z.null()]).optional(),
+			dockerImage: z.union([z.string(), z.null()]).optional(),
+			registryUrl: z.union([z.string(), z.null()]).optional(),
+			customGitUrl: z.union([z.string(), z.null()]).optional(),
+			customGitBranch: z.union([z.string(), z.null()]).optional(),
+			customGitBuildPath: z.union([z.string(), z.null()]).optional(),
+			customGitSSHKeyId: z.union([z.string(), z.null()]).optional(),
+			enableSubmodules: z.boolean().optional(),
+			dockerfile: z.union([z.string(), z.null()]).optional(),
+			dockerContextPath: z.union([z.string(), z.null()]).optional(),
+			dockerBuildStage: z.union([z.string(), z.null()]).optional(),
+			dropBuildPath: z.union([z.string(), z.null()]).optional(),
+			healthCheckSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Test: z.array(z.string()).optional(),
+							Interval: z.number().optional(),
+							Timeout: z.number().optional(),
+							StartPeriod: z.number().optional(),
+							Retries: z.number().optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			restartPolicySwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Condition: z.string().optional(),
+							Delay: z.number().optional(),
+							MaxAttempts: z.number().optional(),
+							Window: z.number().optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			placementSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Constraints: z.array(z.string()).optional(),
+							Preferences: z
+								.array(
+									z.strictObject({
+										Spread: z.object({ SpreadDescriptor: z.string() }),
+									}),
+								)
+								.optional(),
+							MaxReplicas: z.number().optional(),
+							Platforms: z
+								.array(
+									z.strictObject({ Architecture: z.string(), OS: z.string() }),
+								)
+								.optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			updateConfigSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Parallelism: z.number(),
+							Delay: z.number().optional(),
+							FailureAction: z.string().optional(),
+							Monitor: z.number().optional(),
+							MaxFailureRatio: z.number().optional(),
+							Order: z.string(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			rollbackConfigSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Parallelism: z.number(),
+							Delay: z.number().optional(),
+							FailureAction: z.string().optional(),
+							Monitor: z.number().optional(),
+							MaxFailureRatio: z.number().optional(),
+							Order: z.string(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			modeSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Replicated: z
+								.strictObject({ Replicas: z.number().optional() })
+								.optional(),
+							Global: z.object({}).optional(),
+							ReplicatedJob: z
+								.strictObject({
+									MaxConcurrent: z.number().optional(),
+									TotalCompletions: z.number().optional(),
+								})
+								.optional(),
+							GlobalJob: z.object({}).optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			labelsSwarm: z
+				.union([
+					z.union([z.record(z.string(), z.string()), z.null()]),
+					z.null(),
+				])
+				.optional(),
+			networkSwarm: z
+				.union([
+					z.union([
+						z.array(
+							z.strictObject({
+								Target: z.string().optional(),
+								Aliases: z.array(z.string()).optional(),
+								DriverOpts: z.record(z.string(), z.string()).optional(),
+							}),
+						),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			stopGracePeriodSwarm: z
+				.union([z.union([z.number(), z.null()]), z.null()])
+				.optional(),
+			endpointSpecSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Mode: z.string().optional(),
+							Ports: z
+								.array(
+									z.strictObject({
+										Protocol: z.string().optional(),
+										TargetPort: z.number().optional(),
+										PublishedPort: z.number().optional(),
+										PublishMode: z.string().optional(),
+									}),
+								)
+								.optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			ulimitsSwarm: z
+				.union([
+					z.union([
+						z.array(
+							z.strictObject({
+								Name: z.string().min(1),
+								Soft: z.int().gte(-1).lte(9007199254740991),
+								Hard: z.int().gte(-1).lte(9007199254740991),
+							}),
+						),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			replicas: z.number().optional(),
+			applicationStatus: z
+				.enum(["idle", "running", "done", "error"])
+				.optional(),
+			buildType: z
+				.enum([
+					"dockerfile",
+					"heroku_buildpacks",
+					"paketo_buildpacks",
+					"nixpacks",
+					"static",
+					"railpack",
+				])
+				.optional(),
+			railpackVersion: z.union([z.string(), z.null()]).optional(),
+			herokuVersion: z.union([z.string(), z.null()]).optional(),
+			publishDirectory: z.union([z.string(), z.null()]).optional(),
+			isStaticSpa: z.union([z.boolean(), z.null()]).optional(),
+			createEnvFile: z.boolean().optional(),
+			createdAt: z.string().optional(),
+			registryId: z.union([z.string(), z.null()]).optional(),
+			rollbackRegistryId: z.union([z.string(), z.null()]).optional(),
+			environmentId: z.string().optional(),
+			githubId: z.union([z.string(), z.null()]).optional(),
+			gitlabId: z.union([z.string(), z.null()]).optional(),
+			giteaId: z.union([z.string(), z.null()]).optional(),
+			bitbucketId: z.union([z.string(), z.null()]).optional(),
+			buildServerId: z.union([z.string(), z.null()]).optional(),
+			buildRegistryId: z.union([z.string(), z.null()]).optional(),
+			networkIds: z.union([z.array(z.string()), z.null()]).optional(),
+			detachDokployNetwork: z.boolean().optional(),
+		}),
+		annotations: {
+			title: "Application Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "application-refreshToken",
+		description:
+			"Refresh token (application). Requires: applicationId. [POST /application.refreshToken]",
+		tag: "application",
+		method: "POST",
+		path: "/application.refreshToken",
+		schema: z.object({ applicationId: z.string().min(1) }),
+		annotations: {
+			title: "Application RefreshToken",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "application-deploy",
+		description:
+			"Queue a deployment of an application. Returns before the build finishes; use deployment-all to check its status. Requires: applicationId. [POST /application.deploy]",
+		tag: "application",
+		method: "POST",
+		path: "/application.deploy",
+		schema: z.object({
+			applicationId: z.string().min(1),
+			title: z.string().optional(),
+			description: z.string().optional(),
+		}),
+		annotations: {
+			title: "Application Deploy",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "application-cleanQueues",
+		description:
+			"Clean queues (application). Requires: applicationId. [POST /application.cleanQueues]",
+		tag: "application",
+		method: "POST",
+		path: "/application.cleanQueues",
+		schema: z.object({ applicationId: z.string().min(1) }),
+		annotations: {
+			title: "Application CleanQueues",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "application-clearDeployments",
+		description:
+			"Clear deployments (application). Requires: applicationId. [POST /application.clearDeployments]",
+		tag: "application",
+		method: "POST",
+		path: "/application.clearDeployments",
+		schema: z.object({ applicationId: z.string().min(1) }),
+		annotations: {
+			title: "Application ClearDeployments",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "application-killBuild",
+		description:
+			"Kill build (application). Requires: applicationId. [POST /application.killBuild]",
+		tag: "application",
+		method: "POST",
+		path: "/application.killBuild",
+		schema: z.object({ applicationId: z.string().min(1) }),
+		annotations: {
+			title: "Application KillBuild",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "application-readTraefikConfig",
+		description:
+			"Read Traefik config (application). Requires: applicationId. [GET /application.readTraefikConfig]",
+		tag: "application",
+		method: "GET",
+		path: "/application.readTraefikConfig",
+		schema: z.object({ applicationId: z.string().min(1) }),
+		annotations: {
+			title: "Application ReadTraefikConfig",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "application-dropDeployment",
+		description:
+			"Deploy an application from an uploaded zip archive (drag-and-drop deployment). Requires: applicationId, zip. [POST /application.dropDeployment]",
+		tag: "application",
+		method: "POST",
+		path: "/application.dropDeployment",
+		schema: z.object({
+			applicationId: z.string(),
+			zip: z.string(),
+			dropBuildPath: z.string().optional(),
+		}),
+		binaryFields: ["zip"],
+		annotations: {
+			title: "Application DropDeployment",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "application-updateTraefikConfig",
+		description:
+			"Update Traefik config (application). Requires: applicationId, traefikConfig. [POST /application.updateTraefikConfig]",
+		tag: "application",
+		method: "POST",
+		path: "/application.updateTraefikConfig",
+		schema: z.object({ applicationId: z.string(), traefikConfig: z.string() }),
+		annotations: {
+			title: "Application UpdateTraefikConfig",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "application-readAppMonitoring",
+		description:
+			"Read app monitoring (application). Requires: appName. [GET /application.readAppMonitoring]",
+		tag: "application",
+		method: "GET",
+		path: "/application.readAppMonitoring",
+		schema: z.object({ appName: z.string().min(1) }),
+		annotations: {
+			title: "Application ReadAppMonitoring",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "application-move",
+		description:
+			"Move an application to another environment. Requires: applicationId, targetEnvironmentId. [POST /application.move]",
+		tag: "application",
+		method: "POST",
+		path: "/application.move",
+		schema: z.object({
+			applicationId: z.string(),
+			targetEnvironmentId: z.string(),
+		}),
+		annotations: {
+			title: "Application Move",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "application-cancelDeployment",
+		description:
+			"Cancel deployment (application). Requires: applicationId. [POST /application.cancelDeployment]",
+		tag: "application",
+		method: "POST",
+		path: "/application.cancelDeployment",
+		schema: z.object({ applicationId: z.string().min(1) }),
+		annotations: {
+			title: "Application CancelDeployment",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "application-search",
+		description: "Search applications. [GET /application.search]",
+		tag: "application",
+		method: "GET",
+		path: "/application.search",
+		schema: z.object({
+			q: z.string().optional(),
+			name: z.string().optional(),
+			appName: z.string().optional(),
+			description: z.string().optional(),
+			repository: z.string().optional(),
+			owner: z.string().optional(),
+			dockerImage: z.string().optional(),
+			projectId: z.string().optional(),
+			environmentId: z.string().optional(),
+			limit: z.number().gte(1).lte(100).default(20),
+			offset: z.number().gte(0).default(0),
+		}),
+		annotations: {
+			title: "Application Search",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "application-readLogs",
+		description:
+			"Read the logs of an application. Requires: applicationId. [GET /application.readLogs]",
+		tag: "application",
+		method: "GET",
+		path: "/application.readLogs",
+		schema: z.object({
+			applicationId: z.string().min(1),
+			tail: z.int().gte(1).lte(10000).default(100),
+			since: z.string().regex(new RegExp("^(all|\\d+[smhd])$")).default("all"),
+			search: z.string().optional(),
+		}),
+		annotations: {
+			title: "Application ReadLogs",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "backup-create",
+		description:
+			"Create a backup configuration. Requires: schedule, prefix, destinationId, database, databaseType. [POST /backup.create]",
+		tag: "backup",
+		method: "POST",
+		path: "/backup.create",
+		schema: z.object({
+			schedule: z.string(),
+			enabled: z.union([z.boolean(), z.null()]).optional(),
+			prefix: z.string().min(1),
+			destinationId: z.string(),
+			keepLatestCount: z.union([z.number(), z.null()]).optional(),
+			database: z.string().min(1),
+			mariadbId: z.union([z.string(), z.null()]).optional(),
+			mysqlId: z.union([z.string(), z.null()]).optional(),
+			postgresId: z.union([z.string(), z.null()]).optional(),
+			mongoId: z.union([z.string(), z.null()]).optional(),
+			libsqlId: z.union([z.string(), z.null()]).optional(),
+			databaseType: z.enum([
+				"postgres",
+				"mariadb",
+				"mysql",
+				"mongo",
+				"web-server",
+				"libsql",
+			]),
+			userId: z.union([z.string(), z.null()]).optional(),
+			backupType: z.enum(["database", "compose"]).optional(),
+			composeId: z.union([z.string(), z.null()]).optional(),
+			serviceName: z.union([z.string(), z.null()]).optional(),
+			includeEncryptionKey: z.boolean().optional(),
+			metadata: z.union([z.unknown(), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Backup Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "backup-one",
+		description:
+			"Get a backup configuration by ID. Requires: backupId. [GET /backup.one]",
+		tag: "backup",
+		method: "GET",
+		path: "/backup.one",
+		schema: z.object({ backupId: z.string().min(1) }),
+		annotations: {
+			title: "Backup One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "backup-update",
+		description:
+			"Update a backup configuration. Requires: schedule, enabled, prefix, backupId, destinationId, database, keepLatestCount, serviceName, metadata, databaseType. [POST /backup.update]",
+		tag: "backup",
+		method: "POST",
+		path: "/backup.update",
+		schema: z.object({
+			schedule: z.string(),
+			enabled: z.union([z.boolean(), z.null()]),
+			prefix: z.string().min(1),
+			backupId: z.string(),
+			destinationId: z.string(),
+			database: z.string().min(1),
+			keepLatestCount: z.union([z.number(), z.null()]),
+			serviceName: z.union([z.string(), z.null()]),
+			metadata: z.union([z.unknown(), z.null()]),
+			databaseType: z.enum([
+				"postgres",
+				"mariadb",
+				"mysql",
+				"mongo",
+				"web-server",
+				"libsql",
+			]),
+			includeEncryptionKey: z.boolean().optional(),
+		}),
+		annotations: {
+			title: "Backup Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "backup-remove",
+		description:
+			"Delete a backup configuration. Requires: backupId. [POST /backup.remove]",
+		tag: "backup",
+		method: "POST",
+		path: "/backup.remove",
+		schema: z.object({ backupId: z.string() }),
+		annotations: {
+			title: "Backup Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "backup-manualBackupPostgres",
+		description:
+			"Manual backup PostgreSQL (backup configuration). Requires: backupId. [POST /backup.manualBackupPostgres]",
+		tag: "backup",
+		method: "POST",
+		path: "/backup.manualBackupPostgres",
+		schema: z.object({ backupId: z.string().min(1) }),
+		annotations: {
+			title: "Backup ManualBackupPostgres",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "backup-manualBackupMySql",
+		description:
+			"Manual backup my sql (backup configuration). Requires: backupId. [POST /backup.manualBackupMySql]",
+		tag: "backup",
+		method: "POST",
+		path: "/backup.manualBackupMySql",
+		schema: z.object({ backupId: z.string().min(1) }),
+		annotations: {
+			title: "Backup ManualBackupMySql",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "backup-manualBackupMariadb",
+		description:
+			"Manual backup MariaDB (backup configuration). Requires: backupId. [POST /backup.manualBackupMariadb]",
+		tag: "backup",
+		method: "POST",
+		path: "/backup.manualBackupMariadb",
+		schema: z.object({ backupId: z.string().min(1) }),
+		annotations: {
+			title: "Backup ManualBackupMariadb",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "backup-manualBackupCompose",
+		description:
+			"Manual backup compose (backup configuration). Requires: backupId. [POST /backup.manualBackupCompose]",
+		tag: "backup",
+		method: "POST",
+		path: "/backup.manualBackupCompose",
+		schema: z.object({ backupId: z.string().min(1) }),
+		annotations: {
+			title: "Backup ManualBackupCompose",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "backup-manualBackupMongo",
+		description:
+			"Manual backup MongoDB (backup configuration). Requires: backupId. [POST /backup.manualBackupMongo]",
+		tag: "backup",
+		method: "POST",
+		path: "/backup.manualBackupMongo",
+		schema: z.object({ backupId: z.string().min(1) }),
+		annotations: {
+			title: "Backup ManualBackupMongo",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "backup-manualBackupLibsql",
+		description:
+			"Manual backup libSQL (backup configuration). Requires: backupId. [POST /backup.manualBackupLibsql]",
+		tag: "backup",
+		method: "POST",
+		path: "/backup.manualBackupLibsql",
+		schema: z.object({ backupId: z.string().min(1) }),
+		annotations: {
+			title: "Backup ManualBackupLibsql",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "backup-manualBackupWebServer",
+		description:
+			"Manual backup web server (backup configuration). Requires: backupId. [POST /backup.manualBackupWebServer]",
+		tag: "backup",
+		method: "POST",
+		path: "/backup.manualBackupWebServer",
+		schema: z.object({ backupId: z.string().min(1) }),
+		annotations: {
+			title: "Backup ManualBackupWebServer",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "backup-listBackupFiles",
+		description:
+			"List backup files (backup configuration). Requires: destinationId, search. [GET /backup.listBackupFiles]",
+		tag: "backup",
+		method: "GET",
+		path: "/backup.listBackupFiles",
+		schema: z.object({
+			destinationId: z.string(),
+			search: z.string(),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Backup ListBackupFiles",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "bitbucket-create",
+		description:
+			"Create a Bitbucket provider. Requires: authId, name. [POST /bitbucket.create]",
+		tag: "bitbucket",
+		method: "POST",
+		path: "/bitbucket.create",
+		schema: z.object({
+			bitbucketId: z.string().optional(),
+			bitbucketUsername: z.string().optional(),
+			bitbucketEmail: z.email().optional(),
+			appPassword: z.string().optional(),
+			apiToken: z.string().optional(),
+			bitbucketWorkspaceName: z.string().optional(),
+			gitProviderId: z.string().optional(),
+			authId: z.string().min(1),
+			name: z.string().min(1),
+		}),
+		annotations: {
+			title: "Bitbucket Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "bitbucket-one",
+		description:
+			"Get a Bitbucket provider by ID. Requires: bitbucketId. [GET /bitbucket.one]",
+		tag: "bitbucket",
+		method: "GET",
+		path: "/bitbucket.one",
+		schema: z.object({ bitbucketId: z.string().min(1) }),
+		annotations: {
+			title: "Bitbucket One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "bitbucket-bitbucketProviders",
+		description:
+			"Bitbucket providers (Bitbucket provider). [GET /bitbucket.bitbucketProviders]",
+		tag: "bitbucket",
+		method: "GET",
+		path: "/bitbucket.bitbucketProviders",
+		schema: z.object({}),
+		annotations: {
+			title: "Bitbucket BitbucketProviders",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "bitbucket-getBitbucketRepositories",
+		description:
+			"Get Bitbucket repositories (Bitbucket provider). Requires: bitbucketId. [GET /bitbucket.getBitbucketRepositories]",
+		tag: "bitbucket",
+		method: "GET",
+		path: "/bitbucket.getBitbucketRepositories",
+		schema: z.object({ bitbucketId: z.string().min(1) }),
+		annotations: {
+			title: "Bitbucket GetBitbucketRepositories",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "bitbucket-getBitbucketBranches",
+		description:
+			"Get Bitbucket branches (Bitbucket provider). Requires: owner, repo. [GET /bitbucket.getBitbucketBranches]",
+		tag: "bitbucket",
+		method: "GET",
+		path: "/bitbucket.getBitbucketBranches",
+		schema: z.object({
+			owner: z.string(),
+			repo: z.string(),
+			bitbucketId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Bitbucket GetBitbucketBranches",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "bitbucket-testConnection",
+		description:
+			"Test the connection to a Bitbucket provider. Requires: bitbucketId. [POST /bitbucket.testConnection]",
+		tag: "bitbucket",
+		method: "POST",
+		path: "/bitbucket.testConnection",
+		schema: z.object({
+			bitbucketId: z.string().min(1),
+			bitbucketUsername: z.string().optional(),
+			bitbucketEmail: z.email().optional(),
+			workspaceName: z.string().optional(),
+			apiToken: z.string().optional(),
+			appPassword: z.string().optional(),
+		}),
+		annotations: {
+			title: "Bitbucket TestConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "bitbucket-update",
+		description:
+			"Update a Bitbucket provider. Requires: bitbucketId, gitProviderId, name. [POST /bitbucket.update]",
+		tag: "bitbucket",
+		method: "POST",
+		path: "/bitbucket.update",
+		schema: z.object({
+			bitbucketId: z.string().min(1),
+			bitbucketUsername: z.string().optional(),
+			bitbucketEmail: z.email().optional(),
+			appPassword: z.string().optional(),
+			apiToken: z.string().optional(),
+			bitbucketWorkspaceName: z.string().optional(),
+			gitProviderId: z.string(),
+			name: z.string().min(1),
+			organizationId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Bitbucket Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "network-all",
+		description: "List Docker networks. [GET /network.all]",
+		tag: "network",
+		method: "GET",
+		path: "/network.all",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Network All",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "network-one",
+		description:
+			"Get a Docker network by ID. Requires: networkId. [GET /network.one]",
+		tag: "network",
+		method: "GET",
+		path: "/network.one",
+		schema: z.object({ networkId: z.string().min(1) }),
+		annotations: {
+			title: "Network One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "network-create",
+		description:
+			"Create a Docker network. Requires: name. [POST /network.create]",
+		tag: "network",
+		method: "POST",
+		path: "/network.create",
+		schema: z.object({
+			name: z.string().min(1),
+			driver: z.enum(["bridge", "overlay"]).optional(),
+			internal: z.boolean().optional(),
+			attachable: z.boolean().optional(),
+			enableIPv4: z.boolean().optional(),
+			enableIPv6: z.boolean().optional(),
+			mtu: z
+				.union([z.union([z.int().gte(68).lte(65535), z.null()]), z.null()])
+				.optional(),
+			ipam: z
+				.union([
+					z.object({
+						driver: z.string().optional(),
+						config: z
+							.array(
+								z.object({
+									subnet: z.string().optional(),
+									gateway: z.string().optional(),
+									ipRange: z.string().optional(),
+								}),
+							)
+							.optional(),
+					}),
+					z.null(),
+				])
+				.optional(),
+			serverId: z.union([z.union([z.string(), z.null()]), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Network Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "network-networksToSync",
+		description:
+			"Networks to sync (Docker network). [GET /network.networksToSync]",
+		tag: "network",
+		method: "GET",
+		path: "/network.networksToSync",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Network NetworksToSync",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "network-import",
+		description:
+			"Import (Docker network). Requires: names. [POST /network.import]",
+		tag: "network",
+		method: "POST",
+		path: "/network.import",
+		schema: z.object({
+			serverId: z.string().optional(),
+			names: z.array(z.string().min(1)).min(1),
+		}),
+		annotations: {
+			title: "Network Import",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "network-inspect",
+		description:
+			"Inspect (Docker network). Requires: networkId. [GET /network.inspect]",
+		tag: "network",
+		method: "GET",
+		path: "/network.inspect",
+		schema: z.object({ networkId: z.string().min(1) }),
+		annotations: {
+			title: "Network Inspect",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "network-recreate",
+		description:
+			"Recreate (Docker network). Requires: networkId. [POST /network.recreate]",
+		tag: "network",
+		method: "POST",
+		path: "/network.recreate",
+		schema: z.object({ networkId: z.string().min(1) }),
+		annotations: {
+			title: "Network Recreate",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "network-resync",
+		description:
+			"Resync (Docker network). Requires: networkId. [POST /network.resync]",
+		tag: "network",
+		method: "POST",
+		path: "/network.resync",
+		schema: z.object({ networkId: z.string().min(1) }),
+		annotations: {
+			title: "Network Resync",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "network-remove",
+		description:
+			"Delete a Docker network. Requires: networkId. [POST /network.remove]",
+		tag: "network",
+		method: "POST",
+		path: "/network.remove",
+		schema: z.object({ networkId: z.string().min(1) }),
+		annotations: {
+			title: "Network Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "certificates-create",
+		description:
+			"Create a certificate. Requires: name, certificateData, privateKey, organizationId. [POST /certificates.create]",
+		tag: "certificates",
+		method: "POST",
+		path: "/certificates.create",
+		schema: z.object({
+			certificateId: z.string().optional(),
+			name: z.string().min(1),
+			certificateData: z.string().min(1),
+			privateKey: z.string().min(1),
+			certificatePath: z.string().optional(),
+			autoRenew: z.union([z.boolean(), z.null()]).optional(),
+			organizationId: z.string(),
+			serverId: z.union([z.string(), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Certificates Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "certificates-one",
+		description:
+			"Get a certificate by ID. Requires: certificateId. [GET /certificates.one]",
+		tag: "certificates",
+		method: "GET",
+		path: "/certificates.one",
+		schema: z.object({ certificateId: z.string().min(1) }),
+		annotations: {
+			title: "Certificates One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "certificates-remove",
+		description:
+			"Delete a certificate. Requires: certificateId. [POST /certificates.remove]",
+		tag: "certificates",
+		method: "POST",
+		path: "/certificates.remove",
+		schema: z.object({ certificateId: z.string().min(1) }),
+		annotations: {
+			title: "Certificates Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "certificates-all",
+		description: "List certificates. [GET /certificates.all]",
+		tag: "certificates",
+		method: "GET",
+		path: "/certificates.all",
+		schema: z.object({}),
+		annotations: {
+			title: "Certificates All",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "certificates-update",
+		description:
+			"Update a certificate. Requires: certificateId. [POST /certificates.update]",
+		tag: "certificates",
+		method: "POST",
+		path: "/certificates.update",
+		schema: z.object({
+			certificateId: z.string().min(1),
+			name: z.string().min(1).optional(),
+			certificateData: z.string().min(1).optional(),
+			privateKey: z.string().min(1).optional(),
+		}),
+		annotations: {
+			title: "Certificates Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "cluster-getNodes",
+		description: "Get nodes (cluster). [GET /cluster.getNodes]",
+		tag: "cluster",
+		method: "GET",
+		path: "/cluster.getNodes",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Cluster GetNodes",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "cluster-removeWorker",
+		description:
+			"Remove worker (cluster). Requires: nodeId. [POST /cluster.removeWorker]",
+		tag: "cluster",
+		method: "POST",
+		path: "/cluster.removeWorker",
+		schema: z.object({ nodeId: z.string(), serverId: z.string().optional() }),
+		annotations: {
+			title: "Cluster RemoveWorker",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "cluster-addWorker",
+		description: "Add worker (cluster). [GET /cluster.addWorker]",
+		tag: "cluster",
+		method: "GET",
+		path: "/cluster.addWorker",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Cluster AddWorker",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "cluster-addManager",
+		description: "Add manager (cluster). [GET /cluster.addManager]",
+		tag: "cluster",
+		method: "GET",
+		path: "/cluster.addManager",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Cluster AddManager",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-create",
+		description:
+			"Create a Docker Compose service. Requires: name, environmentId. [POST /compose.create]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.create",
+		schema: z.object({
+			name: z.string().min(1),
+			description: z.union([z.string(), z.null()]).optional(),
+			environmentId: z.string(),
+			composeType: z.enum(["docker-compose", "stack"]).optional(),
+			appName: z.string().min(1).max(63).optional(),
+			serverId: z.union([z.string(), z.null()]).optional(),
+			composeFile: z.string().optional(),
+			sourceType: z
+				.enum(["git", "github", "gitlab", "bitbucket", "gitea", "raw"])
+				.optional(),
+		}),
+		annotations: {
+			title: "Compose Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-one",
+		description:
+			"Get a Docker Compose service by ID. Requires: composeId. [GET /compose.one]",
+		tag: "compose",
+		method: "GET",
+		path: "/compose.one",
+		schema: z.object({ composeId: z.string().min(1) }),
+		annotations: {
+			title: "Compose One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-update",
+		description:
+			"Update a Docker Compose service. Requires: composeId. [POST /compose.update]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.update",
+		schema: z.object({
+			composeId: z.string(),
+			name: z.string().min(1).optional(),
+			appName: z.string().min(1).max(63).optional(),
+			description: z.union([z.string(), z.null()]).optional(),
+			env: z.union([z.string(), z.null()]).optional(),
+			composeFile: z.string().optional(),
+			refreshToken: z.union([z.string(), z.null()]).optional(),
+			sourceType: z
+				.enum(["git", "github", "gitlab", "bitbucket", "gitea", "raw"])
+				.optional(),
+			composeType: z.enum(["docker-compose", "stack"]).optional(),
+			repository: z.union([z.string(), z.null()]).optional(),
+			owner: z.union([z.string(), z.null()]).optional(),
+			branch: z.union([z.string(), z.null()]).optional(),
+			autoDeploy: z.union([z.boolean(), z.null()]).optional(),
+			gitlabProjectId: z.union([z.number(), z.null()]).optional(),
+			gitlabRepository: z.union([z.string(), z.null()]).optional(),
+			gitlabOwner: z.union([z.string(), z.null()]).optional(),
+			gitlabBranch: z.union([z.string(), z.null()]).optional(),
+			gitlabPathNamespace: z.union([z.string(), z.null()]).optional(),
+			bitbucketRepository: z.union([z.string(), z.null()]).optional(),
+			bitbucketRepositorySlug: z.union([z.string(), z.null()]).optional(),
+			bitbucketOwner: z.union([z.string(), z.null()]).optional(),
+			bitbucketBranch: z.union([z.string(), z.null()]).optional(),
+			giteaRepository: z.union([z.string(), z.null()]).optional(),
+			giteaOwner: z.union([z.string(), z.null()]).optional(),
+			giteaBranch: z.union([z.string(), z.null()]).optional(),
+			customGitUrl: z.union([z.string(), z.null()]).optional(),
+			customGitBranch: z.union([z.string(), z.null()]).optional(),
+			customGitSSHKeyId: z.union([z.string(), z.null()]).optional(),
+			command: z.string().optional(),
+			createEnvFile: z.boolean().optional(),
+			enableSubmodules: z.boolean().optional(),
+			composePath: z.string().min(1).optional(),
+			suffix: z.string().optional(),
+			randomize: z.boolean().optional(),
+			isolatedDeployment: z.boolean().optional(),
+			isolatedDeploymentsVolume: z.boolean().optional(),
+			pullImages: z.boolean().optional(),
+			triggerType: z.union([z.enum(["push", "tag"]), z.null()]).optional(),
+			composeStatus: z.enum(["idle", "running", "done", "error"]).optional(),
+			icon: z
+				.union([z.union([z.string().max(2097152), z.null()]), z.null()])
+				.optional(),
+			environmentId: z.string().optional(),
+			createdAt: z.string().optional(),
+			watchPaths: z.union([z.array(z.string()), z.null()]).optional(),
+			githubId: z.union([z.string(), z.null()]).optional(),
+			gitlabId: z.union([z.string(), z.null()]).optional(),
+			bitbucketId: z.union([z.string(), z.null()]).optional(),
+			giteaId: z.union([z.string(), z.null()]).optional(),
+			serviceNetworks: z
+				.union([
+					z.array(
+						z.object({
+							serviceName: z.string(),
+							networkIds: z.array(z.string()),
+							detachDokployNetwork: z.boolean(),
+						}),
+					),
+					z.null(),
+				])
+				.optional(),
+		}),
+		annotations: {
+			title: "Compose Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-saveEnvironment",
+		description:
+			"Replace the environment variables of a Docker Compose service. Overwrites the whole block, so send the complete set of variables. Requires: composeId, env. [POST /compose.saveEnvironment]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.saveEnvironment",
+		schema: z.object({
+			composeId: z.string(),
+			env: z.union([z.string(), z.null()]),
+			createEnvFile: z.boolean().optional(),
+		}),
+		annotations: {
+			title: "Compose SaveEnvironment",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-delete",
+		description:
+			"Delete a Docker Compose service. Requires: composeId, deleteVolumes. [POST /compose.delete]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.delete",
+		schema: z.object({
+			composeId: z.string().min(1),
+			deleteVolumes: z.boolean(),
+		}),
+		annotations: {
+			title: "Compose Delete",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-cleanQueues",
+		description:
+			"Clean queues (Docker Compose service). Requires: composeId. [POST /compose.cleanQueues]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.cleanQueues",
+		schema: z.object({ composeId: z.string().min(1) }),
+		annotations: {
+			title: "Compose CleanQueues",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-clearDeployments",
+		description:
+			"Clear deployments (Docker Compose service). Requires: composeId. [POST /compose.clearDeployments]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.clearDeployments",
+		schema: z.object({ composeId: z.string().min(1) }),
+		annotations: {
+			title: "Compose ClearDeployments",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-killBuild",
+		description:
+			"Kill build (Docker Compose service). Requires: composeId. [POST /compose.killBuild]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.killBuild",
+		schema: z.object({ composeId: z.string().min(1) }),
+		annotations: {
+			title: "Compose KillBuild",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-loadServices",
+		description:
+			"Load services (Docker Compose service). Requires: composeId. [GET /compose.loadServices]",
+		tag: "compose",
+		method: "GET",
+		path: "/compose.loadServices",
+		schema: z.object({
+			composeId: z.string().min(1),
+			type: z.enum(["fetch", "cache"]).default("cache"),
+		}),
+		annotations: {
+			title: "Compose LoadServices",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-loadMountsByService",
+		description:
+			"Load mounts by service (Docker Compose service). Requires: composeId, serviceName. [GET /compose.loadMountsByService]",
+		tag: "compose",
+		method: "GET",
+		path: "/compose.loadMountsByService",
+		schema: z.object({
+			composeId: z.string().min(1),
+			serviceName: z.string().min(1),
+		}),
+		annotations: {
+			title: "Compose LoadMountsByService",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-fetchSourceType",
+		description:
+			"Fetch source type (Docker Compose service). Requires: composeId. [POST /compose.fetchSourceType]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.fetchSourceType",
+		schema: z.object({ composeId: z.string().min(1) }),
+		annotations: {
+			title: "Compose FetchSourceType",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-randomizeCompose",
+		description:
+			"Randomize compose (Docker Compose service). Requires: composeId. [POST /compose.randomizeCompose]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.randomizeCompose",
+		schema: z.object({
+			composeId: z.string().min(1),
+			suffix: z.string().optional(),
+		}),
+		annotations: {
+			title: "Compose RandomizeCompose",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-isolatedDeployment",
+		description:
+			"Isolated deployment (Docker Compose service). Requires: composeId. [POST /compose.isolatedDeployment]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.isolatedDeployment",
+		schema: z.object({
+			composeId: z.string().min(1),
+			suffix: z.string().optional(),
+		}),
+		annotations: {
+			title: "Compose IsolatedDeployment",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-getConvertedCompose",
+		description:
+			"Get converted compose (Docker Compose service). Requires: composeId. [GET /compose.getConvertedCompose]",
+		tag: "compose",
+		method: "GET",
+		path: "/compose.getConvertedCompose",
+		schema: z.object({ composeId: z.string().min(1) }),
+		annotations: {
+			title: "Compose GetConvertedCompose",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-deploy",
+		description:
+			"Queue a deployment of a Docker Compose service. Returns before it finishes; use deployment-allByCompose to check its status. Requires: composeId. [POST /compose.deploy]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.deploy",
+		schema: z.object({
+			composeId: z.string().min(1),
+			title: z.string().optional(),
+			description: z.string().optional(),
+			freshVolumes: z.boolean().optional(),
+		}),
+		annotations: {
+			title: "Compose Deploy",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-redeploy",
+		description:
+			"Queue a redeployment of a Docker Compose service. Returns before it finishes; use deployment-allByCompose to check its status. Requires: composeId. [POST /compose.redeploy]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.redeploy",
+		schema: z.object({
+			composeId: z.string().min(1),
+			title: z.string().optional(),
+			description: z.string().optional(),
+			freshVolumes: z.boolean().optional(),
+		}),
+		annotations: {
+			title: "Compose Redeploy",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-stop",
+		description:
+			"Stop a Docker Compose service. Requires: composeId. [POST /compose.stop]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.stop",
+		schema: z.object({ composeId: z.string().min(1) }),
+		annotations: {
+			title: "Compose Stop",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-start",
+		description:
+			"Start a Docker Compose service. Requires: composeId. [POST /compose.start]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.start",
+		schema: z.object({ composeId: z.string().min(1) }),
+		annotations: {
+			title: "Compose Start",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-getDefaultCommand",
+		description:
+			"Get default command (Docker Compose service). Requires: composeId. [GET /compose.getDefaultCommand]",
+		tag: "compose",
+		method: "GET",
+		path: "/compose.getDefaultCommand",
+		schema: z.object({ composeId: z.string().min(1) }),
+		annotations: {
+			title: "Compose GetDefaultCommand",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-refreshToken",
+		description:
+			"Refresh token (Docker Compose service). Requires: composeId. [POST /compose.refreshToken]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.refreshToken",
+		schema: z.object({ composeId: z.string().min(1) }),
+		annotations: {
+			title: "Compose RefreshToken",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-deployTemplate",
+		description:
+			"Deploy template (Docker Compose service). Requires: environmentId, id. [POST /compose.deployTemplate]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.deployTemplate",
+		schema: z.object({
+			environmentId: z.string(),
+			serverId: z.string().optional(),
+			id: z.string(),
+			baseUrl: z.string().optional(),
+		}),
+		annotations: {
+			title: "Compose DeployTemplate",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-templates",
+		description: "Templates (Docker Compose service). [GET /compose.templates]",
+		tag: "compose",
+		method: "GET",
+		path: "/compose.templates",
+		schema: z.object({ baseUrl: z.string().optional() }),
+		annotations: {
+			title: "Compose Templates",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-getTags",
+		description: "Get tags (Docker Compose service). [GET /compose.getTags]",
+		tag: "compose",
+		method: "GET",
+		path: "/compose.getTags",
+		schema: z.object({ baseUrl: z.string().optional() }),
+		annotations: {
+			title: "Compose GetTags",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-disconnectGitProvider",
+		description:
+			"Disconnect git provider (Docker Compose service). Requires: composeId. [POST /compose.disconnectGitProvider]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.disconnectGitProvider",
+		schema: z.object({ composeId: z.string().min(1) }),
+		annotations: {
+			title: "Compose DisconnectGitProvider",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-move",
+		description:
+			"Move a Docker Compose service to another environment. Requires: composeId, targetEnvironmentId. [POST /compose.move]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.move",
+		schema: z.object({
+			composeId: z.string(),
+			targetEnvironmentId: z.string(),
+		}),
+		annotations: {
+			title: "Compose Move",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-processTemplate",
+		description:
+			"Process template (Docker Compose service). Requires: base64, composeId. [POST /compose.processTemplate]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.processTemplate",
+		schema: z.object({ base64: z.string(), composeId: z.string().min(1) }),
+		annotations: {
+			title: "Compose ProcessTemplate",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-previewTemplate",
+		description:
+			"Preview template (Docker Compose service). Requires: base64, appName. [POST /compose.previewTemplate]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.previewTemplate",
+		schema: z.object({
+			base64: z.string(),
+			appName: z.string(),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Compose PreviewTemplate",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-import",
+		description:
+			"Import (Docker Compose service). Requires: base64, composeId. [POST /compose.import]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.import",
+		schema: z.object({ base64: z.string(), composeId: z.string().min(1) }),
+		annotations: {
+			title: "Compose Import",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-cancelDeployment",
+		description:
+			"Cancel deployment (Docker Compose service). Requires: composeId. [POST /compose.cancelDeployment]",
+		tag: "compose",
+		method: "POST",
+		path: "/compose.cancelDeployment",
+		schema: z.object({ composeId: z.string().min(1) }),
+		annotations: {
+			title: "Compose CancelDeployment",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-search",
+		description: "Search Docker Compose services. [GET /compose.search]",
+		tag: "compose",
+		method: "GET",
+		path: "/compose.search",
+		schema: z.object({
+			q: z.string().optional(),
+			name: z.string().optional(),
+			appName: z.string().optional(),
+			description: z.string().optional(),
+			projectId: z.string().optional(),
+			environmentId: z.string().optional(),
+			limit: z.number().gte(1).lte(100).default(20),
+			offset: z.number().gte(0).default(0),
+		}),
+		annotations: {
+			title: "Compose Search",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "compose-readLogs",
+		description:
+			"Read the logs of a Docker Compose service. Requires: composeId, containerId. [GET /compose.readLogs]",
+		tag: "compose",
+		method: "GET",
+		path: "/compose.readLogs",
+		schema: z.object({
+			composeId: z.string().min(1),
+			containerId: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			tail: z.int().gte(1).lte(10000).default(100),
+			since: z.string().regex(new RegExp("^(all|\\d+[smhd])$")).default("all"),
+			search: z.string().optional(),
+		}),
+		annotations: {
+			title: "Compose ReadLogs",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "deployment-all",
+		description:
+			"List the deployments of an application, newest first, with their status (running, done, error, cancelled). Requires: applicationId. [GET /deployment.all]",
+		tag: "deployment",
+		method: "GET",
+		path: "/deployment.all",
+		schema: z.object({ applicationId: z.string().min(1) }),
+		annotations: {
+			title: "Deployment All",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "deployment-allByCompose",
+		description:
+			"List the deployments of a Docker Compose service, newest first, with their status (running, done, error, cancelled). Requires: composeId. [GET /deployment.allByCompose]",
+		tag: "deployment",
+		method: "GET",
+		path: "/deployment.allByCompose",
+		schema: z.object({ composeId: z.string().min(1) }),
+		annotations: {
+			title: "Deployment AllByCompose",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "deployment-allByServer",
+		description:
+			"All by server (deployment). Requires: serverId. [GET /deployment.allByServer]",
+		tag: "deployment",
+		method: "GET",
+		path: "/deployment.allByServer",
+		schema: z.object({ serverId: z.string().min(1) }),
+		annotations: {
+			title: "Deployment AllByServer",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "deployment-allCentralized",
+		description:
+			"All centralized (deployment). [GET /deployment.allCentralized]",
+		tag: "deployment",
+		method: "GET",
+		path: "/deployment.allCentralized",
+		schema: z.object({}),
+		annotations: {
+			title: "Deployment AllCentralized",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "deployment-queueList",
+		description: "Queue list (deployment). [GET /deployment.queueList]",
+		tag: "deployment",
+		method: "GET",
+		path: "/deployment.queueList",
+		schema: z.object({}),
+		annotations: {
+			title: "Deployment QueueList",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "deployment-allByType",
+		description:
+			"All by type (deployment). Requires: id, type. [GET /deployment.allByType]",
+		tag: "deployment",
+		method: "GET",
+		path: "/deployment.allByType",
+		schema: z.object({
+			id: z.string().min(1),
+			type: z.enum([
+				"application",
+				"compose",
+				"server",
+				"schedule",
+				"previewDeployment",
+				"backup",
+				"volumeBackup",
+			]),
+		}),
+		annotations: {
+			title: "Deployment AllByType",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "deployment-killProcess",
+		description:
+			"Kill process (deployment). Requires: deploymentId. [POST /deployment.killProcess]",
+		tag: "deployment",
+		method: "POST",
+		path: "/deployment.killProcess",
+		schema: z.object({ deploymentId: z.string().min(1) }),
+		annotations: {
+			title: "Deployment KillProcess",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "deployment-removeDeployment",
+		description:
+			"Remove deployment (deployment). Requires: deploymentId. [POST /deployment.removeDeployment]",
+		tag: "deployment",
+		method: "POST",
+		path: "/deployment.removeDeployment",
+		schema: z.object({ deploymentId: z.string().min(1) }),
+		annotations: {
+			title: "Deployment RemoveDeployment",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "deployment-readLogs",
+		description:
+			"Read the last lines of a deployment's build log. 'tail' sets the number of lines (default 100). Requires: deploymentId. [GET /deployment.readLogs]",
+		tag: "deployment",
+		method: "GET",
+		path: "/deployment.readLogs",
+		schema: z.object({
+			deploymentId: z.string().min(1),
+			tail: z.int().gte(1).lte(10000).default(100),
+		}),
+		annotations: {
+			title: "Deployment ReadLogs",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "destination-create",
+		description:
+			"Create a backup destination. Requires: name, provider, accessKey, bucket, region, endpoint, secretAccessKey, additionalFlags. [POST /destination.create]",
+		tag: "destination",
+		method: "POST",
+		path: "/destination.create",
+		schema: z.object({
+			name: z.string().min(1),
+			provider: z.union([z.string(), z.null()]),
+			accessKey: z.string(),
+			bucket: z.string(),
+			region: z.string(),
+			endpoint: z.string(),
+			secretAccessKey: z.string(),
+			additionalFlags: z.union([z.array(z.string()).default([]), z.null()]),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Destination Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "destination-testConnection",
+		description:
+			"Test the connection to a backup destination. Requires: name, provider, accessKey, bucket, region, endpoint, secretAccessKey, additionalFlags. [POST /destination.testConnection]",
+		tag: "destination",
+		method: "POST",
+		path: "/destination.testConnection",
+		schema: z.object({
+			name: z.string().min(1),
+			provider: z.union([z.string(), z.null()]),
+			accessKey: z.string(),
+			bucket: z.string(),
+			region: z.string(),
+			endpoint: z.string(),
+			secretAccessKey: z.string(),
+			additionalFlags: z.union([z.array(z.string()).default([]), z.null()]),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Destination TestConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "destination-one",
+		description:
+			"Get a backup destination by ID. Requires: destinationId. [GET /destination.one]",
+		tag: "destination",
+		method: "GET",
+		path: "/destination.one",
+		schema: z.object({ destinationId: z.string().min(1) }),
+		annotations: {
+			title: "Destination One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "destination-all",
+		description: "List backup destinations. [GET /destination.all]",
+		tag: "destination",
+		method: "GET",
+		path: "/destination.all",
+		schema: z.object({}),
+		annotations: {
+			title: "Destination All",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "destination-remove",
+		description:
+			"Delete a backup destination. Requires: destinationId. [POST /destination.remove]",
+		tag: "destination",
+		method: "POST",
+		path: "/destination.remove",
+		schema: z.object({ destinationId: z.string() }),
+		annotations: {
+			title: "Destination Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "destination-update",
+		description:
+			"Update a backup destination. Requires: name, accessKey, bucket, region, endpoint, secretAccessKey, destinationId, provider, additionalFlags. [POST /destination.update]",
+		tag: "destination",
+		method: "POST",
+		path: "/destination.update",
+		schema: z.object({
+			name: z.string().min(1),
+			accessKey: z.string(),
+			bucket: z.string(),
+			region: z.string(),
+			endpoint: z.string(),
+			secretAccessKey: z.string(),
+			destinationId: z.string(),
+			provider: z.union([z.string(), z.null()]),
+			additionalFlags: z.union([z.array(z.string()).default([]), z.null()]),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Destination Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dnsProvider-create",
+		description:
+			"Create a DNS provider. Requires: name, config. [POST /dnsProvider.create]",
+		tag: "dnsProvider",
+		method: "POST",
+		path: "/dnsProvider.create",
+		schema: z.object({
+			name: z.string().min(1).max(64),
+			config: z.union([
+				z.object({
+					providerType: z.literal("cloudflare"),
+					apiToken: z.string().min(1),
+				}),
+				z.object({
+					providerType: z.literal("route53"),
+					accessKeyId: z.string().min(1),
+					secretAccessKey: z.string().min(1),
+				}),
+				z.object({
+					providerType: z.literal("porkbun"),
+					apiKey: z.string().min(1),
+					secretApiKey: z.string().min(1),
+				}),
+				z.object({
+					providerType: z.literal("infomaniak"),
+					apiToken: z.string().min(1),
+				}),
+				z.object({
+					providerType: z.literal("ovh"),
+					endpoint: z
+						.enum([
+							"ovh-eu",
+							"ovh-ca",
+							"ovh-us",
+							"kimsufi-eu",
+							"kimsufi-ca",
+							"soyoustart-eu",
+							"soyoustart-ca",
+						])
+						.default("ovh-eu"),
+					applicationKey: z.string().min(1),
+					applicationSecret: z.string().min(1),
+					consumerKey: z.string().min(1),
+				}),
+			]),
+		}),
+		annotations: {
+			title: "DnsProvider Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "dnsProvider-update",
+		description:
+			"Update a DNS provider. Requires: dnsProviderId, name, config. [POST /dnsProvider.update]",
+		tag: "dnsProvider",
+		method: "POST",
+		path: "/dnsProvider.update",
+		schema: z.object({
+			dnsProviderId: z.string().min(1),
+			name: z.string().min(1).max(64),
+			config: z.union([
+				z.object({
+					providerType: z.literal("cloudflare"),
+					apiToken: z.string().min(1),
+				}),
+				z.object({
+					providerType: z.literal("route53"),
+					accessKeyId: z.string().min(1),
+					secretAccessKey: z.string().min(1),
+				}),
+				z.object({
+					providerType: z.literal("porkbun"),
+					apiKey: z.string().min(1),
+					secretApiKey: z.string().min(1),
+				}),
+				z.object({
+					providerType: z.literal("infomaniak"),
+					apiToken: z.string().min(1),
+				}),
+				z.object({
+					providerType: z.literal("ovh"),
+					endpoint: z
+						.enum([
+							"ovh-eu",
+							"ovh-ca",
+							"ovh-us",
+							"kimsufi-eu",
+							"kimsufi-ca",
+							"soyoustart-eu",
+							"soyoustart-ca",
+						])
+						.default("ovh-eu"),
+					applicationKey: z.string().min(1),
+					applicationSecret: z.string().min(1),
+					consumerKey: z.string().min(1),
+				}),
+			]),
+		}),
+		annotations: {
+			title: "DnsProvider Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dnsProvider-remove",
+		description:
+			"Delete a DNS provider. Requires: dnsProviderId. [POST /dnsProvider.remove]",
+		tag: "dnsProvider",
+		method: "POST",
+		path: "/dnsProvider.remove",
+		schema: z.object({ dnsProviderId: z.string().min(1) }),
+		annotations: {
+			title: "DnsProvider Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dnsProvider-all",
+		description: "List DNS providers. [GET /dnsProvider.all]",
+		tag: "dnsProvider",
+		method: "GET",
+		path: "/dnsProvider.all",
+		schema: z.object({}),
+		annotations: {
+			title: "DnsProvider All",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dnsProvider-one",
+		description:
+			"Get a DNS provider by ID. Requires: dnsProviderId. [GET /dnsProvider.one]",
+		tag: "dnsProvider",
+		method: "GET",
+		path: "/dnsProvider.one",
+		schema: z.object({ dnsProviderId: z.string().min(1) }),
+		annotations: {
+			title: "DnsProvider One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dnsProvider-testConnection",
+		description:
+			"Test the connection to a DNS provider. [POST /dnsProvider.testConnection]",
+		tag: "dnsProvider",
+		method: "POST",
+		path: "/dnsProvider.testConnection",
+		schema: z.object({
+			dnsProviderId: z.string().min(1).optional(),
+			config: z
+				.union([
+					z.object({
+						providerType: z.literal("cloudflare"),
+						apiToken: z.string().min(1),
+					}),
+					z.object({
+						providerType: z.literal("route53"),
+						accessKeyId: z.string().min(1),
+						secretAccessKey: z.string().min(1),
+					}),
+					z.object({
+						providerType: z.literal("porkbun"),
+						apiKey: z.string().min(1),
+						secretApiKey: z.string().min(1),
+					}),
+					z.object({
+						providerType: z.literal("infomaniak"),
+						apiToken: z.string().min(1),
+					}),
+					z.object({
+						providerType: z.literal("ovh"),
+						endpoint: z
+							.enum([
+								"ovh-eu",
+								"ovh-ca",
+								"ovh-us",
+								"kimsufi-eu",
+								"kimsufi-ca",
+								"soyoustart-eu",
+								"soyoustart-ca",
+							])
+							.default("ovh-eu"),
+						applicationKey: z.string().min(1),
+						applicationSecret: z.string().min(1),
+						consumerKey: z.string().min(1),
+					}),
+				])
+				.optional(),
+		}),
+		annotations: {
+			title: "DnsProvider TestConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "dnsProvider-listZones",
+		description:
+			"List zones (DNS provider). Requires: dnsProviderId. [GET /dnsProvider.listZones]",
+		tag: "dnsProvider",
+		method: "GET",
+		path: "/dnsProvider.listZones",
+		schema: z.object({ dnsProviderId: z.string().min(1) }),
+		annotations: {
+			title: "DnsProvider ListZones",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dnsProvider-listRecords",
+		description:
+			"List records (DNS provider). Requires: dnsProviderId, zoneId. [GET /dnsProvider.listRecords]",
+		tag: "dnsProvider",
+		method: "GET",
+		path: "/dnsProvider.listRecords",
+		schema: z.object({
+			dnsProviderId: z.string().min(1),
+			zoneId: z.string().min(1),
+		}),
+		annotations: {
+			title: "DnsProvider ListRecords",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dnsProvider-createRecord",
+		description:
+			"Create record (DNS provider). Requires: type, name, content, dnsProviderId, zoneId. [POST /dnsProvider.createRecord]",
+		tag: "dnsProvider",
+		method: "POST",
+		path: "/dnsProvider.createRecord",
+		schema: z.object({
+			type: z.enum([
+				"A",
+				"AAAA",
+				"CNAME",
+				"MX",
+				"TXT",
+				"NS",
+				"SRV",
+				"CAA",
+				"PTR",
+			]),
+			name: z.string().min(1),
+			content: z.string().min(1),
+			ttl: z.int().gt(0).lte(9007199254740991).optional(),
+			proxied: z.boolean().optional(),
+			dnsProviderId: z.string().min(1),
+			zoneId: z.string().min(1),
+		}),
+		annotations: {
+			title: "DnsProvider CreateRecord",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "dnsProvider-updateRecord",
+		description:
+			"Update record (DNS provider). Requires: type, name, content, dnsProviderId, zoneId, recordId. [POST /dnsProvider.updateRecord]",
+		tag: "dnsProvider",
+		method: "POST",
+		path: "/dnsProvider.updateRecord",
+		schema: z.object({
+			type: z.enum([
+				"A",
+				"AAAA",
+				"CNAME",
+				"MX",
+				"TXT",
+				"NS",
+				"SRV",
+				"CAA",
+				"PTR",
+			]),
+			name: z.string().min(1),
+			content: z.string().min(1),
+			ttl: z.int().gt(0).lte(9007199254740991).optional(),
+			proxied: z.boolean().optional(),
+			dnsProviderId: z.string().min(1),
+			zoneId: z.string().min(1),
+			recordId: z.string().min(1),
+		}),
+		annotations: {
+			title: "DnsProvider UpdateRecord",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dnsProvider-deleteRecord",
+		description:
+			"Delete record (DNS provider). Requires: dnsProviderId, zoneId, recordId. [POST /dnsProvider.deleteRecord]",
+		tag: "dnsProvider",
+		method: "POST",
+		path: "/dnsProvider.deleteRecord",
+		schema: z.object({
+			dnsProviderId: z.string().min(1),
+			zoneId: z.string().min(1),
+			recordId: z.string().min(1),
+		}),
+		annotations: {
+			title: "DnsProvider DeleteRecord",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "docker-getContainers",
+		description: "Get containers (Docker). [GET /docker.getContainers]",
+		tag: "docker",
+		method: "GET",
+		path: "/docker.getContainers",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Docker GetContainers",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "docker-getServerHealth",
+		description: "Get server health (Docker). [GET /docker.getServerHealth]",
+		tag: "docker",
+		method: "GET",
+		path: "/docker.getServerHealth",
+		schema: z.object({
+			serverId: z.string().optional(),
+			sinceHours: z.int().gte(1).lte(168).optional(),
+		}),
+		annotations: {
+			title: "Docker GetServerHealth",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "docker-restartContainer",
+		description:
+			"Restart container (Docker). Requires: containerId. [POST /docker.restartContainer]",
+		tag: "docker",
+		method: "POST",
+		path: "/docker.restartContainer",
+		schema: z.object({
+			containerId: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Docker RestartContainer",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "docker-startContainer",
+		description:
+			"Start container (Docker). Requires: containerId. [POST /docker.startContainer]",
+		tag: "docker",
+		method: "POST",
+		path: "/docker.startContainer",
+		schema: z.object({
+			containerId: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Docker StartContainer",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "docker-stopContainer",
+		description:
+			"Stop container (Docker). Requires: containerId. [POST /docker.stopContainer]",
+		tag: "docker",
+		method: "POST",
+		path: "/docker.stopContainer",
+		schema: z.object({
+			containerId: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Docker StopContainer",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "docker-killContainer",
+		description:
+			"Kill container (Docker). Requires: containerId. [POST /docker.killContainer]",
+		tag: "docker",
+		method: "POST",
+		path: "/docker.killContainer",
+		schema: z.object({
+			containerId: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Docker KillContainer",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "docker-removeContainer",
+		description:
+			"Remove container (Docker). Requires: containerId. [POST /docker.removeContainer]",
+		tag: "docker",
+		method: "POST",
+		path: "/docker.removeContainer",
+		schema: z.object({
+			containerId: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Docker RemoveContainer",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "docker-getConfig",
+		description:
+			"Get config (Docker). Requires: containerId. [GET /docker.getConfig]",
+		tag: "docker",
+		method: "GET",
+		path: "/docker.getConfig",
+		schema: z.object({
+			containerId: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Docker GetConfig",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "docker-getContainersByAppNameMatch",
+		description:
+			"Get containers by app name match (Docker). Requires: appName. [GET /docker.getContainersByAppNameMatch]",
+		tag: "docker",
+		method: "GET",
+		path: "/docker.getContainersByAppNameMatch",
+		schema: z.object({
+			appType: z.enum(["stack", "docker-compose"]).optional(),
+			appName: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Docker GetContainersByAppNameMatch",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "docker-getContainersByAppLabel",
+		description:
+			"Get containers by app label (Docker). Requires: appName, type. [GET /docker.getContainersByAppLabel]",
+		tag: "docker",
+		method: "GET",
+		path: "/docker.getContainersByAppLabel",
+		schema: z.object({
+			appName: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			serverId: z.string().optional(),
+			type: z.enum(["standalone", "swarm"]),
+		}),
+		annotations: {
+			title: "Docker GetContainersByAppLabel",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "docker-getStackContainersByAppName",
+		description:
+			"Get stack containers by app name (Docker). Requires: appName. [GET /docker.getStackContainersByAppName]",
+		tag: "docker",
+		method: "GET",
+		path: "/docker.getStackContainersByAppName",
+		schema: z.object({
+			appName: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Docker GetStackContainersByAppName",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "docker-getServiceContainersByAppName",
+		description:
+			"Get service containers by app name (Docker). Requires: appName. [GET /docker.getServiceContainersByAppName]",
+		tag: "docker",
+		method: "GET",
+		path: "/docker.getServiceContainersByAppName",
+		schema: z.object({
+			appName: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Docker GetServiceContainersByAppName",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "docker-uploadFileToContainer",
+		description:
+			"Upload file to container (Docker). Requires: containerId, file, destinationPath. [POST /docker.uploadFileToContainer]",
+		tag: "docker",
+		method: "POST",
+		path: "/docker.uploadFileToContainer",
+		schema: z.object({
+			containerId: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			file: z.string(),
+			destinationPath: z.string().min(1),
+			serverId: z.string().optional(),
+		}),
+		binaryFields: ["file"],
+		annotations: {
+			title: "Docker UploadFileToContainer",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "docker-listContainerFiles",
+		description:
+			"List container files (Docker). Requires: containerId, path. [GET /docker.listContainerFiles]",
+		tag: "docker",
+		method: "GET",
+		path: "/docker.listContainerFiles",
+		schema: z.object({
+			containerId: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			path: z.string().min(1).max(4096),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Docker ListContainerFiles",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "docker-readContainerFile",
+		description:
+			"Read container file (Docker). Requires: containerId, path. [GET /docker.readContainerFile]",
+		tag: "docker",
+		method: "GET",
+		path: "/docker.readContainerFile",
+		schema: z.object({
+			containerId: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			path: z.string().min(1).max(4096),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Docker ReadContainerFile",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "docker-writeContainerFile",
+		description:
+			"Write container file (Docker). Requires: containerId, path, content. [POST /docker.writeContainerFile]",
+		tag: "docker",
+		method: "POST",
+		path: "/docker.writeContainerFile",
+		schema: z.object({
+			containerId: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			path: z.string().min(1).max(4096),
+			content: z.string(),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Docker WriteContainerFile",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "docker-deleteContainerFile",
+		description:
+			"Delete container file (Docker). Requires: containerId, path. [POST /docker.deleteContainerFile]",
+		tag: "docker",
+		method: "POST",
+		path: "/docker.deleteContainerFile",
+		schema: z.object({
+			containerId: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			path: z.string().min(1).max(4096),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Docker DeleteContainerFile",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "docker-getEvents",
+		description: "Get events (Docker). [GET /docker.getEvents]",
+		tag: "docker",
+		method: "GET",
+		path: "/docker.getEvents",
+		schema: z.object({
+			serverId: z.string().optional(),
+			minutes: z.number().gte(1).lte(1440).default(15),
+		}),
+		annotations: {
+			title: "Docker GetEvents",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dockerDiskUsage-getDiskUsage",
+		description:
+			"Get disk usage (Docker disk usage). [GET /dockerDiskUsage.getDiskUsage]",
+		tag: "dockerDiskUsage",
+		method: "GET",
+		path: "/dockerDiskUsage.getDiskUsage",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "DockerDiskUsage GetDiskUsage",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dockerDiskUsage-getBuildCache",
+		description:
+			"Get build cache (Docker disk usage). [GET /dockerDiskUsage.getBuildCache]",
+		tag: "dockerDiskUsage",
+		method: "GET",
+		path: "/dockerDiskUsage.getBuildCache",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "DockerDiskUsage GetBuildCache",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dockerDiskUsage-pruneBuildCache",
+		description:
+			"Prune build cache (Docker disk usage). [POST /dockerDiskUsage.pruneBuildCache]",
+		tag: "dockerDiskUsage",
+		method: "POST",
+		path: "/dockerDiskUsage.pruneBuildCache",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "DockerDiskUsage PruneBuildCache",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dockerImage-getImages",
+		description: "Get images (Docker image). [GET /dockerImage.getImages]",
+		tag: "dockerImage",
+		method: "GET",
+		path: "/dockerImage.getImages",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "DockerImage GetImages",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dockerImage-getImageConfig",
+		description:
+			"Get image config (Docker image). Requires: imageRef. [GET /dockerImage.getImageConfig]",
+		tag: "dockerImage",
+		method: "GET",
+		path: "/dockerImage.getImageConfig",
+		schema: z.object({
+			imageRef: z.string().min(1),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "DockerImage GetImageConfig",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dockerImage-removeImage",
+		description:
+			"Remove image (Docker image). Requires: repository, tag, id. [POST /dockerImage.removeImage]",
+		tag: "dockerImage",
+		method: "POST",
+		path: "/dockerImage.removeImage",
+		schema: z.object({
+			repository: z.string(),
+			tag: z.string(),
+			id: z.string().min(1),
+			force: z.boolean().optional(),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "DockerImage RemoveImage",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dockerVolume-getVolumes",
+		description: "Get volumes (Docker volume). [GET /dockerVolume.getVolumes]",
+		tag: "dockerVolume",
+		method: "GET",
+		path: "/dockerVolume.getVolumes",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "DockerVolume GetVolumes",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dockerVolume-getVolumesSize",
+		description:
+			"Get volumes size (Docker volume). [GET /dockerVolume.getVolumesSize]",
+		tag: "dockerVolume",
+		method: "GET",
+		path: "/dockerVolume.getVolumesSize",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "DockerVolume GetVolumesSize",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dockerVolume-listVolumeFiles",
+		description:
+			"List volume files (Docker volume). Requires: volumeName, path. [GET /dockerVolume.listVolumeFiles]",
+		tag: "dockerVolume",
+		method: "GET",
+		path: "/dockerVolume.listVolumeFiles",
+		schema: z.object({
+			volumeName: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			path: z.string().min(1).max(4096),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "DockerVolume ListVolumeFiles",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dockerVolume-readVolumeFile",
+		description:
+			"Read volume file (Docker volume). Requires: volumeName, path. [GET /dockerVolume.readVolumeFile]",
+		tag: "dockerVolume",
+		method: "GET",
+		path: "/dockerVolume.readVolumeFile",
+		schema: z.object({
+			volumeName: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			path: z.string().min(1).max(4096),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "DockerVolume ReadVolumeFile",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dockerVolume-writeVolumeFile",
+		description:
+			"Write volume file (Docker volume). Requires: volumeName, path, content. [POST /dockerVolume.writeVolumeFile]",
+		tag: "dockerVolume",
+		method: "POST",
+		path: "/dockerVolume.writeVolumeFile",
+		schema: z.object({
+			volumeName: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			path: z.string().min(1).max(4096),
+			content: z.string(),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "DockerVolume WriteVolumeFile",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "dockerVolume-deleteVolumeFile",
+		description:
+			"Delete volume file (Docker volume). Requires: volumeName, path. [POST /dockerVolume.deleteVolumeFile]",
+		tag: "dockerVolume",
+		method: "POST",
+		path: "/dockerVolume.deleteVolumeFile",
+		schema: z.object({
+			volumeName: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			path: z.string().min(1).max(4096),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "DockerVolume DeleteVolumeFile",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dockerVolume-getVolumeConfig",
+		description:
+			"Get volume config (Docker volume). Requires: volumeName. [GET /dockerVolume.getVolumeConfig]",
+		tag: "dockerVolume",
+		method: "GET",
+		path: "/dockerVolume.getVolumeConfig",
+		schema: z.object({
+			volumeName: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "DockerVolume GetVolumeConfig",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "dockerVolume-removeVolume",
+		description:
+			"Remove volume (Docker volume). Requires: volumeName. [POST /dockerVolume.removeVolume]",
+		tag: "dockerVolume",
+		method: "POST",
+		path: "/dockerVolume.removeVolume",
+		schema: z.object({
+			volumeName: z.string().min(1).regex(new RegExp("^[a-zA-Z0-9.\\-_]+$")),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "DockerVolume RemoveVolume",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "domain-create",
+		description: "Create a domain. Requires: host. [POST /domain.create]",
+		tag: "domain",
+		method: "POST",
+		path: "/domain.create",
+		schema: z.object({
+			host: z.string().min(1),
+			path: z.union([z.string().min(1), z.null()]).optional(),
+			port: z.union([z.number().gte(1).lte(65535), z.null()]).optional(),
+			customEntrypoint: z.union([z.string(), z.null()]).optional(),
+			https: z.boolean().optional(),
+			applicationId: z.union([z.string(), z.null()]).optional(),
+			certificateType: z.enum(["letsencrypt", "none", "custom"]).optional(),
+			customCertResolver: z.union([z.string(), z.null()]).optional(),
+			composeId: z.union([z.string(), z.null()]).optional(),
+			serviceName: z.union([z.string(), z.null()]).optional(),
+			domainType: z
+				.union([z.enum(["compose", "application", "preview"]), z.null()])
+				.optional(),
+			previewDeploymentId: z.union([z.string(), z.null()]).optional(),
+			internalPath: z.union([z.string(), z.null()]).optional(),
+			stripPath: z.boolean().optional(),
+			middlewares: z.union([z.array(z.string()), z.null()]).optional(),
+			forwardAuthEnabled: z.boolean().optional(),
+		}),
+		annotations: {
+			title: "Domain Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "domain-byApplicationId",
+		description:
+			"By application ID (domain). Requires: applicationId. [GET /domain.byApplicationId]",
+		tag: "domain",
+		method: "GET",
+		path: "/domain.byApplicationId",
+		schema: z.object({ applicationId: z.string().min(1) }),
+		annotations: {
+			title: "Domain ByApplicationId",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "domain-byComposeId",
+		description:
+			"By compose ID (domain). Requires: composeId. [GET /domain.byComposeId]",
+		tag: "domain",
+		method: "GET",
+		path: "/domain.byComposeId",
+		schema: z.object({ composeId: z.string().min(1) }),
+		annotations: {
+			title: "Domain ByComposeId",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "domain-generateDomain",
+		description:
+			"Generate domain (domain). Requires: appName. [POST /domain.generateDomain]",
+		tag: "domain",
+		method: "POST",
+		path: "/domain.generateDomain",
+		schema: z.object({ appName: z.string(), serverId: z.string().optional() }),
+		annotations: {
+			title: "Domain GenerateDomain",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "domain-canGenerateTraefikMeDomains",
+		description:
+			"Can generate Traefik me domains (domain). Requires: serverId. [GET /domain.canGenerateTraefikMeDomains]",
+		tag: "domain",
+		method: "GET",
+		path: "/domain.canGenerateTraefikMeDomains",
+		schema: z.object({ serverId: z.string() }),
+		annotations: {
+			title: "Domain CanGenerateTraefikMeDomains",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "domain-update",
+		description:
+			"Update a domain. Requires: host, domainId. [POST /domain.update]",
+		tag: "domain",
+		method: "POST",
+		path: "/domain.update",
+		schema: z.object({
+			host: z.string().min(1),
+			path: z.union([z.string().min(1), z.null()]).optional(),
+			port: z.union([z.number().gte(1).lte(65535), z.null()]).optional(),
+			customEntrypoint: z.union([z.string(), z.null()]).optional(),
+			https: z.boolean().optional(),
+			certificateType: z.enum(["letsencrypt", "none", "custom"]).optional(),
+			customCertResolver: z.union([z.string(), z.null()]).optional(),
+			serviceName: z.union([z.string(), z.null()]).optional(),
+			domainType: z
+				.union([z.enum(["compose", "application", "preview"]), z.null()])
+				.optional(),
+			internalPath: z.union([z.string(), z.null()]).optional(),
+			stripPath: z.boolean().optional(),
+			middlewares: z.union([z.array(z.string()), z.null()]).optional(),
+			forwardAuthEnabled: z.boolean().optional(),
+			enabled: z.boolean().optional(),
+			domainId: z.string(),
+		}),
+		annotations: {
+			title: "Domain Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "domain-toggleEnable",
+		description:
+			"Toggle enable (domain). Requires: domainId. [POST /domain.toggleEnable]",
+		tag: "domain",
+		method: "POST",
+		path: "/domain.toggleEnable",
+		schema: z.object({ domainId: z.string().min(1) }),
+		annotations: {
+			title: "Domain ToggleEnable",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "domain-one",
+		description: "Get a domain by ID. Requires: domainId. [GET /domain.one]",
+		tag: "domain",
+		method: "GET",
+		path: "/domain.one",
+		schema: z.object({ domainId: z.string().min(1) }),
+		annotations: {
+			title: "Domain One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "domain-delete",
+		description: "Delete a domain. Requires: domainId. [POST /domain.delete]",
+		tag: "domain",
+		method: "POST",
+		path: "/domain.delete",
+		schema: z.object({ domainId: z.string().min(1) }),
+		annotations: {
+			title: "Domain Delete",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "domain-validateDomain",
+		description:
+			"Validate domain (domain). Requires: domain. [POST /domain.validateDomain]",
+		tag: "domain",
+		method: "POST",
+		path: "/domain.validateDomain",
+		schema: z.object({ domain: z.string(), serverId: z.string().optional() }),
+		annotations: {
+			title: "Domain ValidateDomain",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "gitea-create",
+		description:
+			"Create a Gitea provider. Requires: giteaUrl, name. [POST /gitea.create]",
+		tag: "gitea",
+		method: "POST",
+		path: "/gitea.create",
+		schema: z.object({
+			giteaId: z.string().optional(),
+			giteaUrl: z.string().min(1),
+			giteaInternalUrl: z.union([z.string(), z.null()]).optional(),
+			redirectUri: z.string().optional(),
+			clientId: z.string().optional(),
+			clientSecret: z.string().optional(),
+			gitProviderId: z.string().optional(),
+			accessToken: z.string().optional(),
+			refreshToken: z.string().optional(),
+			expiresAt: z.number().optional(),
+			scopes: z.string().optional(),
+			lastAuthenticatedAt: z.number().optional(),
+			name: z.string().min(1),
+			giteaUsername: z.string().optional(),
+			organizationName: z.string().optional(),
+		}),
+		annotations: {
+			title: "Gitea Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "gitea-one",
+		description:
+			"Get a Gitea provider by ID. Requires: giteaId. [GET /gitea.one]",
+		tag: "gitea",
+		method: "GET",
+		path: "/gitea.one",
+		schema: z.object({ giteaId: z.string().min(1) }),
+		annotations: {
+			title: "Gitea One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "gitea-giteaProviders",
+		description:
+			"Gitea providers (Gitea provider). [GET /gitea.giteaProviders]",
+		tag: "gitea",
+		method: "GET",
+		path: "/gitea.giteaProviders",
+		schema: z.object({}),
+		annotations: {
+			title: "Gitea GiteaProviders",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "gitea-getGiteaRepositories",
+		description:
+			"Get Gitea repositories (Gitea provider). Requires: giteaId. [GET /gitea.getGiteaRepositories]",
+		tag: "gitea",
+		method: "GET",
+		path: "/gitea.getGiteaRepositories",
+		schema: z.object({ giteaId: z.string().min(1) }),
+		annotations: {
+			title: "Gitea GetGiteaRepositories",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "gitea-getGiteaBranches",
+		description:
+			"Get Gitea branches (Gitea provider). Requires: owner, repositoryName. [GET /gitea.getGiteaBranches]",
+		tag: "gitea",
+		method: "GET",
+		path: "/gitea.getGiteaBranches",
+		schema: z.object({
+			owner: z.string().min(1),
+			repositoryName: z.string().min(1),
+			giteaId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Gitea GetGiteaBranches",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "gitea-testConnection",
+		description:
+			"Test the connection to a Gitea provider. [POST /gitea.testConnection]",
+		tag: "gitea",
+		method: "POST",
+		path: "/gitea.testConnection",
+		schema: z.object({
+			giteaId: z.string().optional(),
+			organizationName: z.string().optional(),
+		}),
+		annotations: {
+			title: "Gitea TestConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "gitea-update",
+		description:
+			"Update a Gitea provider. Requires: giteaId, giteaUrl, gitProviderId, name. [POST /gitea.update]",
+		tag: "gitea",
+		method: "POST",
+		path: "/gitea.update",
+		schema: z.object({
+			giteaId: z.string().min(1),
+			giteaUrl: z.string().min(1),
+			giteaInternalUrl: z.union([z.string(), z.null()]).optional(),
+			redirectUri: z.string().optional(),
+			clientId: z.string().optional(),
+			clientSecret: z.string().optional(),
+			gitProviderId: z.string(),
+			accessToken: z.string().optional(),
+			refreshToken: z.string().optional(),
+			expiresAt: z.number().optional(),
+			scopes: z.string().optional(),
+			lastAuthenticatedAt: z.number().optional(),
+			name: z.string().min(1),
+			giteaUsername: z.string().optional(),
+			organizationName: z.string().optional(),
+		}),
+		annotations: {
+			title: "Gitea Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "gitea-getGiteaUrl",
+		description:
+			"Get Gitea URL (Gitea provider). Requires: giteaId. [GET /gitea.getGiteaUrl]",
+		tag: "gitea",
+		method: "GET",
+		path: "/gitea.getGiteaUrl",
+		schema: z.object({ giteaId: z.string().min(1) }),
+		annotations: {
+			title: "Gitea GetGiteaUrl",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "gitProvider-getAll",
+		description: "Get all (Git provider). [GET /gitProvider.getAll]",
+		tag: "gitProvider",
+		method: "GET",
+		path: "/gitProvider.getAll",
+		schema: z.object({}),
+		annotations: {
+			title: "GitProvider GetAll",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "gitProvider-toggleShare",
+		description:
+			"Toggle share (Git provider). Requires: gitProviderId, sharedWithOrganization. [POST /gitProvider.toggleShare]",
+		tag: "gitProvider",
+		method: "POST",
+		path: "/gitProvider.toggleShare",
+		schema: z.object({
+			gitProviderId: z.string().min(1),
+			sharedWithOrganization: z.boolean(),
+		}),
+		annotations: {
+			title: "GitProvider ToggleShare",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "gitProvider-allForPermissions",
+		description:
+			"All for permissions (Git provider). [GET /gitProvider.allForPermissions]",
+		tag: "gitProvider",
+		method: "GET",
+		path: "/gitProvider.allForPermissions",
+		schema: z.object({}),
+		annotations: {
+			title: "GitProvider AllForPermissions",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "gitProvider-remove",
+		description:
+			"Delete a Git provider. Requires: gitProviderId. [POST /gitProvider.remove]",
+		tag: "gitProvider",
+		method: "POST",
+		path: "/gitProvider.remove",
+		schema: z.object({ gitProviderId: z.string().min(1) }),
+		annotations: {
+			title: "GitProvider Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "github-one",
+		description:
+			"Get a GitHub provider by ID. Requires: githubId. [GET /github.one]",
+		tag: "github",
+		method: "GET",
+		path: "/github.one",
+		schema: z.object({ githubId: z.string().min(1) }),
+		annotations: {
+			title: "Github One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "github-getGithubRepositories",
+		description:
+			"Get GitHub repositories (GitHub provider). Requires: githubId. [GET /github.getGithubRepositories]",
+		tag: "github",
+		method: "GET",
+		path: "/github.getGithubRepositories",
+		schema: z.object({ githubId: z.string().min(1) }),
+		annotations: {
+			title: "Github GetGithubRepositories",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "github-getGithubBranches",
+		description:
+			"Get GitHub branches (GitHub provider). Requires: repo, owner. [GET /github.getGithubBranches]",
+		tag: "github",
+		method: "GET",
+		path: "/github.getGithubBranches",
+		schema: z.object({
+			repo: z.string().min(1),
+			owner: z.string().min(1),
+			githubId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Github GetGithubBranches",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "github-githubProviders",
+		description:
+			"GitHub providers (GitHub provider). [GET /github.githubProviders]",
+		tag: "github",
+		method: "GET",
+		path: "/github.githubProviders",
+		schema: z.object({}),
+		annotations: {
+			title: "Github GithubProviders",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "github-testConnection",
+		description:
+			"Test the connection to a GitHub provider. Requires: githubId. [POST /github.testConnection]",
+		tag: "github",
+		method: "POST",
+		path: "/github.testConnection",
+		schema: z.object({ githubId: z.string().min(1) }),
+		annotations: {
+			title: "Github TestConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "github-update",
+		description:
+			"Update a GitHub provider. Requires: githubId, name, gitProviderId, githubAppName. [POST /github.update]",
+		tag: "github",
+		method: "POST",
+		path: "/github.update",
+		schema: z.object({
+			githubId: z.string().min(1),
+			name: z.string().min(1),
+			gitProviderId: z.string().min(1),
+			githubAppName: z.string().min(1),
+		}),
+		annotations: {
+			title: "Github Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "gitlab-create",
+		description:
+			"Create a GitLab provider. Requires: authId, name, gitlabUrl. [POST /gitlab.create]",
+		tag: "gitlab",
+		method: "POST",
+		path: "/gitlab.create",
+		schema: z.object({
+			applicationId: z.string().optional(),
+			secret: z.string().optional(),
+			groupName: z.string().optional(),
+			gitProviderId: z.string().optional(),
+			redirectUri: z.string().optional(),
+			authId: z.string().min(1),
+			name: z.string().min(1),
+			gitlabUrl: z.string().min(1),
+			gitlabInternalUrl: z.union([z.string(), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Gitlab Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "gitlab-one",
+		description:
+			"Get a GitLab provider by ID. Requires: gitlabId. [GET /gitlab.one]",
+		tag: "gitlab",
+		method: "GET",
+		path: "/gitlab.one",
+		schema: z.object({ gitlabId: z.string().min(1) }),
+		annotations: {
+			title: "Gitlab One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "gitlab-gitlabProviders",
+		description:
+			"GitLab providers (GitLab provider). [GET /gitlab.gitlabProviders]",
+		tag: "gitlab",
+		method: "GET",
+		path: "/gitlab.gitlabProviders",
+		schema: z.object({}),
+		annotations: {
+			title: "Gitlab GitlabProviders",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "gitlab-getGitlabRepositories",
+		description:
+			"Get GitLab repositories (GitLab provider). Requires: gitlabId. [GET /gitlab.getGitlabRepositories]",
+		tag: "gitlab",
+		method: "GET",
+		path: "/gitlab.getGitlabRepositories",
+		schema: z.object({ gitlabId: z.string().min(1) }),
+		annotations: {
+			title: "Gitlab GetGitlabRepositories",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "gitlab-getGitlabBranches",
+		description:
+			"Get GitLab branches (GitLab provider). Requires: owner, repo. [GET /gitlab.getGitlabBranches]",
+		tag: "gitlab",
+		method: "GET",
+		path: "/gitlab.getGitlabBranches",
+		schema: z.object({
+			id: z.number().optional(),
+			owner: z.string(),
+			repo: z.string(),
+			gitlabId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Gitlab GetGitlabBranches",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "gitlab-testConnection",
+		description:
+			"Test the connection to a GitLab provider. Requires: gitlabId. [POST /gitlab.testConnection]",
+		tag: "gitlab",
+		method: "POST",
+		path: "/gitlab.testConnection",
+		schema: z.object({
+			gitlabId: z.string().min(1),
+			groupName: z.string().optional(),
+		}),
+		annotations: {
+			title: "Gitlab TestConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "gitlab-update",
+		description:
+			"Update a GitLab provider. Requires: name, gitlabId, gitlabUrl, gitProviderId. [POST /gitlab.update]",
+		tag: "gitlab",
+		method: "POST",
+		path: "/gitlab.update",
+		schema: z.object({
+			applicationId: z.string().optional(),
+			secret: z.string().optional(),
+			groupName: z.string().optional(),
+			redirectUri: z.string().optional(),
+			name: z.string().min(1),
+			gitlabId: z.string().min(1),
+			gitlabUrl: z.string().min(1),
+			gitProviderId: z.string().min(1),
+			gitlabInternalUrl: z.union([z.string(), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Gitlab Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "libsql-create",
+		description:
+			"Create a libSQL database. Requires: name, appName, dockerImage, environmentId, description, databaseUser, databasePassword, sqldNode, sqldPrimaryUrl, enableNamespaces, serverId. [POST /libsql.create]",
+		tag: "libsql",
+		method: "POST",
+		path: "/libsql.create",
+		schema: z.object({
+			name: z.string().min(1),
+			appName: z.string().min(1),
+			dockerImage: z
+				.string()
+				.default("ghcr.io/tursodatabase/libsql-server:v0.24.32"),
+			environmentId: z.string(),
+			description: z.union([z.string(), z.null()]),
+			databaseUser: z.string().min(1),
+			databasePassword: z.string(),
+			sqldNode: z.enum(["primary", "replica"]),
+			sqldPrimaryUrl: z.union([z.union([z.string(), z.null()]), z.null()]),
+			enableNamespaces: z.boolean().default(false),
+			serverId: z.union([z.string(), z.null()]),
+		}),
+		annotations: {
+			title: "Libsql Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "libsql-one",
+		description:
+			"Get a libSQL database by ID. Requires: libsqlId. [GET /libsql.one]",
+		tag: "libsql",
+		method: "GET",
+		path: "/libsql.one",
+		schema: z.object({ libsqlId: z.string().min(1) }),
+		annotations: {
+			title: "Libsql One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "libsql-start",
+		description:
+			"Start a libSQL database. Requires: libsqlId. [POST /libsql.start]",
+		tag: "libsql",
+		method: "POST",
+		path: "/libsql.start",
+		schema: z.object({ libsqlId: z.string().min(1) }),
+		annotations: {
+			title: "Libsql Start",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "libsql-stop",
+		description:
+			"Stop a libSQL database. Requires: libsqlId. [POST /libsql.stop]",
+		tag: "libsql",
+		method: "POST",
+		path: "/libsql.stop",
+		schema: z.object({ libsqlId: z.string().min(1) }),
+		annotations: {
+			title: "Libsql Stop",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "libsql-saveExternalPorts",
+		description:
+			"Save external ports (libSQL database). Requires: libsqlId. [POST /libsql.saveExternalPorts]",
+		tag: "libsql",
+		method: "POST",
+		path: "/libsql.saveExternalPorts",
+		schema: z.object({
+			libsqlId: z.string(),
+			externalPort: z.union([z.number(), z.null()]).optional(),
+			externalGRPCPort: z.union([z.number(), z.null()]).optional(),
+			externalAdminPort: z.union([z.number(), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Libsql SaveExternalPorts",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "libsql-deploy",
+		description:
+			"Deploy a libSQL database. Requires: libsqlId. [POST /libsql.deploy]",
+		tag: "libsql",
+		method: "POST",
+		path: "/libsql.deploy",
+		schema: z.object({ libsqlId: z.string() }),
+		annotations: {
+			title: "Libsql Deploy",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "libsql-changeStatus",
+		description:
+			"Set the status of a libSQL database. Requires: libsqlId, applicationStatus. [POST /libsql.changeStatus]",
+		tag: "libsql",
+		method: "POST",
+		path: "/libsql.changeStatus",
+		schema: z.object({
+			libsqlId: z.string(),
+			applicationStatus: z.enum(["idle", "running", "done", "error"]),
+		}),
+		annotations: {
+			title: "Libsql ChangeStatus",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "libsql-remove",
+		description:
+			"Delete a libSQL database. Requires: libsqlId. [POST /libsql.remove]",
+		tag: "libsql",
+		method: "POST",
+		path: "/libsql.remove",
+		schema: z.object({ libsqlId: z.string().min(1) }),
+		annotations: {
+			title: "Libsql Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "libsql-saveEnvironment",
+		description:
+			"Replace the environment variables of a libSQL database. Overwrites the whole block, so send the complete set of variables. Requires: libsqlId, env. [POST /libsql.saveEnvironment]",
+		tag: "libsql",
+		method: "POST",
+		path: "/libsql.saveEnvironment",
+		schema: z.object({
+			libsqlId: z.string(),
+			env: z.union([z.string(), z.null()]),
+		}),
+		annotations: {
+			title: "Libsql SaveEnvironment",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "libsql-reload",
+		description:
+			"Reload a libSQL database. Requires: libsqlId, appName. [POST /libsql.reload]",
+		tag: "libsql",
+		method: "POST",
+		path: "/libsql.reload",
+		schema: z.object({ libsqlId: z.string(), appName: z.string().min(1) }),
+		annotations: {
+			title: "Libsql Reload",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "libsql-update",
+		description:
+			"Update a libSQL database. Requires: libsqlId. [POST /libsql.update]",
+		tag: "libsql",
+		method: "POST",
+		path: "/libsql.update",
+		schema: z.object({
+			libsqlId: z.string().min(1),
+			name: z.string().min(1).optional(),
+			appName: z.string().min(1).optional(),
+			description: z.union([z.string(), z.null()]).optional(),
+			databaseUser: z.string().min(1).optional(),
+			databasePassword: z.string().optional(),
+			sqldNode: z.enum(["primary", "replica"]).optional(),
+			sqldPrimaryUrl: z
+				.union([z.union([z.string(), z.null()]), z.null()])
+				.optional(),
+			enableNamespaces: z.boolean().default(false),
+			dockerImage: z
+				.string()
+				.default("ghcr.io/tursodatabase/libsql-server:v0.24.32"),
+			command: z.union([z.string(), z.null()]).optional(),
+			env: z.union([z.string(), z.null()]).optional(),
+			memoryReservation: z.union([z.string(), z.null()]).optional(),
+			memoryLimit: z.union([z.string(), z.null()]).optional(),
+			cpuReservation: z.union([z.string(), z.null()]).optional(),
+			cpuLimit: z.union([z.string(), z.null()]).optional(),
+			externalPort: z.union([z.number(), z.null()]).optional(),
+			externalGRPCPort: z.union([z.number(), z.null()]).optional(),
+			externalAdminPort: z.union([z.number(), z.null()]).optional(),
+			applicationStatus: z
+				.enum(["idle", "running", "done", "error"])
+				.optional(),
+			healthCheckSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Test: z.array(z.string()).optional(),
+							Interval: z.number().optional(),
+							Timeout: z.number().optional(),
+							StartPeriod: z.number().optional(),
+							Retries: z.number().optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			restartPolicySwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Condition: z.string().optional(),
+							Delay: z.number().optional(),
+							MaxAttempts: z.number().optional(),
+							Window: z.number().optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			placementSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Constraints: z.array(z.string()).optional(),
+							Preferences: z
+								.array(
+									z.strictObject({
+										Spread: z.object({ SpreadDescriptor: z.string() }),
+									}),
+								)
+								.optional(),
+							MaxReplicas: z.number().optional(),
+							Platforms: z
+								.array(
+									z.strictObject({ Architecture: z.string(), OS: z.string() }),
+								)
+								.optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			updateConfigSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Parallelism: z.number(),
+							Delay: z.number().optional(),
+							FailureAction: z.string().optional(),
+							Monitor: z.number().optional(),
+							MaxFailureRatio: z.number().optional(),
+							Order: z.string(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			rollbackConfigSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Parallelism: z.number(),
+							Delay: z.number().optional(),
+							FailureAction: z.string().optional(),
+							Monitor: z.number().optional(),
+							MaxFailureRatio: z.number().optional(),
+							Order: z.string(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			modeSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Replicated: z
+								.strictObject({ Replicas: z.number().optional() })
+								.optional(),
+							Global: z.object({}).optional(),
+							ReplicatedJob: z
+								.strictObject({
+									MaxConcurrent: z.number().optional(),
+									TotalCompletions: z.number().optional(),
+								})
+								.optional(),
+							GlobalJob: z.object({}).optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			labelsSwarm: z
+				.union([
+					z.union([z.record(z.string(), z.string()), z.null()]),
+					z.null(),
+				])
+				.optional(),
+			networkSwarm: z
+				.union([
+					z.union([
+						z.array(
+							z.strictObject({
+								Target: z.string().optional(),
+								Aliases: z.array(z.string()).optional(),
+								DriverOpts: z.record(z.string(), z.string()).optional(),
+							}),
+						),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			stopGracePeriodSwarm: z
+				.union([z.union([z.number(), z.null()]), z.null()])
+				.optional(),
+			endpointSpecSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Mode: z.string().optional(),
+							Ports: z
+								.array(
+									z.strictObject({
+										Protocol: z.string().optional(),
+										TargetPort: z.number().optional(),
+										PublishedPort: z.number().optional(),
+										PublishMode: z.string().optional(),
+									}),
+								)
+								.optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			replicas: z.number().optional(),
+			networkIds: z.union([z.array(z.string()), z.null()]).optional(),
+			detachDokployNetwork: z.boolean().optional(),
+			createdAt: z.string().optional(),
+			environmentId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Libsql Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "libsql-move",
+		description:
+			"Move a libSQL database to another environment. Requires: libsqlId, targetEnvironmentId. [POST /libsql.move]",
+		tag: "libsql",
+		method: "POST",
+		path: "/libsql.move",
+		schema: z.object({ libsqlId: z.string(), targetEnvironmentId: z.string() }),
+		annotations: {
+			title: "Libsql Move",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "libsql-rebuild",
+		description:
+			"Rebuild a libSQL database. Requires: libsqlId. [POST /libsql.rebuild]",
+		tag: "libsql",
+		method: "POST",
+		path: "/libsql.rebuild",
+		schema: z.object({ libsqlId: z.string() }),
+		annotations: {
+			title: "Libsql Rebuild",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "libsql-readLogs",
+		description:
+			"Read the logs of a libSQL database. Requires: libsqlId. [GET /libsql.readLogs]",
+		tag: "libsql",
+		method: "GET",
+		path: "/libsql.readLogs",
+		schema: z.object({
+			libsqlId: z.string().min(1),
+			tail: z.int().gte(1).lte(10000).default(100),
+			since: z.string().regex(new RegExp("^(all|\\d+[smhd])$")).default("all"),
+			search: z.string().optional(),
+		}),
+		annotations: {
+			title: "Libsql ReadLogs",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mariadb-create",
+		description:
+			"Create a MariaDB database. Requires: name, environmentId, databaseName, databaseUser, databasePassword. [POST /mariadb.create]",
+		tag: "mariadb",
+		method: "POST",
+		path: "/mariadb.create",
+		schema: z.object({
+			name: z.string().min(1),
+			appName: z.string().min(1).max(63).optional(),
+			dockerImage: z.string().default("mariadb:6"),
+			databaseRootPassword: z.string().optional(),
+			environmentId: z.string(),
+			description: z.union([z.string(), z.null()]).optional(),
+			databaseName: z.string().min(1),
+			databaseUser: z.string().min(1),
+			databasePassword: z.string(),
+			serverId: z.union([z.string(), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Mariadb Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mariadb-one",
+		description:
+			"Get a MariaDB database by ID. Requires: mariadbId. [GET /mariadb.one]",
+		tag: "mariadb",
+		method: "GET",
+		path: "/mariadb.one",
+		schema: z.object({ mariadbId: z.string().min(1) }),
+		annotations: {
+			title: "Mariadb One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mariadb-start",
+		description:
+			"Start a MariaDB database. Requires: mariadbId. [POST /mariadb.start]",
+		tag: "mariadb",
+		method: "POST",
+		path: "/mariadb.start",
+		schema: z.object({ mariadbId: z.string().min(1) }),
+		annotations: {
+			title: "Mariadb Start",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mariadb-stop",
+		description:
+			"Stop a MariaDB database. Requires: mariadbId. [POST /mariadb.stop]",
+		tag: "mariadb",
+		method: "POST",
+		path: "/mariadb.stop",
+		schema: z.object({ mariadbId: z.string().min(1) }),
+		annotations: {
+			title: "Mariadb Stop",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mariadb-saveExternalPort",
+		description:
+			"Set the external port of a MariaDB database. Requires: mariadbId, externalPort. [POST /mariadb.saveExternalPort]",
+		tag: "mariadb",
+		method: "POST",
+		path: "/mariadb.saveExternalPort",
+		schema: z.object({
+			mariadbId: z.string(),
+			externalPort: z.union([z.number(), z.null()]),
+		}),
+		annotations: {
+			title: "Mariadb SaveExternalPort",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mariadb-deploy",
+		description:
+			"Deploy a MariaDB database. Requires: mariadbId. [POST /mariadb.deploy]",
+		tag: "mariadb",
+		method: "POST",
+		path: "/mariadb.deploy",
+		schema: z.object({ mariadbId: z.string() }),
+		annotations: {
+			title: "Mariadb Deploy",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mariadb-changeStatus",
+		description:
+			"Set the status of a MariaDB database. Requires: mariadbId, applicationStatus. [POST /mariadb.changeStatus]",
+		tag: "mariadb",
+		method: "POST",
+		path: "/mariadb.changeStatus",
+		schema: z.object({
+			mariadbId: z.string(),
+			applicationStatus: z.enum(["idle", "running", "done", "error"]),
+		}),
+		annotations: {
+			title: "Mariadb ChangeStatus",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mariadb-remove",
+		description:
+			"Delete a MariaDB database. Requires: mariadbId. [POST /mariadb.remove]",
+		tag: "mariadb",
+		method: "POST",
+		path: "/mariadb.remove",
+		schema: z.object({ mariadbId: z.string().min(1) }),
+		annotations: {
+			title: "Mariadb Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mariadb-saveEnvironment",
+		description:
+			"Replace the environment variables of a MariaDB database. Overwrites the whole block, so send the complete set of variables. Requires: mariadbId, env. [POST /mariadb.saveEnvironment]",
+		tag: "mariadb",
+		method: "POST",
+		path: "/mariadb.saveEnvironment",
+		schema: z.object({
+			mariadbId: z.string(),
+			env: z.union([z.string(), z.null()]),
+		}),
+		annotations: {
+			title: "Mariadb SaveEnvironment",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mariadb-reload",
+		description:
+			"Reload a MariaDB database. Requires: mariadbId, appName. [POST /mariadb.reload]",
+		tag: "mariadb",
+		method: "POST",
+		path: "/mariadb.reload",
+		schema: z.object({
+			mariadbId: z.string(),
+			appName: z.string().min(1).max(63),
+		}),
+		annotations: {
+			title: "Mariadb Reload",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mariadb-update",
+		description:
+			"Update a MariaDB database. Requires: mariadbId. [POST /mariadb.update]",
+		tag: "mariadb",
+		method: "POST",
+		path: "/mariadb.update",
+		schema: z.object({
+			mariadbId: z.string().min(1),
+			name: z.string().min(1).optional(),
+			appName: z.string().min(1).max(63).optional(),
+			description: z.union([z.string(), z.null()]).optional(),
+			databaseName: z.string().min(1).optional(),
+			databaseUser: z.string().min(1).optional(),
+			databasePassword: z.string().optional(),
+			databaseRootPassword: z.string().optional(),
+			dockerImage: z.string().optional(),
+			command: z.union([z.string(), z.null()]).optional(),
+			args: z.union([z.array(z.string()), z.null()]).optional(),
+			env: z.union([z.string(), z.null()]).optional(),
+			memoryReservation: z.union([z.string(), z.null()]).optional(),
+			memoryLimit: z.union([z.string(), z.null()]).optional(),
+			cpuReservation: z.union([z.string(), z.null()]).optional(),
+			cpuLimit: z.union([z.string(), z.null()]).optional(),
+			externalPort: z.union([z.number(), z.null()]).optional(),
+			applicationStatus: z
+				.enum(["idle", "running", "done", "error"])
+				.optional(),
+			healthCheckSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Test: z.array(z.string()).optional(),
+							Interval: z.number().optional(),
+							Timeout: z.number().optional(),
+							StartPeriod: z.number().optional(),
+							Retries: z.number().optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			restartPolicySwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Condition: z.string().optional(),
+							Delay: z.number().optional(),
+							MaxAttempts: z.number().optional(),
+							Window: z.number().optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			placementSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Constraints: z.array(z.string()).optional(),
+							Preferences: z
+								.array(
+									z.strictObject({
+										Spread: z.object({ SpreadDescriptor: z.string() }),
+									}),
+								)
+								.optional(),
+							MaxReplicas: z.number().optional(),
+							Platforms: z
+								.array(
+									z.strictObject({ Architecture: z.string(), OS: z.string() }),
+								)
+								.optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			updateConfigSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Parallelism: z.number(),
+							Delay: z.number().optional(),
+							FailureAction: z.string().optional(),
+							Monitor: z.number().optional(),
+							MaxFailureRatio: z.number().optional(),
+							Order: z.string(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			rollbackConfigSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Parallelism: z.number(),
+							Delay: z.number().optional(),
+							FailureAction: z.string().optional(),
+							Monitor: z.number().optional(),
+							MaxFailureRatio: z.number().optional(),
+							Order: z.string(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			modeSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Replicated: z
+								.strictObject({ Replicas: z.number().optional() })
+								.optional(),
+							Global: z.object({}).optional(),
+							ReplicatedJob: z
+								.strictObject({
+									MaxConcurrent: z.number().optional(),
+									TotalCompletions: z.number().optional(),
+								})
+								.optional(),
+							GlobalJob: z.object({}).optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			labelsSwarm: z
+				.union([
+					z.union([z.record(z.string(), z.string()), z.null()]),
+					z.null(),
+				])
+				.optional(),
+			networkSwarm: z
+				.union([
+					z.union([
+						z.array(
+							z.strictObject({
+								Target: z.string().optional(),
+								Aliases: z.array(z.string()).optional(),
+								DriverOpts: z.record(z.string(), z.string()).optional(),
+							}),
+						),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			stopGracePeriodSwarm: z
+				.union([z.union([z.number(), z.null()]), z.null()])
+				.optional(),
+			endpointSpecSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Mode: z.string().optional(),
+							Ports: z
+								.array(
+									z.strictObject({
+										Protocol: z.string().optional(),
+										TargetPort: z.number().optional(),
+										PublishedPort: z.number().optional(),
+										PublishMode: z.string().optional(),
+									}),
+								)
+								.optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			ulimitsSwarm: z
+				.union([
+					z.union([
+						z.array(
+							z.strictObject({
+								Name: z.string().min(1),
+								Soft: z.int().gte(-1).lte(9007199254740991),
+								Hard: z.int().gte(-1).lte(9007199254740991),
+							}),
+						),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			replicas: z.number().optional(),
+			createdAt: z.string().optional(),
+			environmentId: z.string().optional(),
+			networkIds: z.union([z.array(z.string()), z.null()]).optional(),
+			detachDokployNetwork: z.boolean().optional(),
+		}),
+		annotations: {
+			title: "Mariadb Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mariadb-changePassword",
+		description:
+			"Change the password of a MariaDB database. Requires: mariadbId, password. [POST /mariadb.changePassword]",
+		tag: "mariadb",
+		method: "POST",
+		path: "/mariadb.changePassword",
+		schema: z.object({
+			mariadbId: z.string().min(1),
+			password: z.string().min(1),
+			type: z.enum(["user", "root"]).default("user"),
+		}),
+		annotations: {
+			title: "Mariadb ChangePassword",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mariadb-move",
+		description:
+			"Move a MariaDB database to another environment. Requires: mariadbId, targetEnvironmentId. [POST /mariadb.move]",
+		tag: "mariadb",
+		method: "POST",
+		path: "/mariadb.move",
+		schema: z.object({
+			mariadbId: z.string(),
+			targetEnvironmentId: z.string(),
+		}),
+		annotations: {
+			title: "Mariadb Move",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mariadb-rebuild",
+		description:
+			"Rebuild a MariaDB database. Requires: mariadbId. [POST /mariadb.rebuild]",
+		tag: "mariadb",
+		method: "POST",
+		path: "/mariadb.rebuild",
+		schema: z.object({ mariadbId: z.string() }),
+		annotations: {
+			title: "Mariadb Rebuild",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mariadb-search",
+		description: "Search MariaDB databases. [GET /mariadb.search]",
+		tag: "mariadb",
+		method: "GET",
+		path: "/mariadb.search",
+		schema: z.object({
+			q: z.string().optional(),
+			name: z.string().optional(),
+			appName: z.string().optional(),
+			description: z.string().optional(),
+			projectId: z.string().optional(),
+			environmentId: z.string().optional(),
+			limit: z.number().gte(1).lte(100).default(20),
+			offset: z.number().gte(0).default(0),
+		}),
+		annotations: {
+			title: "Mariadb Search",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mariadb-readLogs",
+		description:
+			"Read the logs of a MariaDB database. Requires: mariadbId. [GET /mariadb.readLogs]",
+		tag: "mariadb",
+		method: "GET",
+		path: "/mariadb.readLogs",
+		schema: z.object({
+			mariadbId: z.string().min(1),
+			tail: z.int().gte(1).lte(10000).default(100),
+			since: z.string().regex(new RegExp("^(all|\\d+[smhd])$")).default("all"),
+			search: z.string().optional(),
+		}),
+		annotations: {
+			title: "Mariadb ReadLogs",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mongo-create",
+		description:
+			"Create a MongoDB database. Requires: name, environmentId, databaseUser, databasePassword. [POST /mongo.create]",
+		tag: "mongo",
+		method: "POST",
+		path: "/mongo.create",
+		schema: z.object({
+			name: z.string().min(1),
+			appName: z.string().min(1).max(63).optional(),
+			dockerImage: z.string().default("mongo:15"),
+			environmentId: z.string(),
+			description: z.union([z.string(), z.null()]).optional(),
+			databaseUser: z.string().min(1),
+			databasePassword: z.string(),
+			serverId: z.union([z.string(), z.null()]).optional(),
+			replicaSets: z.union([z.boolean().default(false), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Mongo Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mongo-one",
+		description:
+			"Get a MongoDB database by ID. Requires: mongoId. [GET /mongo.one]",
+		tag: "mongo",
+		method: "GET",
+		path: "/mongo.one",
+		schema: z.object({ mongoId: z.string().min(1) }),
+		annotations: {
+			title: "Mongo One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mongo-start",
+		description:
+			"Start a MongoDB database. Requires: mongoId. [POST /mongo.start]",
+		tag: "mongo",
+		method: "POST",
+		path: "/mongo.start",
+		schema: z.object({ mongoId: z.string().min(1) }),
+		annotations: {
+			title: "Mongo Start",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mongo-stop",
+		description:
+			"Stop a MongoDB database. Requires: mongoId. [POST /mongo.stop]",
+		tag: "mongo",
+		method: "POST",
+		path: "/mongo.stop",
+		schema: z.object({ mongoId: z.string().min(1) }),
+		annotations: {
+			title: "Mongo Stop",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mongo-saveExternalPort",
+		description:
+			"Set the external port of a MongoDB database. Requires: mongoId, externalPort. [POST /mongo.saveExternalPort]",
+		tag: "mongo",
+		method: "POST",
+		path: "/mongo.saveExternalPort",
+		schema: z.object({
+			mongoId: z.string(),
+			externalPort: z.union([z.number(), z.null()]),
+		}),
+		annotations: {
+			title: "Mongo SaveExternalPort",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mongo-deploy",
+		description:
+			"Deploy a MongoDB database. Requires: mongoId. [POST /mongo.deploy]",
+		tag: "mongo",
+		method: "POST",
+		path: "/mongo.deploy",
+		schema: z.object({ mongoId: z.string() }),
+		annotations: {
+			title: "Mongo Deploy",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mongo-changeStatus",
+		description:
+			"Set the status of a MongoDB database. Requires: mongoId, applicationStatus. [POST /mongo.changeStatus]",
+		tag: "mongo",
+		method: "POST",
+		path: "/mongo.changeStatus",
+		schema: z.object({
+			mongoId: z.string(),
+			applicationStatus: z.enum(["idle", "running", "done", "error"]),
+		}),
+		annotations: {
+			title: "Mongo ChangeStatus",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mongo-reload",
+		description:
+			"Reload a MongoDB database. Requires: mongoId, appName. [POST /mongo.reload]",
+		tag: "mongo",
+		method: "POST",
+		path: "/mongo.reload",
+		schema: z.object({
+			mongoId: z.string(),
+			appName: z.string().min(1).max(63),
+		}),
+		annotations: {
+			title: "Mongo Reload",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mongo-remove",
+		description:
+			"Delete a MongoDB database. Requires: mongoId. [POST /mongo.remove]",
+		tag: "mongo",
+		method: "POST",
+		path: "/mongo.remove",
+		schema: z.object({ mongoId: z.string().min(1) }),
+		annotations: {
+			title: "Mongo Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mongo-saveEnvironment",
+		description:
+			"Replace the environment variables of a MongoDB database. Overwrites the whole block, so send the complete set of variables. Requires: mongoId, env. [POST /mongo.saveEnvironment]",
+		tag: "mongo",
+		method: "POST",
+		path: "/mongo.saveEnvironment",
+		schema: z.object({
+			mongoId: z.string(),
+			env: z.union([z.string(), z.null()]),
+		}),
+		annotations: {
+			title: "Mongo SaveEnvironment",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mongo-update",
+		description:
+			"Update a MongoDB database. Requires: mongoId. [POST /mongo.update]",
+		tag: "mongo",
+		method: "POST",
+		path: "/mongo.update",
+		schema: z.object({
+			mongoId: z.string().min(1),
+			name: z.string().min(1).optional(),
+			appName: z.string().min(1).max(63).optional(),
+			description: z.union([z.string(), z.null()]).optional(),
+			databaseUser: z.string().min(1).optional(),
+			databasePassword: z.string().optional(),
+			dockerImage: z.string().optional(),
+			command: z.union([z.string(), z.null()]).optional(),
+			args: z.union([z.array(z.string()), z.null()]).optional(),
+			env: z.union([z.string(), z.null()]).optional(),
+			memoryReservation: z.union([z.string(), z.null()]).optional(),
+			memoryLimit: z.union([z.string(), z.null()]).optional(),
+			cpuReservation: z.union([z.string(), z.null()]).optional(),
+			cpuLimit: z.union([z.string(), z.null()]).optional(),
+			externalPort: z.union([z.number(), z.null()]).optional(),
+			applicationStatus: z
+				.enum(["idle", "running", "done", "error"])
+				.optional(),
+			healthCheckSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Test: z.array(z.string()).optional(),
+							Interval: z.number().optional(),
+							Timeout: z.number().optional(),
+							StartPeriod: z.number().optional(),
+							Retries: z.number().optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			restartPolicySwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Condition: z.string().optional(),
+							Delay: z.number().optional(),
+							MaxAttempts: z.number().optional(),
+							Window: z.number().optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			placementSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Constraints: z.array(z.string()).optional(),
+							Preferences: z
+								.array(
+									z.strictObject({
+										Spread: z.object({ SpreadDescriptor: z.string() }),
+									}),
+								)
+								.optional(),
+							MaxReplicas: z.number().optional(),
+							Platforms: z
+								.array(
+									z.strictObject({ Architecture: z.string(), OS: z.string() }),
+								)
+								.optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			updateConfigSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Parallelism: z.number(),
+							Delay: z.number().optional(),
+							FailureAction: z.string().optional(),
+							Monitor: z.number().optional(),
+							MaxFailureRatio: z.number().optional(),
+							Order: z.string(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			rollbackConfigSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Parallelism: z.number(),
+							Delay: z.number().optional(),
+							FailureAction: z.string().optional(),
+							Monitor: z.number().optional(),
+							MaxFailureRatio: z.number().optional(),
+							Order: z.string(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			modeSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Replicated: z
+								.strictObject({ Replicas: z.number().optional() })
+								.optional(),
+							Global: z.object({}).optional(),
+							ReplicatedJob: z
+								.strictObject({
+									MaxConcurrent: z.number().optional(),
+									TotalCompletions: z.number().optional(),
+								})
+								.optional(),
+							GlobalJob: z.object({}).optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			labelsSwarm: z
+				.union([
+					z.union([z.record(z.string(), z.string()), z.null()]),
+					z.null(),
+				])
+				.optional(),
+			networkSwarm: z
+				.union([
+					z.union([
+						z.array(
+							z.strictObject({
+								Target: z.string().optional(),
+								Aliases: z.array(z.string()).optional(),
+								DriverOpts: z.record(z.string(), z.string()).optional(),
+							}),
+						),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			stopGracePeriodSwarm: z
+				.union([z.union([z.number(), z.null()]), z.null()])
+				.optional(),
+			endpointSpecSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Mode: z.string().optional(),
+							Ports: z
+								.array(
+									z.strictObject({
+										Protocol: z.string().optional(),
+										TargetPort: z.number().optional(),
+										PublishedPort: z.number().optional(),
+										PublishMode: z.string().optional(),
+									}),
+								)
+								.optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			ulimitsSwarm: z
+				.union([
+					z.union([
+						z.array(
+							z.strictObject({
+								Name: z.string().min(1),
+								Soft: z.int().gte(-1).lte(9007199254740991),
+								Hard: z.int().gte(-1).lte(9007199254740991),
+							}),
+						),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			replicas: z.number().optional(),
+			createdAt: z.string().optional(),
+			environmentId: z.string().optional(),
+			replicaSets: z.boolean().optional(),
+			networkIds: z.union([z.array(z.string()), z.null()]).optional(),
+			detachDokployNetwork: z.boolean().optional(),
+		}),
+		annotations: {
+			title: "Mongo Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mongo-changePassword",
+		description:
+			"Change the password of a MongoDB database. Requires: mongoId, password. [POST /mongo.changePassword]",
+		tag: "mongo",
+		method: "POST",
+		path: "/mongo.changePassword",
+		schema: z.object({
+			mongoId: z.string().min(1),
+			password: z.string().min(1),
+		}),
+		annotations: {
+			title: "Mongo ChangePassword",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mongo-move",
+		description:
+			"Move a MongoDB database to another environment. Requires: mongoId, targetEnvironmentId. [POST /mongo.move]",
+		tag: "mongo",
+		method: "POST",
+		path: "/mongo.move",
+		schema: z.object({ mongoId: z.string(), targetEnvironmentId: z.string() }),
+		annotations: {
+			title: "Mongo Move",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mongo-rebuild",
+		description:
+			"Rebuild a MongoDB database. Requires: mongoId. [POST /mongo.rebuild]",
+		tag: "mongo",
+		method: "POST",
+		path: "/mongo.rebuild",
+		schema: z.object({ mongoId: z.string() }),
+		annotations: {
+			title: "Mongo Rebuild",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mongo-search",
+		description: "Search MongoDB databases. [GET /mongo.search]",
+		tag: "mongo",
+		method: "GET",
+		path: "/mongo.search",
+		schema: z.object({
+			q: z.string().optional(),
+			name: z.string().optional(),
+			appName: z.string().optional(),
+			description: z.string().optional(),
+			projectId: z.string().optional(),
+			environmentId: z.string().optional(),
+			limit: z.number().gte(1).lte(100).default(20),
+			offset: z.number().gte(0).default(0),
+		}),
+		annotations: {
+			title: "Mongo Search",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mongo-readLogs",
+		description:
+			"Read the logs of a MongoDB database. Requires: mongoId. [GET /mongo.readLogs]",
+		tag: "mongo",
+		method: "GET",
+		path: "/mongo.readLogs",
+		schema: z.object({
+			mongoId: z.string().min(1),
+			tail: z.int().gte(1).lte(10000).default(100),
+			since: z.string().regex(new RegExp("^(all|\\d+[smhd])$")).default("all"),
+			search: z.string().optional(),
+		}),
+		annotations: {
+			title: "Mongo ReadLogs",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mounts-create",
+		description:
+			"Create a mount. Requires: type, mountPath, serviceId. [POST /mounts.create]",
+		tag: "mounts",
+		method: "POST",
+		path: "/mounts.create",
+		schema: z.object({
+			type: z.enum(["bind", "volume", "file"]),
+			hostPath: z.union([z.string(), z.null()]).optional(),
+			volumeName: z.union([z.string(), z.null()]).optional(),
+			content: z.union([z.string(), z.null()]).optional(),
+			mountPath: z.string().min(1),
+			filePath: z.union([z.string(), z.null()]).optional(),
+			serviceType: z
+				.enum([
+					"application",
+					"postgres",
+					"mysql",
+					"mariadb",
+					"mongo",
+					"redis",
+					"compose",
+					"libsql",
+				])
+				.optional(),
+			serviceId: z.string().min(1),
+		}),
+		annotations: {
+			title: "Mounts Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mounts-remove",
+		description: "Delete a mount. Requires: mountId. [POST /mounts.remove]",
+		tag: "mounts",
+		method: "POST",
+		path: "/mounts.remove",
+		schema: z.object({ mountId: z.string() }),
+		annotations: {
+			title: "Mounts Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mounts-one",
+		description: "Get a mount by ID. Requires: mountId. [GET /mounts.one]",
+		tag: "mounts",
+		method: "GET",
+		path: "/mounts.one",
+		schema: z.object({ mountId: z.string().min(1) }),
+		annotations: {
+			title: "Mounts One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mounts-update",
+		description: "Update a mount. Requires: mountId. [POST /mounts.update]",
+		tag: "mounts",
+		method: "POST",
+		path: "/mounts.update",
+		schema: z.object({
+			mountId: z.string().min(1),
+			type: z.enum(["bind", "volume", "file"]).optional(),
+			hostPath: z.union([z.string(), z.null()]).optional(),
+			volumeName: z.union([z.string(), z.null()]).optional(),
+			filePath: z.union([z.string(), z.null()]).optional(),
+			content: z.union([z.string(), z.null()]).optional(),
+			serviceType: z
+				.enum([
+					"application",
+					"postgres",
+					"mysql",
+					"mariadb",
+					"mongo",
+					"redis",
+					"compose",
+					"libsql",
+				])
+				.optional(),
+			mountPath: z.string().min(1).optional(),
+			applicationId: z.union([z.string(), z.null()]).optional(),
+			composeId: z.union([z.string(), z.null()]).optional(),
+			libsqlId: z.union([z.string(), z.null()]).optional(),
+			mariadbId: z.union([z.string(), z.null()]).optional(),
+			mongoId: z.union([z.string(), z.null()]).optional(),
+			mysqlId: z.union([z.string(), z.null()]).optional(),
+			postgresId: z.union([z.string(), z.null()]).optional(),
+			redisId: z.union([z.string(), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Mounts Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mounts-allNamedByApplicationId",
+		description:
+			"All named by application ID (mount). Requires: applicationId. [GET /mounts.allNamedByApplicationId]",
+		tag: "mounts",
+		method: "GET",
+		path: "/mounts.allNamedByApplicationId",
+		schema: z.object({ applicationId: z.string().min(1) }),
+		annotations: {
+			title: "Mounts AllNamedByApplicationId",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mounts-listByServiceId",
+		description:
+			"List by service ID (mount). Requires: serviceType, serviceId. [GET /mounts.listByServiceId]",
+		tag: "mounts",
+		method: "GET",
+		path: "/mounts.listByServiceId",
+		schema: z.object({
+			serviceType: z.string().min(1),
+			serviceId: z.string().min(1),
+		}),
+		annotations: {
+			title: "Mounts ListByServiceId",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mysql-create",
+		description:
+			"Create a MySQL database. Requires: name, environmentId, databaseName, databaseUser, databasePassword. [POST /mysql.create]",
+		tag: "mysql",
+		method: "POST",
+		path: "/mysql.create",
+		schema: z.object({
+			name: z.string().min(1),
+			appName: z.string().min(1).max(63).optional(),
+			dockerImage: z.string().default("mysql:8"),
+			environmentId: z.string(),
+			description: z.union([z.string(), z.null()]).optional(),
+			databaseName: z.string().min(1),
+			databaseUser: z.string().min(1),
+			databasePassword: z.string(),
+			databaseRootPassword: z.string().optional(),
+			serverId: z.union([z.string(), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Mysql Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mysql-one",
+		description:
+			"Get a MySQL database by ID. Requires: mysqlId. [GET /mysql.one]",
+		tag: "mysql",
+		method: "GET",
+		path: "/mysql.one",
+		schema: z.object({ mysqlId: z.string().min(1) }),
+		annotations: {
+			title: "Mysql One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mysql-start",
+		description:
+			"Start a MySQL database. Requires: mysqlId. [POST /mysql.start]",
+		tag: "mysql",
+		method: "POST",
+		path: "/mysql.start",
+		schema: z.object({ mysqlId: z.string().min(1) }),
+		annotations: {
+			title: "Mysql Start",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mysql-stop",
+		description: "Stop a MySQL database. Requires: mysqlId. [POST /mysql.stop]",
+		tag: "mysql",
+		method: "POST",
+		path: "/mysql.stop",
+		schema: z.object({ mysqlId: z.string().min(1) }),
+		annotations: {
+			title: "Mysql Stop",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mysql-saveExternalPort",
+		description:
+			"Set the external port of a MySQL database. Requires: mysqlId, externalPort. [POST /mysql.saveExternalPort]",
+		tag: "mysql",
+		method: "POST",
+		path: "/mysql.saveExternalPort",
+		schema: z.object({
+			mysqlId: z.string(),
+			externalPort: z.union([z.number(), z.null()]),
+		}),
+		annotations: {
+			title: "Mysql SaveExternalPort",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mysql-deploy",
+		description:
+			"Deploy a MySQL database. Requires: mysqlId. [POST /mysql.deploy]",
+		tag: "mysql",
+		method: "POST",
+		path: "/mysql.deploy",
+		schema: z.object({ mysqlId: z.string() }),
+		annotations: {
+			title: "Mysql Deploy",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mysql-changeStatus",
+		description:
+			"Set the status of a MySQL database. Requires: mysqlId, applicationStatus. [POST /mysql.changeStatus]",
+		tag: "mysql",
+		method: "POST",
+		path: "/mysql.changeStatus",
+		schema: z.object({
+			mysqlId: z.string(),
+			applicationStatus: z.enum(["idle", "running", "done", "error"]),
+		}),
+		annotations: {
+			title: "Mysql ChangeStatus",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mysql-reload",
+		description:
+			"Reload a MySQL database. Requires: mysqlId, appName. [POST /mysql.reload]",
+		tag: "mysql",
+		method: "POST",
+		path: "/mysql.reload",
+		schema: z.object({
+			mysqlId: z.string(),
+			appName: z.string().min(1).max(63),
+		}),
+		annotations: {
+			title: "Mysql Reload",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mysql-remove",
+		description:
+			"Delete a MySQL database. Requires: mysqlId. [POST /mysql.remove]",
+		tag: "mysql",
+		method: "POST",
+		path: "/mysql.remove",
+		schema: z.object({ mysqlId: z.string().min(1) }),
+		annotations: {
+			title: "Mysql Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mysql-saveEnvironment",
+		description:
+			"Replace the environment variables of a MySQL database. Overwrites the whole block, so send the complete set of variables. Requires: mysqlId, env. [POST /mysql.saveEnvironment]",
+		tag: "mysql",
+		method: "POST",
+		path: "/mysql.saveEnvironment",
+		schema: z.object({
+			mysqlId: z.string(),
+			env: z.union([z.string(), z.null()]),
+		}),
+		annotations: {
+			title: "Mysql SaveEnvironment",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mysql-update",
+		description:
+			"Update a MySQL database. Requires: mysqlId. [POST /mysql.update]",
+		tag: "mysql",
+		method: "POST",
+		path: "/mysql.update",
+		schema: z.object({
+			mysqlId: z.string().min(1),
+			name: z.string().min(1).optional(),
+			appName: z.string().min(1).max(63).optional(),
+			description: z.union([z.string(), z.null()]).optional(),
+			databaseName: z.string().min(1).optional(),
+			databaseUser: z.string().min(1).optional(),
+			databasePassword: z.string().optional(),
+			databaseRootPassword: z.string().optional(),
+			dockerImage: z.string().optional(),
+			command: z.union([z.string(), z.null()]).optional(),
+			args: z.union([z.array(z.string()), z.null()]).optional(),
+			env: z.union([z.string(), z.null()]).optional(),
+			memoryReservation: z.union([z.string(), z.null()]).optional(),
+			memoryLimit: z.union([z.string(), z.null()]).optional(),
+			cpuReservation: z.union([z.string(), z.null()]).optional(),
+			cpuLimit: z.union([z.string(), z.null()]).optional(),
+			externalPort: z.union([z.number(), z.null()]).optional(),
+			applicationStatus: z
+				.enum(["idle", "running", "done", "error"])
+				.optional(),
+			healthCheckSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Test: z.array(z.string()).optional(),
+							Interval: z.number().optional(),
+							Timeout: z.number().optional(),
+							StartPeriod: z.number().optional(),
+							Retries: z.number().optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			restartPolicySwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Condition: z.string().optional(),
+							Delay: z.number().optional(),
+							MaxAttempts: z.number().optional(),
+							Window: z.number().optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			placementSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Constraints: z.array(z.string()).optional(),
+							Preferences: z
+								.array(
+									z.strictObject({
+										Spread: z.object({ SpreadDescriptor: z.string() }),
+									}),
+								)
+								.optional(),
+							MaxReplicas: z.number().optional(),
+							Platforms: z
+								.array(
+									z.strictObject({ Architecture: z.string(), OS: z.string() }),
+								)
+								.optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			updateConfigSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Parallelism: z.number(),
+							Delay: z.number().optional(),
+							FailureAction: z.string().optional(),
+							Monitor: z.number().optional(),
+							MaxFailureRatio: z.number().optional(),
+							Order: z.string(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			rollbackConfigSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Parallelism: z.number(),
+							Delay: z.number().optional(),
+							FailureAction: z.string().optional(),
+							Monitor: z.number().optional(),
+							MaxFailureRatio: z.number().optional(),
+							Order: z.string(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			modeSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Replicated: z
+								.strictObject({ Replicas: z.number().optional() })
+								.optional(),
+							Global: z.object({}).optional(),
+							ReplicatedJob: z
+								.strictObject({
+									MaxConcurrent: z.number().optional(),
+									TotalCompletions: z.number().optional(),
+								})
+								.optional(),
+							GlobalJob: z.object({}).optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			labelsSwarm: z
+				.union([
+					z.union([z.record(z.string(), z.string()), z.null()]),
+					z.null(),
+				])
+				.optional(),
+			networkSwarm: z
+				.union([
+					z.union([
+						z.array(
+							z.strictObject({
+								Target: z.string().optional(),
+								Aliases: z.array(z.string()).optional(),
+								DriverOpts: z.record(z.string(), z.string()).optional(),
+							}),
+						),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			stopGracePeriodSwarm: z
+				.union([z.union([z.number(), z.null()]), z.null()])
+				.optional(),
+			endpointSpecSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Mode: z.string().optional(),
+							Ports: z
+								.array(
+									z.strictObject({
+										Protocol: z.string().optional(),
+										TargetPort: z.number().optional(),
+										PublishedPort: z.number().optional(),
+										PublishMode: z.string().optional(),
+									}),
+								)
+								.optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			ulimitsSwarm: z
+				.union([
+					z.union([
+						z.array(
+							z.strictObject({
+								Name: z.string().min(1),
+								Soft: z.int().gte(-1).lte(9007199254740991),
+								Hard: z.int().gte(-1).lte(9007199254740991),
+							}),
+						),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			replicas: z.number().optional(),
+			createdAt: z.string().optional(),
+			environmentId: z.string().optional(),
+			networkIds: z.union([z.array(z.string()), z.null()]).optional(),
+			detachDokployNetwork: z.boolean().optional(),
+		}),
+		annotations: {
+			title: "Mysql Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mysql-changePassword",
+		description:
+			"Change the password of a MySQL database. Requires: mysqlId, password. [POST /mysql.changePassword]",
+		tag: "mysql",
+		method: "POST",
+		path: "/mysql.changePassword",
+		schema: z.object({
+			mysqlId: z.string().min(1),
+			password: z.string().min(1),
+			type: z.enum(["user", "root"]).default("user"),
+		}),
+		annotations: {
+			title: "Mysql ChangePassword",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mysql-move",
+		description:
+			"Move a MySQL database to another environment. Requires: mysqlId, targetEnvironmentId. [POST /mysql.move]",
+		tag: "mysql",
+		method: "POST",
+		path: "/mysql.move",
+		schema: z.object({ mysqlId: z.string(), targetEnvironmentId: z.string() }),
+		annotations: {
+			title: "Mysql Move",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mysql-rebuild",
+		description:
+			"Rebuild a MySQL database. Requires: mysqlId. [POST /mysql.rebuild]",
+		tag: "mysql",
+		method: "POST",
+		path: "/mysql.rebuild",
+		schema: z.object({ mysqlId: z.string() }),
+		annotations: {
+			title: "Mysql Rebuild",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "mysql-search",
+		description: "Search MySQL databases. [GET /mysql.search]",
+		tag: "mysql",
+		method: "GET",
+		path: "/mysql.search",
+		schema: z.object({
+			q: z.string().optional(),
+			name: z.string().optional(),
+			appName: z.string().optional(),
+			description: z.string().optional(),
+			projectId: z.string().optional(),
+			environmentId: z.string().optional(),
+			limit: z.number().gte(1).lte(100).default(20),
+			offset: z.number().gte(0).default(0),
+		}),
+		annotations: {
+			title: "Mysql Search",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "mysql-readLogs",
+		description:
+			"Read the logs of a MySQL database. Requires: mysqlId. [GET /mysql.readLogs]",
+		tag: "mysql",
+		method: "GET",
+		path: "/mysql.readLogs",
+		schema: z.object({
+			mysqlId: z.string().min(1),
+			tail: z.int().gte(1).lte(10000).default(100),
+			since: z.string().regex(new RegExp("^(all|\\d+[smhd])$")).default("all"),
+			search: z.string().optional(),
+		}),
+		annotations: {
+			title: "Mysql ReadLogs",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-createSlack",
+		description:
+			"Create slack (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, webhookUrl, channel. [POST /notification.createSlack]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.createSlack",
+		schema: z.object({
+			appBuildError: z.boolean(),
+			databaseBackup: z.boolean(),
+			dokployBackup: z.boolean(),
+			volumeBackup: z.boolean(),
+			dokployRestart: z.boolean(),
+			name: z.string(),
+			appDeploy: z.boolean(),
+			dockerCleanup: z.boolean(),
+			serverThreshold: z.boolean(),
+			webhookUrl: z.string().min(1),
+			channel: z.string(),
+		}),
+		annotations: {
+			title: "Notification CreateSlack",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-updateSlack",
+		description:
+			"Update slack (notification provider). Requires: notificationId, slackId. [POST /notification.updateSlack]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.updateSlack",
+		schema: z.object({
+			appBuildError: z.boolean().optional(),
+			databaseBackup: z.boolean().optional(),
+			dokployBackup: z.boolean().optional(),
+			volumeBackup: z.boolean().optional(),
+			dokployRestart: z.boolean().optional(),
+			name: z.string().optional(),
+			appDeploy: z.boolean().optional(),
+			dockerCleanup: z.boolean().optional(),
+			serverThreshold: z.boolean().optional(),
+			webhookUrl: z.string().min(1).optional(),
+			channel: z.string().optional(),
+			notificationId: z.string().min(1),
+			slackId: z.string(),
+			organizationId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Notification UpdateSlack",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-testSlackConnection",
+		description:
+			"Test slack connection (notification provider). Requires: webhookUrl, channel. [POST /notification.testSlackConnection]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.testSlackConnection",
+		schema: z.object({ webhookUrl: z.string().min(1), channel: z.string() }),
+		annotations: {
+			title: "Notification TestSlackConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-createTelegram",
+		description:
+			"Create telegram (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, botToken, chatId, messageThreadId. [POST /notification.createTelegram]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.createTelegram",
+		schema: z.object({
+			appBuildError: z.boolean(),
+			databaseBackup: z.boolean(),
+			dokployBackup: z.boolean(),
+			volumeBackup: z.boolean(),
+			dokployRestart: z.boolean(),
+			name: z.string(),
+			appDeploy: z.boolean(),
+			dockerCleanup: z.boolean(),
+			serverThreshold: z.boolean(),
+			botToken: z.string().min(1),
+			chatId: z.string().min(1),
+			messageThreadId: z.string(),
+		}),
+		annotations: {
+			title: "Notification CreateTelegram",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-updateTelegram",
+		description:
+			"Update telegram (notification provider). Requires: notificationId, telegramId. [POST /notification.updateTelegram]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.updateTelegram",
+		schema: z.object({
+			appBuildError: z.boolean().optional(),
+			databaseBackup: z.boolean().optional(),
+			dokployBackup: z.boolean().optional(),
+			volumeBackup: z.boolean().optional(),
+			dokployRestart: z.boolean().optional(),
+			name: z.string().optional(),
+			appDeploy: z.boolean().optional(),
+			dockerCleanup: z.boolean().optional(),
+			serverThreshold: z.boolean().optional(),
+			botToken: z.string().min(1).optional(),
+			chatId: z.string().min(1).optional(),
+			messageThreadId: z.string().optional(),
+			notificationId: z.string().min(1),
+			telegramId: z.string().min(1),
+			organizationId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Notification UpdateTelegram",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-testTelegramConnection",
+		description:
+			"Test telegram connection (notification provider). Requires: botToken, chatId, messageThreadId. [POST /notification.testTelegramConnection]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.testTelegramConnection",
+		schema: z.object({
+			botToken: z.string().min(1),
+			chatId: z.string().min(1),
+			messageThreadId: z.string(),
+		}),
+		annotations: {
+			title: "Notification TestTelegramConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-createDiscord",
+		description:
+			"Create discord (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, webhookUrl, decoration. [POST /notification.createDiscord]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.createDiscord",
+		schema: z.object({
+			appBuildError: z.boolean(),
+			databaseBackup: z.boolean(),
+			dokployBackup: z.boolean(),
+			volumeBackup: z.boolean(),
+			dokployRestart: z.boolean(),
+			name: z.string(),
+			appDeploy: z.boolean(),
+			dockerCleanup: z.boolean(),
+			serverThreshold: z.boolean(),
+			webhookUrl: z.string().min(1),
+			decoration: z.boolean(),
+		}),
+		annotations: {
+			title: "Notification CreateDiscord",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-updateDiscord",
+		description:
+			"Update discord (notification provider). Requires: notificationId, discordId. [POST /notification.updateDiscord]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.updateDiscord",
+		schema: z.object({
+			appBuildError: z.boolean().optional(),
+			databaseBackup: z.boolean().optional(),
+			dokployBackup: z.boolean().optional(),
+			volumeBackup: z.boolean().optional(),
+			dokployRestart: z.boolean().optional(),
+			name: z.string().optional(),
+			appDeploy: z.boolean().optional(),
+			dockerCleanup: z.boolean().optional(),
+			serverThreshold: z.boolean().optional(),
+			webhookUrl: z.string().min(1).optional(),
+			decoration: z.boolean().optional(),
+			notificationId: z.string().min(1),
+			discordId: z.string().min(1),
+			organizationId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Notification UpdateDiscord",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-testDiscordConnection",
+		description:
+			"Test discord connection (notification provider). Requires: webhookUrl. [POST /notification.testDiscordConnection]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.testDiscordConnection",
+		schema: z.object({
+			webhookUrl: z.string().min(1),
+			decoration: z.boolean().optional(),
+		}),
+		annotations: {
+			title: "Notification TestDiscordConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-createEmail",
+		description:
+			"Create email (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, smtpServer, smtpPort, username, password, fromAddress, toAddresses. [POST /notification.createEmail]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.createEmail",
+		schema: z.object({
+			appBuildError: z.boolean(),
+			databaseBackup: z.boolean(),
+			dokployBackup: z.boolean(),
+			volumeBackup: z.boolean(),
+			dokployRestart: z.boolean(),
+			name: z.string(),
+			appDeploy: z.boolean(),
+			dockerCleanup: z.boolean(),
+			serverThreshold: z.boolean(),
+			smtpServer: z.string().min(1),
+			smtpPort: z.number().gte(1),
+			username: z.string().min(1),
+			password: z.string().min(1),
+			fromAddress: z.string().min(1),
+			toAddresses: z.array(z.string()).min(1),
+		}),
+		annotations: {
+			title: "Notification CreateEmail",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-updateEmail",
+		description:
+			"Update email (notification provider). Requires: notificationId, emailId. [POST /notification.updateEmail]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.updateEmail",
+		schema: z.object({
+			appBuildError: z.boolean().optional(),
+			databaseBackup: z.boolean().optional(),
+			dokployBackup: z.boolean().optional(),
+			volumeBackup: z.boolean().optional(),
+			dokployRestart: z.boolean().optional(),
+			name: z.string().optional(),
+			appDeploy: z.boolean().optional(),
+			dockerCleanup: z.boolean().optional(),
+			serverThreshold: z.boolean().optional(),
+			smtpServer: z.string().min(1).optional(),
+			smtpPort: z.number().gte(1).optional(),
+			username: z.string().min(1).optional(),
+			password: z.string().min(1).optional(),
+			fromAddress: z.string().min(1).optional(),
+			toAddresses: z.array(z.string()).min(1).optional(),
+			notificationId: z.string().min(1),
+			emailId: z.string().min(1),
+			organizationId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Notification UpdateEmail",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-testEmailConnection",
+		description:
+			"Test email connection (notification provider). Requires: smtpServer, smtpPort, username, password, toAddresses, fromAddress. [POST /notification.testEmailConnection]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.testEmailConnection",
+		schema: z.object({
+			smtpServer: z.string().min(1),
+			smtpPort: z.number().gte(1),
+			username: z.string().min(1),
+			password: z.string().min(1),
+			toAddresses: z.array(z.string()).min(1),
+			fromAddress: z.string().min(1),
+		}),
+		annotations: {
+			title: "Notification TestEmailConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-createResend",
+		description:
+			"Create resend (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, apiKey, fromAddress, toAddresses. [POST /notification.createResend]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.createResend",
+		schema: z.object({
+			appBuildError: z.boolean(),
+			databaseBackup: z.boolean(),
+			dokployBackup: z.boolean(),
+			volumeBackup: z.boolean(),
+			dokployRestart: z.boolean(),
+			name: z.string(),
+			appDeploy: z.boolean(),
+			dockerCleanup: z.boolean(),
+			serverThreshold: z.boolean(),
+			apiKey: z.string().min(1),
+			fromAddress: z.string().min(1),
+			toAddresses: z.array(z.string()).min(1),
+		}),
+		annotations: {
+			title: "Notification CreateResend",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-updateResend",
+		description:
+			"Update resend (notification provider). Requires: notificationId, resendId. [POST /notification.updateResend]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.updateResend",
+		schema: z.object({
+			appBuildError: z.boolean().optional(),
+			databaseBackup: z.boolean().optional(),
+			dokployBackup: z.boolean().optional(),
+			volumeBackup: z.boolean().optional(),
+			dokployRestart: z.boolean().optional(),
+			name: z.string().optional(),
+			appDeploy: z.boolean().optional(),
+			dockerCleanup: z.boolean().optional(),
+			serverThreshold: z.boolean().optional(),
+			apiKey: z.string().min(1).optional(),
+			fromAddress: z.string().min(1).optional(),
+			toAddresses: z.array(z.string()).min(1).optional(),
+			notificationId: z.string().min(1),
+			resendId: z.string().min(1),
+			organizationId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Notification UpdateResend",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-testResendConnection",
+		description:
+			"Test resend connection (notification provider). Requires: apiKey, fromAddress, toAddresses. [POST /notification.testResendConnection]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.testResendConnection",
+		schema: z.object({
+			apiKey: z.string().min(1),
+			fromAddress: z.string().min(1),
+			toAddresses: z.array(z.string()).min(1),
+		}),
+		annotations: {
+			title: "Notification TestResendConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-remove",
+		description:
+			"Delete a notification provider. Requires: notificationId. [POST /notification.remove]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.remove",
+		schema: z.object({ notificationId: z.string().min(1) }),
+		annotations: {
+			title: "Notification Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-one",
+		description:
+			"Get a notification provider by ID. Requires: notificationId. [GET /notification.one]",
+		tag: "notification",
+		method: "GET",
+		path: "/notification.one",
+		schema: z.object({ notificationId: z.string().min(1) }),
+		annotations: {
+			title: "Notification One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-all",
+		description: "List notification providers. [GET /notification.all]",
+		tag: "notification",
+		method: "GET",
+		path: "/notification.all",
+		schema: z.object({}),
+		annotations: {
+			title: "Notification All",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-receiveNotification",
+		description:
+			"Receive notification (notification provider). Requires: Type, Value, Threshold, Message, Timestamp, Token. [POST /notification.receiveNotification]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.receiveNotification",
+		schema: z.object({
+			ServerType: z.enum(["Dokploy", "Remote"]).default("Dokploy"),
+			Type: z.enum(["Memory", "CPU"]),
+			Value: z.number(),
+			Threshold: z.number(),
+			Message: z.string(),
+			Timestamp: z.string(),
+			Token: z.string(),
+		}),
+		annotations: {
+			title: "Notification ReceiveNotification",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-createGotify",
+		description:
+			"Create gotify (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, serverUrl, appToken, priority, decoration. [POST /notification.createGotify]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.createGotify",
+		schema: z.object({
+			appBuildError: z.boolean(),
+			databaseBackup: z.boolean(),
+			dokployBackup: z.boolean(),
+			volumeBackup: z.boolean(),
+			dokployRestart: z.boolean(),
+			name: z.string(),
+			appDeploy: z.boolean(),
+			dockerCleanup: z.boolean(),
+			serverThreshold: z.boolean(),
+			serverUrl: z.string().min(1),
+			appToken: z.string().min(1),
+			priority: z.number().gte(1),
+			decoration: z.boolean(),
+		}),
+		annotations: {
+			title: "Notification CreateGotify",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-updateGotify",
+		description:
+			"Update gotify (notification provider). Requires: notificationId, gotifyId. [POST /notification.updateGotify]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.updateGotify",
+		schema: z.object({
+			appBuildError: z.boolean().optional(),
+			databaseBackup: z.boolean().optional(),
+			dokployBackup: z.boolean().optional(),
+			volumeBackup: z.boolean().optional(),
+			dokployRestart: z.boolean().optional(),
+			name: z.string().optional(),
+			appDeploy: z.boolean().optional(),
+			dockerCleanup: z.boolean().optional(),
+			serverThreshold: z.boolean().optional(),
+			serverUrl: z.string().min(1).optional(),
+			appToken: z.string().min(1).optional(),
+			priority: z.number().gte(1).optional(),
+			decoration: z.boolean().optional(),
+			notificationId: z.string().min(1),
+			gotifyId: z.string().min(1),
+			organizationId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Notification UpdateGotify",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-testGotifyConnection",
+		description:
+			"Test gotify connection (notification provider). Requires: serverUrl, appToken, priority. [POST /notification.testGotifyConnection]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.testGotifyConnection",
+		schema: z.object({
+			serverUrl: z.string().min(1),
+			appToken: z.string().min(1),
+			priority: z.number().gte(1),
+			decoration: z.boolean().optional(),
+		}),
+		annotations: {
+			title: "Notification TestGotifyConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-createNtfy",
+		description:
+			"Create ntfy (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, serverUrl, topic, accessToken, priority. [POST /notification.createNtfy]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.createNtfy",
+		schema: z.object({
+			appBuildError: z.boolean(),
+			databaseBackup: z.boolean(),
+			dokployBackup: z.boolean(),
+			volumeBackup: z.boolean(),
+			dokployRestart: z.boolean(),
+			name: z.string(),
+			appDeploy: z.boolean(),
+			dockerCleanup: z.boolean(),
+			serverThreshold: z.boolean(),
+			serverUrl: z.string().min(1),
+			topic: z.string().min(1),
+			accessToken: z.string(),
+			priority: z.number().gte(1),
+		}),
+		annotations: {
+			title: "Notification CreateNtfy",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-updateNtfy",
+		description:
+			"Update ntfy (notification provider). Requires: notificationId, ntfyId. [POST /notification.updateNtfy]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.updateNtfy",
+		schema: z.object({
+			appBuildError: z.boolean().optional(),
+			databaseBackup: z.boolean().optional(),
+			dokployBackup: z.boolean().optional(),
+			volumeBackup: z.boolean().optional(),
+			dokployRestart: z.boolean().optional(),
+			name: z.string().optional(),
+			appDeploy: z.boolean().optional(),
+			dockerCleanup: z.boolean().optional(),
+			serverThreshold: z.boolean().optional(),
+			serverUrl: z.string().min(1).optional(),
+			topic: z.string().min(1).optional(),
+			accessToken: z.string().optional(),
+			priority: z.number().gte(1).optional(),
+			notificationId: z.string().min(1),
+			ntfyId: z.string().min(1),
+			organizationId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Notification UpdateNtfy",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-testNtfyConnection",
+		description:
+			"Test ntfy connection (notification provider). Requires: serverUrl, topic, accessToken, priority. [POST /notification.testNtfyConnection]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.testNtfyConnection",
+		schema: z.object({
+			serverUrl: z.string().min(1),
+			topic: z.string().min(1),
+			accessToken: z.string(),
+			priority: z.number().gte(1),
+		}),
+		annotations: {
+			title: "Notification TestNtfyConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-createMattermost",
+		description:
+			"Create mattermost (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, webhookUrl. [POST /notification.createMattermost]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.createMattermost",
+		schema: z.object({
+			appBuildError: z.boolean(),
+			databaseBackup: z.boolean(),
+			dokployBackup: z.boolean(),
+			volumeBackup: z.boolean(),
+			dokployRestart: z.boolean(),
+			name: z.string(),
+			appDeploy: z.boolean(),
+			dockerCleanup: z.boolean(),
+			serverThreshold: z.boolean(),
+			webhookUrl: z.url(),
+			channel: z.string().optional(),
+			username: z.string().optional(),
+		}),
+		annotations: {
+			title: "Notification CreateMattermost",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-updateMattermost",
+		description:
+			"Update mattermost (notification provider). Requires: notificationId, mattermostId. [POST /notification.updateMattermost]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.updateMattermost",
+		schema: z.object({
+			appBuildError: z.boolean().optional(),
+			databaseBackup: z.boolean().optional(),
+			dokployBackup: z.boolean().optional(),
+			volumeBackup: z.boolean().optional(),
+			dokployRestart: z.boolean().optional(),
+			name: z.string().optional(),
+			appDeploy: z.boolean().optional(),
+			dockerCleanup: z.boolean().optional(),
+			serverThreshold: z.boolean().optional(),
+			webhookUrl: z.url().optional(),
+			channel: z.string().optional(),
+			username: z.string().optional(),
+			notificationId: z.string().min(1),
+			mattermostId: z.string().min(1),
+			organizationId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Notification UpdateMattermost",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-testMattermostConnection",
+		description:
+			"Test mattermost connection (notification provider). Requires: webhookUrl. [POST /notification.testMattermostConnection]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.testMattermostConnection",
+		schema: z.object({
+			webhookUrl: z.url(),
+			channel: z.string().optional(),
+			username: z.string().optional(),
+		}),
+		annotations: {
+			title: "Notification TestMattermostConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-createCustom",
+		description:
+			"Create custom (notification provider). Requires: name, endpoint. [POST /notification.createCustom]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.createCustom",
+		schema: z.object({
+			appBuildError: z.boolean().optional(),
+			databaseBackup: z.boolean().optional(),
+			dokployBackup: z.boolean().optional(),
+			volumeBackup: z.boolean().optional(),
+			dokployRestart: z.boolean().optional(),
+			name: z.string(),
+			appDeploy: z.boolean().optional(),
+			dockerCleanup: z.boolean().optional(),
+			serverThreshold: z.boolean().optional(),
+			endpoint: z.string().min(1),
+			headers: z.record(z.string(), z.string()).optional(),
+		}),
+		annotations: {
+			title: "Notification CreateCustom",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-updateCustom",
+		description:
+			"Update custom (notification provider). Requires: notificationId, customId. [POST /notification.updateCustom]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.updateCustom",
+		schema: z.object({
+			appBuildError: z.boolean().optional(),
+			databaseBackup: z.boolean().optional(),
+			dokployBackup: z.boolean().optional(),
+			volumeBackup: z.boolean().optional(),
+			dokployRestart: z.boolean().optional(),
+			name: z.string().optional(),
+			appDeploy: z.boolean().optional(),
+			dockerCleanup: z.boolean().optional(),
+			serverThreshold: z.boolean().optional(),
+			endpoint: z.string().min(1).optional(),
+			headers: z.record(z.string(), z.string()).optional(),
+			notificationId: z.string().min(1),
+			customId: z.string().min(1),
+			organizationId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Notification UpdateCustom",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-testCustomConnection",
+		description:
+			"Test custom connection (notification provider). Requires: endpoint. [POST /notification.testCustomConnection]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.testCustomConnection",
+		schema: z.object({
+			endpoint: z.string().min(1),
+			headers: z.record(z.string(), z.string()).optional(),
+		}),
+		annotations: {
+			title: "Notification TestCustomConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-createLark",
+		description:
+			"Create lark (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, webhookUrl. [POST /notification.createLark]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.createLark",
+		schema: z.object({
+			appBuildError: z.boolean(),
+			databaseBackup: z.boolean(),
+			dokployBackup: z.boolean(),
+			volumeBackup: z.boolean(),
+			dokployRestart: z.boolean(),
+			name: z.string(),
+			appDeploy: z.boolean(),
+			dockerCleanup: z.boolean(),
+			serverThreshold: z.boolean(),
+			webhookUrl: z.string().min(1),
+		}),
+		annotations: {
+			title: "Notification CreateLark",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-updateLark",
+		description:
+			"Update lark (notification provider). Requires: notificationId, larkId. [POST /notification.updateLark]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.updateLark",
+		schema: z.object({
+			appBuildError: z.boolean().optional(),
+			databaseBackup: z.boolean().optional(),
+			dokployBackup: z.boolean().optional(),
+			volumeBackup: z.boolean().optional(),
+			dokployRestart: z.boolean().optional(),
+			name: z.string().optional(),
+			appDeploy: z.boolean().optional(),
+			dockerCleanup: z.boolean().optional(),
+			serverThreshold: z.boolean().optional(),
+			webhookUrl: z.string().min(1).optional(),
+			notificationId: z.string().min(1),
+			larkId: z.string().min(1),
+			organizationId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Notification UpdateLark",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-testLarkConnection",
+		description:
+			"Test lark connection (notification provider). Requires: webhookUrl. [POST /notification.testLarkConnection]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.testLarkConnection",
+		schema: z.object({ webhookUrl: z.string().min(1) }),
+		annotations: {
+			title: "Notification TestLarkConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-createTeams",
+		description:
+			"Create teams (notification provider). Requires: appBuildError, databaseBackup, dokployBackup, volumeBackup, dokployRestart, name, appDeploy, dockerCleanup, serverThreshold, webhookUrl. [POST /notification.createTeams]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.createTeams",
+		schema: z.object({
+			appBuildError: z.boolean(),
+			databaseBackup: z.boolean(),
+			dokployBackup: z.boolean(),
+			volumeBackup: z.boolean(),
+			dokployRestart: z.boolean(),
+			name: z.string(),
+			appDeploy: z.boolean(),
+			dockerCleanup: z.boolean(),
+			serverThreshold: z.boolean(),
+			webhookUrl: z.string().min(1),
+		}),
+		annotations: {
+			title: "Notification CreateTeams",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-updateTeams",
+		description:
+			"Update teams (notification provider). Requires: notificationId, teamsId. [POST /notification.updateTeams]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.updateTeams",
+		schema: z.object({
+			appBuildError: z.boolean().optional(),
+			databaseBackup: z.boolean().optional(),
+			dokployBackup: z.boolean().optional(),
+			volumeBackup: z.boolean().optional(),
+			dokployRestart: z.boolean().optional(),
+			name: z.string().optional(),
+			appDeploy: z.boolean().optional(),
+			dockerCleanup: z.boolean().optional(),
+			serverThreshold: z.boolean().optional(),
+			webhookUrl: z.string().min(1).optional(),
+			notificationId: z.string().min(1),
+			teamsId: z.string().min(1),
+			organizationId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Notification UpdateTeams",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-testTeamsConnection",
+		description:
+			"Test teams connection (notification provider). Requires: webhookUrl. [POST /notification.testTeamsConnection]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.testTeamsConnection",
+		schema: z.object({ webhookUrl: z.string().min(1) }),
+		annotations: {
+			title: "Notification TestTeamsConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-createPushover",
+		description:
+			"Create pushover (notification provider). Requires: name, userKey, apiToken. [POST /notification.createPushover]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.createPushover",
+		schema: z.object({
+			appBuildError: z.boolean().optional(),
+			databaseBackup: z.boolean().optional(),
+			dokployBackup: z.boolean().optional(),
+			volumeBackup: z.boolean().optional(),
+			dokployRestart: z.boolean().optional(),
+			name: z.string(),
+			appDeploy: z.boolean().optional(),
+			dockerCleanup: z.boolean().optional(),
+			serverThreshold: z.boolean().optional(),
+			userKey: z.string().min(1),
+			apiToken: z.string().min(1),
+			priority: z.number().gte(-2).lte(2).default(0),
+			retry: z.union([z.number().gte(30), z.null()]).optional(),
+			expire: z.union([z.number().gte(1).lte(10800), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Notification CreatePushover",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-updatePushover",
+		description:
+			"Update pushover (notification provider). Requires: notificationId, pushoverId. [POST /notification.updatePushover]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.updatePushover",
+		schema: z.object({
+			notificationId: z.string().min(1),
+			pushoverId: z.string().min(1),
+			organizationId: z.string().optional(),
+			userKey: z.string().min(1).optional(),
+			apiToken: z.string().min(1).optional(),
+			priority: z.number().gte(-2).lte(2).optional(),
+			retry: z.union([z.number().gte(30), z.null()]).optional(),
+			expire: z.union([z.number().gte(1).lte(10800), z.null()]).optional(),
+			appBuildError: z.boolean().optional(),
+			databaseBackup: z.boolean().optional(),
+			dokployBackup: z.boolean().optional(),
+			volumeBackup: z.boolean().optional(),
+			dokployRestart: z.boolean().optional(),
+			name: z.string().optional(),
+			appDeploy: z.boolean().optional(),
+			dockerCleanup: z.boolean().optional(),
+			serverThreshold: z.boolean().optional(),
+		}),
+		annotations: {
+			title: "Notification UpdatePushover",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-testPushoverConnection",
+		description:
+			"Test pushover connection (notification provider). Requires: userKey, apiToken, priority. [POST /notification.testPushoverConnection]",
+		tag: "notification",
+		method: "POST",
+		path: "/notification.testPushoverConnection",
+		schema: z.object({
+			userKey: z.string().min(1),
+			apiToken: z.string().min(1),
+			priority: z.number().gte(-2).lte(2),
+			retry: z.union([z.number().gte(30), z.null()]).optional(),
+			expire: z.union([z.number().gte(1).lte(10800), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Notification TestPushoverConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "notification-getEmailProviders",
+		description:
+			"Get email providers (notification provider). [GET /notification.getEmailProviders]",
+		tag: "notification",
+		method: "GET",
+		path: "/notification.getEmailProviders",
+		schema: z.object({}),
+		annotations: {
+			title: "Notification GetEmailProviders",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "port-create",
+		description:
+			"Create a port mapping. Requires: publishedPort, publishMode, targetPort, protocol, applicationId. [POST /port.create]",
+		tag: "port",
+		method: "POST",
+		path: "/port.create",
+		schema: z.object({
+			publishedPort: z.number(),
+			publishMode: z.enum(["ingress", "host"]).default("ingress"),
+			targetPort: z.number(),
+			protocol: z.enum(["tcp", "udp"]).default("tcp"),
+			applicationId: z.string().min(1),
+		}),
+		annotations: {
+			title: "Port Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "port-one",
+		description: "Get a port mapping by ID. Requires: portId. [GET /port.one]",
+		tag: "port",
+		method: "GET",
+		path: "/port.one",
+		schema: z.object({ portId: z.string().min(1) }),
+		annotations: {
+			title: "Port One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "port-delete",
+		description: "Delete a port mapping. Requires: portId. [POST /port.delete]",
+		tag: "port",
+		method: "POST",
+		path: "/port.delete",
+		schema: z.object({ portId: z.string().min(1) }),
+		annotations: {
+			title: "Port Delete",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "port-update",
+		description:
+			"Update a port mapping. Requires: portId, publishedPort, publishMode, targetPort, protocol. [POST /port.update]",
+		tag: "port",
+		method: "POST",
+		path: "/port.update",
+		schema: z.object({
+			portId: z.string().min(1),
+			publishedPort: z.number(),
+			publishMode: z.enum(["ingress", "host"]).default("ingress"),
+			targetPort: z.number(),
+			protocol: z.enum(["tcp", "udp"]).default("tcp"),
+		}),
+		annotations: {
+			title: "Port Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "postgres-create",
+		description:
+			"Create a PostgreSQL database. Requires: name, databaseName, databaseUser, databasePassword, environmentId. [POST /postgres.create]",
+		tag: "postgres",
+		method: "POST",
+		path: "/postgres.create",
+		schema: z.object({
+			name: z.string().min(1),
+			appName: z.string().min(1).max(63).optional(),
+			databaseName: z.string().min(1),
+			databaseUser: z.string().min(1),
+			databasePassword: z.string(),
+			dockerImage: z.string().default("postgres:18"),
+			environmentId: z.string(),
+			description: z.union([z.string(), z.null()]).optional(),
+			serverId: z.union([z.string(), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Postgres Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "postgres-one",
+		description:
+			"Get a PostgreSQL database by ID. Requires: postgresId. [GET /postgres.one]",
+		tag: "postgres",
+		method: "GET",
+		path: "/postgres.one",
+		schema: z.object({ postgresId: z.string().min(1) }),
+		annotations: {
+			title: "Postgres One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "postgres-start",
+		description:
+			"Start a PostgreSQL database. Requires: postgresId. [POST /postgres.start]",
+		tag: "postgres",
+		method: "POST",
+		path: "/postgres.start",
+		schema: z.object({ postgresId: z.string().min(1) }),
+		annotations: {
+			title: "Postgres Start",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "postgres-stop",
+		description:
+			"Stop a PostgreSQL database. Requires: postgresId. [POST /postgres.stop]",
+		tag: "postgres",
+		method: "POST",
+		path: "/postgres.stop",
+		schema: z.object({ postgresId: z.string().min(1) }),
+		annotations: {
+			title: "Postgres Stop",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "postgres-saveExternalPort",
+		description:
+			"Set the external port of a PostgreSQL database. Requires: postgresId, externalPort. [POST /postgres.saveExternalPort]",
+		tag: "postgres",
+		method: "POST",
+		path: "/postgres.saveExternalPort",
+		schema: z.object({
+			postgresId: z.string(),
+			externalPort: z.union([z.number(), z.null()]),
+		}),
+		annotations: {
+			title: "Postgres SaveExternalPort",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "postgres-deploy",
+		description:
+			"Deploy a PostgreSQL database. Requires: postgresId. [POST /postgres.deploy]",
+		tag: "postgres",
+		method: "POST",
+		path: "/postgres.deploy",
+		schema: z.object({ postgresId: z.string() }),
+		annotations: {
+			title: "Postgres Deploy",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "postgres-changeStatus",
+		description:
+			"Set the status of a PostgreSQL database. Requires: postgresId, applicationStatus. [POST /postgres.changeStatus]",
+		tag: "postgres",
+		method: "POST",
+		path: "/postgres.changeStatus",
+		schema: z.object({
+			postgresId: z.string(),
+			applicationStatus: z.enum(["idle", "running", "done", "error"]),
+		}),
+		annotations: {
+			title: "Postgres ChangeStatus",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "postgres-remove",
+		description:
+			"Delete a PostgreSQL database. Requires: postgresId. [POST /postgres.remove]",
+		tag: "postgres",
+		method: "POST",
+		path: "/postgres.remove",
+		schema: z.object({ postgresId: z.string().min(1) }),
+		annotations: {
+			title: "Postgres Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "postgres-saveEnvironment",
+		description:
+			"Replace the environment variables of a PostgreSQL database. Overwrites the whole block, so send the complete set of variables. Requires: postgresId, env. [POST /postgres.saveEnvironment]",
+		tag: "postgres",
+		method: "POST",
+		path: "/postgres.saveEnvironment",
+		schema: z.object({
+			postgresId: z.string(),
+			env: z.union([z.string(), z.null()]),
+		}),
+		annotations: {
+			title: "Postgres SaveEnvironment",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "postgres-reload",
+		description:
+			"Reload a PostgreSQL database. Requires: postgresId, appName. [POST /postgres.reload]",
+		tag: "postgres",
+		method: "POST",
+		path: "/postgres.reload",
+		schema: z.object({
+			postgresId: z.string(),
+			appName: z.string().min(1).max(63),
+		}),
+		annotations: {
+			title: "Postgres Reload",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "postgres-update",
+		description:
+			"Update a PostgreSQL database. Requires: postgresId. [POST /postgres.update]",
+		tag: "postgres",
+		method: "POST",
+		path: "/postgres.update",
+		schema: z.object({
+			postgresId: z.string().min(1),
+			name: z.string().min(1).optional(),
+			appName: z.string().min(1).max(63).optional(),
+			databaseName: z.string().min(1).optional(),
+			databaseUser: z.string().min(1).optional(),
+			databasePassword: z.string().optional(),
+			description: z.union([z.string(), z.null()]).optional(),
+			dockerImage: z.string().optional(),
+			command: z.union([z.string(), z.null()]).optional(),
+			args: z.union([z.array(z.string()), z.null()]).optional(),
+			env: z.union([z.string(), z.null()]).optional(),
+			memoryReservation: z.union([z.string(), z.null()]).optional(),
+			externalPort: z.union([z.number(), z.null()]).optional(),
+			memoryLimit: z.union([z.string(), z.null()]).optional(),
+			cpuReservation: z.union([z.string(), z.null()]).optional(),
+			cpuLimit: z.union([z.string(), z.null()]).optional(),
+			applicationStatus: z
+				.enum(["idle", "running", "done", "error"])
+				.optional(),
+			healthCheckSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Test: z.array(z.string()).optional(),
+							Interval: z.number().optional(),
+							Timeout: z.number().optional(),
+							StartPeriod: z.number().optional(),
+							Retries: z.number().optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			restartPolicySwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Condition: z.string().optional(),
+							Delay: z.number().optional(),
+							MaxAttempts: z.number().optional(),
+							Window: z.number().optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			placementSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Constraints: z.array(z.string()).optional(),
+							Preferences: z
+								.array(
+									z.strictObject({
+										Spread: z.object({ SpreadDescriptor: z.string() }),
+									}),
+								)
+								.optional(),
+							MaxReplicas: z.number().optional(),
+							Platforms: z
+								.array(
+									z.strictObject({ Architecture: z.string(), OS: z.string() }),
+								)
+								.optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			updateConfigSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Parallelism: z.number(),
+							Delay: z.number().optional(),
+							FailureAction: z.string().optional(),
+							Monitor: z.number().optional(),
+							MaxFailureRatio: z.number().optional(),
+							Order: z.string(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			rollbackConfigSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Parallelism: z.number(),
+							Delay: z.number().optional(),
+							FailureAction: z.string().optional(),
+							Monitor: z.number().optional(),
+							MaxFailureRatio: z.number().optional(),
+							Order: z.string(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			modeSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Replicated: z
+								.strictObject({ Replicas: z.number().optional() })
+								.optional(),
+							Global: z.object({}).optional(),
+							ReplicatedJob: z
+								.strictObject({
+									MaxConcurrent: z.number().optional(),
+									TotalCompletions: z.number().optional(),
+								})
+								.optional(),
+							GlobalJob: z.object({}).optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			labelsSwarm: z
+				.union([
+					z.union([z.record(z.string(), z.string()), z.null()]),
+					z.null(),
+				])
+				.optional(),
+			networkSwarm: z
+				.union([
+					z.union([
+						z.array(
+							z.strictObject({
+								Target: z.string().optional(),
+								Aliases: z.array(z.string()).optional(),
+								DriverOpts: z.record(z.string(), z.string()).optional(),
+							}),
+						),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			stopGracePeriodSwarm: z
+				.union([z.union([z.number(), z.null()]), z.null()])
+				.optional(),
+			endpointSpecSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Mode: z.string().optional(),
+							Ports: z
+								.array(
+									z.strictObject({
+										Protocol: z.string().optional(),
+										TargetPort: z.number().optional(),
+										PublishedPort: z.number().optional(),
+										PublishMode: z.string().optional(),
+									}),
+								)
+								.optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			ulimitsSwarm: z
+				.union([
+					z.union([
+						z.array(
+							z.strictObject({
+								Name: z.string().min(1),
+								Soft: z.int().gte(-1).lte(9007199254740991),
+								Hard: z.int().gte(-1).lte(9007199254740991),
+							}),
+						),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			replicas: z.number().optional(),
+			createdAt: z.string().optional(),
+			environmentId: z.string().optional(),
+			networkIds: z.union([z.array(z.string()), z.null()]).optional(),
+			detachDokployNetwork: z.boolean().optional(),
+		}),
+		annotations: {
+			title: "Postgres Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "postgres-changePassword",
+		description:
+			"Change the password of a PostgreSQL database. Requires: postgresId, password. [POST /postgres.changePassword]",
+		tag: "postgres",
+		method: "POST",
+		path: "/postgres.changePassword",
+		schema: z.object({
+			postgresId: z.string().min(1),
+			password: z.string().min(1),
+		}),
+		annotations: {
+			title: "Postgres ChangePassword",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "postgres-move",
+		description:
+			"Move a PostgreSQL database to another environment. Requires: postgresId, targetEnvironmentId. [POST /postgres.move]",
+		tag: "postgres",
+		method: "POST",
+		path: "/postgres.move",
+		schema: z.object({
+			postgresId: z.string(),
+			targetEnvironmentId: z.string(),
+		}),
+		annotations: {
+			title: "Postgres Move",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "postgres-rebuild",
+		description:
+			"Rebuild a PostgreSQL database. Requires: postgresId. [POST /postgres.rebuild]",
+		tag: "postgres",
+		method: "POST",
+		path: "/postgres.rebuild",
+		schema: z.object({ postgresId: z.string() }),
+		annotations: {
+			title: "Postgres Rebuild",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "postgres-search",
+		description: "Search PostgreSQL databases. [GET /postgres.search]",
+		tag: "postgres",
+		method: "GET",
+		path: "/postgres.search",
+		schema: z.object({
+			q: z.string().optional(),
+			name: z.string().optional(),
+			appName: z.string().optional(),
+			description: z.string().optional(),
+			projectId: z.string().optional(),
+			environmentId: z.string().optional(),
+			limit: z.number().gte(1).lte(100).default(20),
+			offset: z.number().gte(0).default(0),
+		}),
+		annotations: {
+			title: "Postgres Search",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "postgres-readLogs",
+		description:
+			"Read the logs of a PostgreSQL database. Requires: postgresId. [GET /postgres.readLogs]",
+		tag: "postgres",
+		method: "GET",
+		path: "/postgres.readLogs",
+		schema: z.object({
+			postgresId: z.string().min(1),
+			tail: z.int().gte(1).lte(10000).default(100),
+			since: z.string().regex(new RegExp("^(all|\\d+[smhd])$")).default("all"),
+			search: z.string().optional(),
+		}),
+		annotations: {
+			title: "Postgres ReadLogs",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "previewDeployment-all",
+		description:
+			"List preview deployments. Requires: applicationId. [GET /previewDeployment.all]",
+		tag: "previewDeployment",
+		method: "GET",
+		path: "/previewDeployment.all",
+		schema: z.object({ applicationId: z.string().min(1) }),
+		annotations: {
+			title: "PreviewDeployment All",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "previewDeployment-one",
+		description:
+			"Get a preview deployment by ID. Requires: previewDeploymentId. [GET /previewDeployment.one]",
+		tag: "previewDeployment",
+		method: "GET",
+		path: "/previewDeployment.one",
+		schema: z.object({ previewDeploymentId: z.string() }),
+		annotations: {
+			title: "PreviewDeployment One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "previewDeployment-delete",
+		description:
+			"Delete a preview deployment. Requires: previewDeploymentId. [POST /previewDeployment.delete]",
+		tag: "previewDeployment",
+		method: "POST",
+		path: "/previewDeployment.delete",
+		schema: z.object({ previewDeploymentId: z.string() }),
+		annotations: {
+			title: "PreviewDeployment Delete",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "previewDeployment-redeploy",
+		description:
+			"Redeploy a preview deployment. Requires: previewDeploymentId. [POST /previewDeployment.redeploy]",
+		tag: "previewDeployment",
+		method: "POST",
+		path: "/previewDeployment.redeploy",
+		schema: z.object({
+			previewDeploymentId: z.string(),
+			title: z.string().optional(),
+			description: z.string().optional(),
+		}),
+		annotations: {
+			title: "PreviewDeployment Redeploy",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "project-create",
+		description: "Create a project. Requires: name. [POST /project.create]",
+		tag: "project",
+		method: "POST",
+		path: "/project.create",
+		schema: z.object({
+			name: z.string().min(1),
+			description: z.union([z.string(), z.null()]).optional(),
+			env: z.string().optional(),
+		}),
+		annotations: {
+			title: "Project Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "project-one",
+		description: "Get a project by ID. Requires: projectId. [GET /project.one]",
+		tag: "project",
+		method: "GET",
+		path: "/project.one",
+		schema: z.object({ projectId: z.string().min(1) }),
+		annotations: {
+			title: "Project One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "project-all",
+		description:
+			"List projects, including their environments and services. [GET /project.all]",
+		tag: "project",
+		method: "GET",
+		path: "/project.all",
+		schema: z.object({}),
+		annotations: {
+			title: "Project All",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "project-allForPermissions",
+		description:
+			"All for permissions (project). [GET /project.allForPermissions]",
+		tag: "project",
+		method: "GET",
+		path: "/project.allForPermissions",
+		schema: z.object({}),
+		annotations: {
+			title: "Project AllForPermissions",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "project-homeStats",
+		description: "Home stats (project). [GET /project.homeStats]",
+		tag: "project",
+		method: "GET",
+		path: "/project.homeStats",
+		schema: z.object({}),
+		annotations: {
+			title: "Project HomeStats",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "project-onboardingStatus",
+		description: "Onboarding status (project). [GET /project.onboardingStatus]",
+		tag: "project",
+		method: "GET",
+		path: "/project.onboardingStatus",
+		schema: z.object({}),
+		annotations: {
+			title: "Project OnboardingStatus",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "project-completeOnboarding",
+		description:
+			"Complete onboarding (project). [POST /project.completeOnboarding]",
+		tag: "project",
+		method: "POST",
+		path: "/project.completeOnboarding",
+		schema: z.object({}),
+		annotations: {
+			title: "Project CompleteOnboarding",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "project-search",
+		description: "Search projects. [GET /project.search]",
+		tag: "project",
+		method: "GET",
+		path: "/project.search",
+		schema: z.object({
+			q: z.string().optional(),
+			name: z.string().optional(),
+			description: z.string().optional(),
+			limit: z.number().gte(1).lte(100).default(20),
+			offset: z.number().gte(0).default(0),
+		}),
+		annotations: {
+			title: "Project Search",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "project-remove",
+		description:
+			"Delete a project. Requires: projectId. [POST /project.remove]",
+		tag: "project",
+		method: "POST",
+		path: "/project.remove",
+		schema: z.object({ projectId: z.string().min(1) }),
+		annotations: {
+			title: "Project Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "project-update",
+		description:
+			"Update a project. Requires: projectId. [POST /project.update]",
+		tag: "project",
+		method: "POST",
+		path: "/project.update",
+		schema: z.object({
+			projectId: z.string().min(1),
+			name: z.string().min(1).optional(),
+			description: z.union([z.string(), z.null()]).optional(),
+			createdAt: z.string().optional(),
+			organizationId: z.string().optional(),
+			env: z.string().optional(),
+		}),
+		annotations: {
+			title: "Project Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "project-duplicate",
+		description:
+			"Duplicate a project. Requires: sourceEnvironmentId, name. [POST /project.duplicate]",
+		tag: "project",
+		method: "POST",
+		path: "/project.duplicate",
+		schema: z.object({
+			sourceEnvironmentId: z.string(),
+			name: z.string(),
+			description: z.string().optional(),
+			includeServices: z.boolean().default(true),
+			selectedServices: z
+				.array(
+					z.object({
+						id: z.string(),
+						type: z.enum([
+							"application",
+							"compose",
+							"libsql",
+							"mariadb",
+							"mongo",
+							"mysql",
+							"postgres",
+							"redis",
+						]),
+					}),
+				)
+				.optional(),
+			duplicateInSameProject: z.boolean().default(false),
+		}),
+		annotations: {
+			title: "Project Duplicate",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "redirects-create",
+		description:
+			"Create a redirect rule. Requires: regex, replacement, permanent, applicationId. [POST /redirects.create]",
+		tag: "redirects",
+		method: "POST",
+		path: "/redirects.create",
+		schema: z.object({
+			regex: z.string().min(1),
+			replacement: z.string().min(1),
+			permanent: z.boolean(),
+			applicationId: z.string(),
+		}),
+		annotations: {
+			title: "Redirects Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "redirects-one",
+		description:
+			"Get a redirect rule by ID. Requires: redirectId. [GET /redirects.one]",
+		tag: "redirects",
+		method: "GET",
+		path: "/redirects.one",
+		schema: z.object({ redirectId: z.string().min(1) }),
+		annotations: {
+			title: "Redirects One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "redirects-delete",
+		description:
+			"Delete a redirect rule. Requires: redirectId. [POST /redirects.delete]",
+		tag: "redirects",
+		method: "POST",
+		path: "/redirects.delete",
+		schema: z.object({ redirectId: z.string().min(1) }),
+		annotations: {
+			title: "Redirects Delete",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "redirects-update",
+		description:
+			"Update a redirect rule. Requires: redirectId, regex, replacement, permanent. [POST /redirects.update]",
+		tag: "redirects",
+		method: "POST",
+		path: "/redirects.update",
+		schema: z.object({
+			redirectId: z.string().min(1),
+			regex: z.string().min(1),
+			replacement: z.string().min(1),
+			permanent: z.boolean(),
+		}),
+		annotations: {
+			title: "Redirects Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "redis-create",
+		description:
+			"Create a Redis database. Requires: name, databasePassword, environmentId. [POST /redis.create]",
+		tag: "redis",
+		method: "POST",
+		path: "/redis.create",
+		schema: z.object({
+			name: z.string().min(1),
+			appName: z.string().min(1).max(63).optional(),
+			databasePassword: z.string(),
+			dockerImage: z.string().default("redis:8"),
+			environmentId: z.string(),
+			description: z.union([z.string(), z.null()]).optional(),
+			serverId: z.union([z.string(), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Redis Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "redis-one",
+		description:
+			"Get a Redis database by ID. Requires: redisId. [GET /redis.one]",
+		tag: "redis",
+		method: "GET",
+		path: "/redis.one",
+		schema: z.object({ redisId: z.string().min(1) }),
+		annotations: {
+			title: "Redis One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "redis-start",
+		description:
+			"Start a Redis database. Requires: redisId. [POST /redis.start]",
+		tag: "redis",
+		method: "POST",
+		path: "/redis.start",
+		schema: z.object({ redisId: z.string().min(1) }),
+		annotations: {
+			title: "Redis Start",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "redis-reload",
+		description:
+			"Reload a Redis database. Requires: redisId, appName. [POST /redis.reload]",
+		tag: "redis",
+		method: "POST",
+		path: "/redis.reload",
+		schema: z.object({
+			redisId: z.string(),
+			appName: z.string().min(1).max(63),
+		}),
+		annotations: {
+			title: "Redis Reload",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "redis-stop",
+		description: "Stop a Redis database. Requires: redisId. [POST /redis.stop]",
+		tag: "redis",
+		method: "POST",
+		path: "/redis.stop",
+		schema: z.object({ redisId: z.string().min(1) }),
+		annotations: {
+			title: "Redis Stop",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "redis-saveExternalPort",
+		description:
+			"Set the external port of a Redis database. Requires: redisId, externalPort. [POST /redis.saveExternalPort]",
+		tag: "redis",
+		method: "POST",
+		path: "/redis.saveExternalPort",
+		schema: z.object({
+			redisId: z.string(),
+			externalPort: z.union([z.number(), z.null()]),
+		}),
+		annotations: {
+			title: "Redis SaveExternalPort",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "redis-deploy",
+		description:
+			"Deploy a Redis database. Requires: redisId. [POST /redis.deploy]",
+		tag: "redis",
+		method: "POST",
+		path: "/redis.deploy",
+		schema: z.object({ redisId: z.string() }),
+		annotations: {
+			title: "Redis Deploy",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "redis-changeStatus",
+		description:
+			"Set the status of a Redis database. Requires: redisId, applicationStatus. [POST /redis.changeStatus]",
+		tag: "redis",
+		method: "POST",
+		path: "/redis.changeStatus",
+		schema: z.object({
+			redisId: z.string(),
+			applicationStatus: z.enum(["idle", "running", "done", "error"]),
+		}),
+		annotations: {
+			title: "Redis ChangeStatus",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "redis-remove",
+		description:
+			"Delete a Redis database. Requires: redisId. [POST /redis.remove]",
+		tag: "redis",
+		method: "POST",
+		path: "/redis.remove",
+		schema: z.object({ redisId: z.string().min(1) }),
+		annotations: {
+			title: "Redis Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "redis-saveEnvironment",
+		description:
+			"Replace the environment variables of a Redis database. Overwrites the whole block, so send the complete set of variables. Requires: redisId, env. [POST /redis.saveEnvironment]",
+		tag: "redis",
+		method: "POST",
+		path: "/redis.saveEnvironment",
+		schema: z.object({
+			redisId: z.string(),
+			env: z.union([z.string(), z.null()]),
+		}),
+		annotations: {
+			title: "Redis SaveEnvironment",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "redis-update",
+		description:
+			"Update a Redis database. Requires: redisId. [POST /redis.update]",
+		tag: "redis",
+		method: "POST",
+		path: "/redis.update",
+		schema: z.object({
+			redisId: z.string().min(1),
+			name: z.string().min(1).optional(),
+			appName: z.string().min(1).max(63).optional(),
+			description: z.union([z.string(), z.null()]).optional(),
+			databasePassword: z.string().optional(),
+			dockerImage: z.string().optional(),
+			command: z.union([z.string(), z.null()]).optional(),
+			args: z.union([z.array(z.string()), z.null()]).optional(),
+			env: z.union([z.string(), z.null()]).optional(),
+			memoryReservation: z.union([z.string(), z.null()]).optional(),
+			memoryLimit: z.union([z.string(), z.null()]).optional(),
+			cpuReservation: z.union([z.string(), z.null()]).optional(),
+			cpuLimit: z.union([z.string(), z.null()]).optional(),
+			externalPort: z.union([z.number(), z.null()]).optional(),
+			createdAt: z.string().optional(),
+			applicationStatus: z
+				.enum(["idle", "running", "done", "error"])
+				.optional(),
+			healthCheckSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Test: z.array(z.string()).optional(),
+							Interval: z.number().optional(),
+							Timeout: z.number().optional(),
+							StartPeriod: z.number().optional(),
+							Retries: z.number().optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			restartPolicySwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Condition: z.string().optional(),
+							Delay: z.number().optional(),
+							MaxAttempts: z.number().optional(),
+							Window: z.number().optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			placementSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Constraints: z.array(z.string()).optional(),
+							Preferences: z
+								.array(
+									z.strictObject({
+										Spread: z.object({ SpreadDescriptor: z.string() }),
+									}),
+								)
+								.optional(),
+							MaxReplicas: z.number().optional(),
+							Platforms: z
+								.array(
+									z.strictObject({ Architecture: z.string(), OS: z.string() }),
+								)
+								.optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			updateConfigSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Parallelism: z.number(),
+							Delay: z.number().optional(),
+							FailureAction: z.string().optional(),
+							Monitor: z.number().optional(),
+							MaxFailureRatio: z.number().optional(),
+							Order: z.string(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			rollbackConfigSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Parallelism: z.number(),
+							Delay: z.number().optional(),
+							FailureAction: z.string().optional(),
+							Monitor: z.number().optional(),
+							MaxFailureRatio: z.number().optional(),
+							Order: z.string(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			modeSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Replicated: z
+								.strictObject({ Replicas: z.number().optional() })
+								.optional(),
+							Global: z.object({}).optional(),
+							ReplicatedJob: z
+								.strictObject({
+									MaxConcurrent: z.number().optional(),
+									TotalCompletions: z.number().optional(),
+								})
+								.optional(),
+							GlobalJob: z.object({}).optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			labelsSwarm: z
+				.union([
+					z.union([z.record(z.string(), z.string()), z.null()]),
+					z.null(),
+				])
+				.optional(),
+			networkSwarm: z
+				.union([
+					z.union([
+						z.array(
+							z.strictObject({
+								Target: z.string().optional(),
+								Aliases: z.array(z.string()).optional(),
+								DriverOpts: z.record(z.string(), z.string()).optional(),
+							}),
+						),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			stopGracePeriodSwarm: z
+				.union([z.union([z.number(), z.null()]), z.null()])
+				.optional(),
+			endpointSpecSwarm: z
+				.union([
+					z.union([
+						z.strictObject({
+							Mode: z.string().optional(),
+							Ports: z
+								.array(
+									z.strictObject({
+										Protocol: z.string().optional(),
+										TargetPort: z.number().optional(),
+										PublishedPort: z.number().optional(),
+										PublishMode: z.string().optional(),
+									}),
+								)
+								.optional(),
+						}),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			ulimitsSwarm: z
+				.union([
+					z.union([
+						z.array(
+							z.strictObject({
+								Name: z.string().min(1),
+								Soft: z.int().gte(-1).lte(9007199254740991),
+								Hard: z.int().gte(-1).lte(9007199254740991),
+							}),
+						),
+						z.null(),
+					]),
+					z.null(),
+				])
+				.optional(),
+			replicas: z.number().optional(),
+			environmentId: z.string().optional(),
+			networkIds: z.union([z.array(z.string()), z.null()]).optional(),
+			detachDokployNetwork: z.boolean().optional(),
+		}),
+		annotations: {
+			title: "Redis Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "redis-changePassword",
+		description:
+			"Change the password of a Redis database. Requires: redisId, password. [POST /redis.changePassword]",
+		tag: "redis",
+		method: "POST",
+		path: "/redis.changePassword",
+		schema: z.object({
+			redisId: z.string().min(1),
+			password: z.string().min(1),
+		}),
+		annotations: {
+			title: "Redis ChangePassword",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "redis-move",
+		description:
+			"Move a Redis database to another environment. Requires: redisId, targetEnvironmentId. [POST /redis.move]",
+		tag: "redis",
+		method: "POST",
+		path: "/redis.move",
+		schema: z.object({ redisId: z.string(), targetEnvironmentId: z.string() }),
+		annotations: {
+			title: "Redis Move",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "redis-rebuild",
+		description:
+			"Rebuild a Redis database. Requires: redisId. [POST /redis.rebuild]",
+		tag: "redis",
+		method: "POST",
+		path: "/redis.rebuild",
+		schema: z.object({ redisId: z.string() }),
+		annotations: {
+			title: "Redis Rebuild",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "redis-search",
+		description: "Search Redis databases. [GET /redis.search]",
+		tag: "redis",
+		method: "GET",
+		path: "/redis.search",
+		schema: z.object({
+			q: z.string().optional(),
+			name: z.string().optional(),
+			appName: z.string().optional(),
+			description: z.string().optional(),
+			projectId: z.string().optional(),
+			environmentId: z.string().optional(),
+			limit: z.number().gte(1).lte(100).default(20),
+			offset: z.number().gte(0).default(0),
+		}),
+		annotations: {
+			title: "Redis Search",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "redis-readLogs",
+		description:
+			"Read the logs of a Redis database. Requires: redisId. [GET /redis.readLogs]",
+		tag: "redis",
+		method: "GET",
+		path: "/redis.readLogs",
+		schema: z.object({
+			redisId: z.string().min(1),
+			tail: z.int().gte(1).lte(10000).default(100),
+			since: z.string().regex(new RegExp("^(all|\\d+[smhd])$")).default("all"),
+			search: z.string().optional(),
+		}),
+		annotations: {
+			title: "Redis ReadLogs",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "registry-create",
+		description:
+			"Create a Docker registry. Requires: registryName, username, password, registryUrl, registryType, imagePrefix. [POST /registry.create]",
+		tag: "registry",
+		method: "POST",
+		path: "/registry.create",
+		schema: z.object({
+			registryName: z.string().min(1),
+			username: z.string().min(1),
+			password: z.string().min(1),
+			registryUrl: z.string(),
+			registryType: z.enum(["cloud"]),
+			imagePrefix: z.union([z.string(), z.null()]),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Registry Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "registry-remove",
+		description:
+			"Delete a Docker registry. Requires: registryId. [POST /registry.remove]",
+		tag: "registry",
+		method: "POST",
+		path: "/registry.remove",
+		schema: z.object({ registryId: z.string().min(1) }),
+		annotations: {
+			title: "Registry Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "registry-update",
+		description:
+			"Update a Docker registry. Requires: registryId. [POST /registry.update]",
+		tag: "registry",
+		method: "POST",
+		path: "/registry.update",
+		schema: z.object({
+			registryId: z.string().min(1),
+			registryName: z.string().min(1).optional(),
+			imagePrefix: z
+				.union([z.union([z.string(), z.null()]), z.null()])
+				.optional(),
+			username: z.string().min(1).optional(),
+			password: z.string().min(1).optional(),
+			registryUrl: z.string().optional(),
+			createdAt: z.string().optional(),
+			registryType: z.enum(["cloud"]).optional(),
+			organizationId: z.string().min(1).optional(),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Registry Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "registry-all",
+		description: "List Docker registries. [GET /registry.all]",
+		tag: "registry",
+		method: "GET",
+		path: "/registry.all",
+		schema: z.object({}),
+		annotations: {
+			title: "Registry All",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "registry-one",
+		description:
+			"Get a Docker registry by ID. Requires: registryId. [GET /registry.one]",
+		tag: "registry",
+		method: "GET",
+		path: "/registry.one",
+		schema: z.object({ registryId: z.string().min(1) }),
+		annotations: {
+			title: "Registry One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "registry-testRegistry",
+		description:
+			"Test registry (Docker registry). Requires: username, password, registryUrl, registryType. [POST /registry.testRegistry]",
+		tag: "registry",
+		method: "POST",
+		path: "/registry.testRegistry",
+		schema: z.object({
+			registryName: z.string().optional(),
+			username: z.string().min(1),
+			password: z.string().min(1),
+			registryUrl: z.string(),
+			registryType: z.enum(["cloud"]),
+			imagePrefix: z.union([z.string(), z.null()]).optional(),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Registry TestRegistry",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "registry-testRegistryById",
+		description:
+			"Test registry by ID (Docker registry). [POST /registry.testRegistryById]",
+		tag: "registry",
+		method: "POST",
+		path: "/registry.testRegistryById",
+		schema: z.object({
+			registryId: z.string().min(1).optional(),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Registry TestRegistryById",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "security-create",
+		description:
+			"Create a basic-auth credential. Requires: applicationId, username, password. [POST /security.create]",
+		tag: "security",
+		method: "POST",
+		path: "/security.create",
+		schema: z.object({
+			applicationId: z.string(),
+			username: z.string().min(1),
+			password: z.string().min(1),
+		}),
+		annotations: {
+			title: "Security Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "security-one",
+		description:
+			"Get a basic-auth credential by ID. Requires: securityId. [GET /security.one]",
+		tag: "security",
+		method: "GET",
+		path: "/security.one",
+		schema: z.object({ securityId: z.string().min(1) }),
+		annotations: {
+			title: "Security One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "security-delete",
+		description:
+			"Delete a basic-auth credential. Requires: securityId. [POST /security.delete]",
+		tag: "security",
+		method: "POST",
+		path: "/security.delete",
+		schema: z.object({ securityId: z.string().min(1) }),
+		annotations: {
+			title: "Security Delete",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "security-update",
+		description:
+			"Update a basic-auth credential. Requires: securityId, username, password. [POST /security.update]",
+		tag: "security",
+		method: "POST",
+		path: "/security.update",
+		schema: z.object({
+			securityId: z.string().min(1),
+			username: z.string().min(1),
+			password: z.string().min(1),
+		}),
+		annotations: {
+			title: "Security Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "server-create",
+		description:
+			"Create a server. Requires: name, description, ipAddress, port, username, sshKeyId, serverType. [POST /server.create]",
+		tag: "server",
+		method: "POST",
+		path: "/server.create",
+		schema: z.object({
+			name: z.string().min(1),
+			description: z.union([z.string(), z.null()]),
+			ipAddress: z.string(),
+			port: z.number(),
+			username: z.string(),
+			sshKeyId: z.union([z.string(), z.null()]),
+			serverType: z.enum(["deploy", "build"]),
+			enableDockerCleanup: z.boolean().default(true),
+		}),
+		annotations: {
+			title: "Server Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "server-one",
+		description: "Get a server by ID. Requires: serverId. [GET /server.one]",
+		tag: "server",
+		method: "GET",
+		path: "/server.one",
+		schema: z.object({ serverId: z.string().min(1) }),
+		annotations: {
+			title: "Server One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "server-getDefaultCommand",
+		description:
+			"Get default command (server). Requires: serverId. [GET /server.getDefaultCommand]",
+		tag: "server",
+		method: "GET",
+		path: "/server.getDefaultCommand",
+		schema: z.object({ serverId: z.string().min(1) }),
+		annotations: {
+			title: "Server GetDefaultCommand",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "server-getServices",
+		description:
+			"Get services (server). Requires: serverId. [GET /server.getServices]",
+		tag: "server",
+		method: "GET",
+		path: "/server.getServices",
+		schema: z.object({ serverId: z.string().min(1) }),
+		annotations: {
+			title: "Server GetServices",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "server-all",
+		description: "List servers. [GET /server.all]",
+		tag: "server",
+		method: "GET",
+		path: "/server.all",
+		schema: z.object({}),
+		annotations: {
+			title: "Server All",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "server-allForPermissions",
+		description:
+			"All for permissions (server). [GET /server.allForPermissions]",
+		tag: "server",
+		method: "GET",
+		path: "/server.allForPermissions",
+		schema: z.object({}),
+		annotations: {
+			title: "Server AllForPermissions",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "server-count",
+		description: "Count (server). [GET /server.count]",
+		tag: "server",
+		method: "GET",
+		path: "/server.count",
+		schema: z.object({}),
+		annotations: {
+			title: "Server Count",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "server-withSSHKey",
+		description: "With SSH key (server). [GET /server.withSSHKey]",
+		tag: "server",
+		method: "GET",
+		path: "/server.withSSHKey",
+		schema: z.object({}),
+		annotations: {
+			title: "Server WithSSHKey",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "server-buildServers",
+		description: "Build servers (server). [GET /server.buildServers]",
+		tag: "server",
+		method: "GET",
+		path: "/server.buildServers",
+		schema: z.object({}),
+		annotations: {
+			title: "Server BuildServers",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "server-setup",
+		description: "Setup (server). Requires: serverId. [POST /server.setup]",
+		tag: "server",
+		method: "POST",
+		path: "/server.setup",
+		schema: z.object({ serverId: z.string().min(1) }),
+		annotations: {
+			title: "Server Setup",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "server-validate",
+		description:
+			"Validate (server). Requires: serverId. [GET /server.validate]",
+		tag: "server",
+		method: "GET",
+		path: "/server.validate",
+		schema: z.object({ serverId: z.string().min(1) }),
+		annotations: {
+			title: "Server Validate",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "server-security",
+		description:
+			"Security (server). Requires: serverId. [GET /server.security]",
+		tag: "server",
+		method: "GET",
+		path: "/server.security",
+		schema: z.object({ serverId: z.string().min(1) }),
+		annotations: {
+			title: "Server Security",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "server-setupMonitoring",
+		description:
+			"Setup monitoring (server). Requires: serverId, metricsConfig. [POST /server.setupMonitoring]",
+		tag: "server",
+		method: "POST",
+		path: "/server.setupMonitoring",
+		schema: z.object({
+			serverId: z.string().min(1),
+			metricsConfig: z.object({
+				server: z.object({
+					refreshRate: z.number().gte(2),
+					port: z.number().gte(1),
+					token: z.string(),
+					urlCallback: z.url(),
+					retentionDays: z.number().gte(1),
+					cronJob: z.string().min(1),
+					thresholds: z.object({
+						cpu: z.number().gte(0),
+						memory: z.number().gte(0),
+					}),
+				}),
+				containers: z.object({
+					refreshRate: z.number().gte(2),
+					services: z.object({
+						include: z.array(z.string()).optional(),
+						exclude: z.array(z.string()).optional(),
+					}),
+				}),
+			}),
+		}),
+		annotations: {
+			title: "Server SetupMonitoring",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "server-remove",
+		description: "Delete a server. Requires: serverId. [POST /server.remove]",
+		tag: "server",
+		method: "POST",
+		path: "/server.remove",
+		schema: z.object({ serverId: z.string().min(1) }),
+		annotations: {
+			title: "Server Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "server-update",
+		description:
+			"Update a server. Requires: name, description, serverId, ipAddress, port, username, sshKeyId, serverType. [POST /server.update]",
+		tag: "server",
+		method: "POST",
+		path: "/server.update",
+		schema: z.object({
+			name: z.string().min(1),
+			description: z.union([z.string(), z.null()]),
+			serverId: z.string().min(1),
+			ipAddress: z.string(),
+			port: z.number(),
+			username: z.string(),
+			sshKeyId: z.union([z.string(), z.null()]),
+			serverType: z.enum(["deploy", "build"]),
+			enableDockerCleanup: z.boolean().default(true),
+			command: z.string().optional(),
+		}),
+		annotations: {
+			title: "Server Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "server-updateBuildsConcurrency",
+		description:
+			"Update builds concurrency (server). Requires: serverId, buildsConcurrency. [POST /server.updateBuildsConcurrency]",
+		tag: "server",
+		method: "POST",
+		path: "/server.updateBuildsConcurrency",
+		schema: z.object({
+			serverId: z.string().min(1),
+			buildsConcurrency: z.int().gte(1).lte(100),
+		}),
+		annotations: {
+			title: "Server UpdateBuildsConcurrency",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "server-publicIp",
+		description: "Public IP (server). [GET /server.publicIp]",
+		tag: "server",
+		method: "GET",
+		path: "/server.publicIp",
+		schema: z.object({}),
+		annotations: {
+			title: "Server PublicIp",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "server-getServerTime",
+		description: "Get server time (server). [GET /server.getServerTime]",
+		tag: "server",
+		method: "GET",
+		path: "/server.getServerTime",
+		schema: z.object({}),
+		annotations: {
+			title: "Server GetServerTime",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "server-getServerMetrics",
+		description:
+			"Get server metrics (server). Requires: url, token, dataPoints. [GET /server.getServerMetrics]",
+		tag: "server",
+		method: "GET",
+		path: "/server.getServerMetrics",
+		schema: z.object({
+			url: z.string(),
+			token: z.string(),
+			dataPoints: z.string(),
+		}),
+		annotations: {
+			title: "Server GetServerMetrics",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-getWebServerSettings",
+		description:
+			"Get web server settings (settings). [GET /settings.getWebServerSettings]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.getWebServerSettings",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings GetWebServerSettings",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-reloadServer",
+		description: "Reload server (settings). [POST /settings.reloadServer]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.reloadServer",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings ReloadServer",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-cleanAllDeploymentQueue",
+		description:
+			"Clean all deployment queue (settings). [POST /settings.cleanAllDeploymentQueue]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.cleanAllDeploymentQueue",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings CleanAllDeploymentQueue",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-reloadTraefik",
+		description: "Reload Traefik (settings). [POST /settings.reloadTraefik]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.reloadTraefik",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Settings ReloadTraefik",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-toggleDashboard",
+		description:
+			"Toggle dashboard (settings). [POST /settings.toggleDashboard]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.toggleDashboard",
+		schema: z.object({
+			enableDashboard: z.boolean().optional(),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Settings ToggleDashboard",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-cleanUnusedImages",
+		description:
+			"Clean unused images (settings). [POST /settings.cleanUnusedImages]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.cleanUnusedImages",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Settings CleanUnusedImages",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-cleanUnusedVolumes",
+		description:
+			"Clean unused volumes (settings). [POST /settings.cleanUnusedVolumes]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.cleanUnusedVolumes",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Settings CleanUnusedVolumes",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-cleanStoppedContainers",
+		description:
+			"Clean stopped containers (settings). [POST /settings.cleanStoppedContainers]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.cleanStoppedContainers",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Settings CleanStoppedContainers",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-cleanDockerBuilder",
+		description:
+			"Clean Docker builder (settings). [POST /settings.cleanDockerBuilder]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.cleanDockerBuilder",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Settings CleanDockerBuilder",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-cleanDockerPrune",
+		description:
+			"Clean Docker prune (settings). [POST /settings.cleanDockerPrune]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.cleanDockerPrune",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Settings CleanDockerPrune",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-cleanAll",
+		description: "Clean all (settings). [POST /settings.cleanAll]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.cleanAll",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Settings CleanAll",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-cleanMonitoring",
+		description:
+			"Clean monitoring (settings). [POST /settings.cleanMonitoring]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.cleanMonitoring",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings CleanMonitoring",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-getDockerDiskUsage",
+		description:
+			"Get Docker disk usage (settings). [GET /settings.getDockerDiskUsage]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.getDockerDiskUsage",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings GetDockerDiskUsage",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-saveSSHPrivateKey",
+		description:
+			"Save SSH private key (settings). Requires: sshPrivateKey. [POST /settings.saveSSHPrivateKey]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.saveSSHPrivateKey",
+		schema: z.object({ sshPrivateKey: z.string() }),
+		annotations: {
+			title: "Settings SaveSSHPrivateKey",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-assignDomainServer",
+		description:
+			"Assign domain server (settings). Requires: host, certificateType. [POST /settings.assignDomainServer]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.assignDomainServer",
+		schema: z.object({
+			host: z.string(),
+			certificateType: z.enum(["letsencrypt", "none", "custom"]),
+			letsEncryptEmail: z
+				.union([z.union([z.email(), z.literal("")]), z.null()])
+				.optional(),
+			https: z.boolean().optional(),
+		}),
+		annotations: {
+			title: "Settings AssignDomainServer",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-cleanSSHPrivateKey",
+		description:
+			"Clean SSH private key (settings). [POST /settings.cleanSSHPrivateKey]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.cleanSSHPrivateKey",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings CleanSSHPrivateKey",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-updateDockerCleanup",
+		description:
+			"Update Docker cleanup (settings). Requires: enableDockerCleanup. [POST /settings.updateDockerCleanup]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.updateDockerCleanup",
+		schema: z.object({
+			enableDockerCleanup: z.boolean(),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Settings UpdateDockerCleanup",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-updateRemoteServersOnly",
+		description:
+			"Update remote servers only (settings). Requires: remoteServersOnly. [POST /settings.updateRemoteServersOnly]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.updateRemoteServersOnly",
+		schema: z.object({ remoteServersOnly: z.boolean() }),
+		annotations: {
+			title: "Settings UpdateRemoteServersOnly",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-updateBuildsConcurrency",
+		description:
+			"Update builds concurrency (settings). Requires: buildsConcurrency. [POST /settings.updateBuildsConcurrency]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.updateBuildsConcurrency",
+		schema: z.object({ buildsConcurrency: z.int().gte(1).lte(100) }),
+		annotations: {
+			title: "Settings UpdateBuildsConcurrency",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-updateEnforceSSO",
+		description:
+			"Update enforce SSO (settings). Requires: enforceSSO. [POST /settings.updateEnforceSSO]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.updateEnforceSSO",
+		schema: z.object({ enforceSSO: z.boolean() }),
+		annotations: {
+			title: "Settings UpdateEnforceSSO",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-readTraefikConfig",
+		description:
+			"Read Traefik config (settings). [GET /settings.readTraefikConfig]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.readTraefikConfig",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings ReadTraefikConfig",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-updateTraefikConfig",
+		description:
+			"Update Traefik config (settings). Requires: traefikConfig. [POST /settings.updateTraefikConfig]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.updateTraefikConfig",
+		schema: z.object({ traefikConfig: z.string().min(1) }),
+		annotations: {
+			title: "Settings UpdateTraefikConfig",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-readWebServerTraefikConfig",
+		description:
+			"Read web server Traefik config (settings). [GET /settings.readWebServerTraefikConfig]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.readWebServerTraefikConfig",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings ReadWebServerTraefikConfig",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-updateWebServerTraefikConfig",
+		description:
+			"Update web server Traefik config (settings). Requires: traefikConfig. [POST /settings.updateWebServerTraefikConfig]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.updateWebServerTraefikConfig",
+		schema: z.object({ traefikConfig: z.string().min(1) }),
+		annotations: {
+			title: "Settings UpdateWebServerTraefikConfig",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-readMiddlewareTraefikConfig",
+		description:
+			"Read middleware Traefik config (settings). [GET /settings.readMiddlewareTraefikConfig]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.readMiddlewareTraefikConfig",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings ReadMiddlewareTraefikConfig",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-updateMiddlewareTraefikConfig",
+		description:
+			"Update middleware Traefik config (settings). Requires: traefikConfig. [POST /settings.updateMiddlewareTraefikConfig]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.updateMiddlewareTraefikConfig",
+		schema: z.object({ traefikConfig: z.string().min(1) }),
+		annotations: {
+			title: "Settings UpdateMiddlewareTraefikConfig",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-getUpdateData",
+		description: "Get update data (settings). [POST /settings.getUpdateData]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.getUpdateData",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings GetUpdateData",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-updateServer",
+		description: "Update server (settings). [POST /settings.updateServer]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.updateServer",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings UpdateServer",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-getDokployVersion",
+		description:
+			"Get dokploy version (settings). [GET /settings.getDokployVersion]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.getDokployVersion",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings GetDokployVersion",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-getReleaseTag",
+		description: "Get release tag (settings). [GET /settings.getReleaseTag]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.getReleaseTag",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings GetReleaseTag",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-readDirectories",
+		description: "Read directories (settings). [GET /settings.readDirectories]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.readDirectories",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Settings ReadDirectories",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-updateTraefikFile",
+		description:
+			"Update Traefik file (settings). Requires: path, traefikConfig. [POST /settings.updateTraefikFile]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.updateTraefikFile",
+		schema: z.object({
+			path: z.string().min(1),
+			traefikConfig: z.string().min(1),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Settings UpdateTraefikFile",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-readTraefikFile",
+		description:
+			"Read Traefik file (settings). Requires: path. [GET /settings.readTraefikFile]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.readTraefikFile",
+		schema: z.object({
+			path: z.string().min(1),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Settings ReadTraefikFile",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-getIp",
+		description: "Get IP (settings). [GET /settings.getIp]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.getIp",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings GetIp",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-updateServerIp",
+		description:
+			"Update server IP (settings). Requires: serverIp. [POST /settings.updateServerIp]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.updateServerIp",
+		schema: z.object({ serverIp: z.string() }),
+		annotations: {
+			title: "Settings UpdateServerIp",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-getOpenApiDocument",
+		description:
+			"Get open API document (settings). [GET /settings.getOpenApiDocument]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.getOpenApiDocument",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings GetOpenApiDocument",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-readTraefikEnv",
+		description: "Read Traefik env (settings). [GET /settings.readTraefikEnv]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.readTraefikEnv",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Settings ReadTraefikEnv",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-writeTraefikEnv",
+		description:
+			"Write Traefik env (settings). Requires: env. [POST /settings.writeTraefikEnv]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.writeTraefikEnv",
+		schema: z.object({ env: z.string(), serverId: z.string().optional() }),
+		annotations: {
+			title: "Settings WriteTraefikEnv",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-haveTraefikDashboardPortEnabled",
+		description:
+			"Have Traefik dashboard port enabled (settings). [GET /settings.haveTraefikDashboardPortEnabled]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.haveTraefikDashboardPortEnabled",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Settings HaveTraefikDashboardPortEnabled",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-haveActivateRequests",
+		description:
+			"Have activate requests (settings). [GET /settings.haveActivateRequests]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.haveActivateRequests",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings HaveActivateRequests",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-toggleRequests",
+		description:
+			"Toggle requests (settings). Requires: enable. [POST /settings.toggleRequests]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.toggleRequests",
+		schema: z.object({ enable: z.boolean() }),
+		annotations: {
+			title: "Settings ToggleRequests",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-isCloud",
+		description: "Is cloud (settings). [GET /settings.isCloud]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.isCloud",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings IsCloud",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-isUserSubscribed",
+		description:
+			"Is user subscribed (settings). [GET /settings.isUserSubscribed]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.isUserSubscribed",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings IsUserSubscribed",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-health",
+		description: "Health (settings). [GET /settings.health]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.health",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings Health",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-checkInfrastructureHealth",
+		description:
+			"Check infrastructure health (settings). [GET /settings.checkInfrastructureHealth]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.checkInfrastructureHealth",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings CheckInfrastructureHealth",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-setupGPU",
+		description: "Setup GPU (settings). [POST /settings.setupGPU]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.setupGPU",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Settings SetupGPU",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-checkGPUStatus",
+		description: "Check GPU status (settings). [GET /settings.checkGPUStatus]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.checkGPUStatus",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Settings CheckGPUStatus",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-updateTraefikPorts",
+		description:
+			"Update Traefik ports (settings). Requires: additionalPorts. [POST /settings.updateTraefikPorts]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.updateTraefikPorts",
+		schema: z.object({
+			serverId: z.string().optional(),
+			additionalPorts: z.array(
+				z.object({
+					targetPort: z.number(),
+					publishedPort: z.number(),
+					protocol: z.enum(["tcp", "udp", "sctp"]),
+				}),
+			),
+		}),
+		annotations: {
+			title: "Settings UpdateTraefikPorts",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-getTraefikPorts",
+		description:
+			"Get Traefik ports (settings). [GET /settings.getTraefikPorts]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.getTraefikPorts",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Settings GetTraefikPorts",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-updateLogCleanup",
+		description:
+			"Update log cleanup (settings). Requires: cronExpression. [POST /settings.updateLogCleanup]",
+		tag: "settings",
+		method: "POST",
+		path: "/settings.updateLogCleanup",
+		schema: z.object({ cronExpression: z.union([z.string(), z.null()]) }),
+		annotations: {
+			title: "Settings UpdateLogCleanup",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-getLogCleanupStatus",
+		description:
+			"Get log cleanup status (settings). [GET /settings.getLogCleanupStatus]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.getLogCleanupStatus",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings GetLogCleanupStatus",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "settings-getDokployCloudIps",
+		description:
+			"Get dokploy cloud ips (settings). [GET /settings.getDokployCloudIps]",
+		tag: "settings",
+		method: "GET",
+		path: "/settings.getDokployCloudIps",
+		schema: z.object({}),
+		annotations: {
+			title: "Settings GetDokployCloudIps",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "sshKey-create",
+		description:
+			"Create an SSH key. Requires: name, privateKey, publicKey, organizationId. [POST /sshKey.create]",
+		tag: "sshKey",
+		method: "POST",
+		path: "/sshKey.create",
+		schema: z.object({
+			name: z.string().min(1),
+			description: z.union([z.string(), z.null()]).optional(),
+			privateKey: z.string(),
+			publicKey: z.string(),
+			organizationId: z.string(),
+		}),
+		annotations: {
+			title: "SshKey Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "sshKey-remove",
+		description: "Delete an SSH key. Requires: sshKeyId. [POST /sshKey.remove]",
+		tag: "sshKey",
+		method: "POST",
+		path: "/sshKey.remove",
+		schema: z.object({ sshKeyId: z.string() }),
+		annotations: {
+			title: "SshKey Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "sshKey-one",
+		description: "Get an SSH key by ID. Requires: sshKeyId. [GET /sshKey.one]",
+		tag: "sshKey",
+		method: "GET",
+		path: "/sshKey.one",
+		schema: z.object({ sshKeyId: z.string().min(1) }),
+		annotations: {
+			title: "SshKey One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "sshKey-all",
+		description: "List SSH keys. [GET /sshKey.all]",
+		tag: "sshKey",
+		method: "GET",
+		path: "/sshKey.all",
+		schema: z.object({}),
+		annotations: {
+			title: "SshKey All",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "sshKey-allForApps",
+		description: "All for apps (SSH key). [GET /sshKey.allForApps]",
+		tag: "sshKey",
+		method: "GET",
+		path: "/sshKey.allForApps",
+		schema: z.object({}),
+		annotations: {
+			title: "SshKey AllForApps",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "sshKey-generate",
+		description: "Generate (SSH key). [POST /sshKey.generate]",
+		tag: "sshKey",
+		method: "POST",
+		path: "/sshKey.generate",
+		schema: z.object({ type: z.enum(["rsa", "ed25519"]).optional() }),
+		annotations: {
+			title: "SshKey Generate",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "sshKey-update",
+		description: "Update an SSH key. Requires: sshKeyId. [POST /sshKey.update]",
+		tag: "sshKey",
+		method: "POST",
+		path: "/sshKey.update",
+		schema: z.object({
+			name: z.string().min(1).optional(),
+			description: z.union([z.string(), z.null()]).optional(),
+			lastUsedAt: z.union([z.string(), z.null()]).optional(),
+			sshKeyId: z.string(),
+		}),
+		annotations: {
+			title: "SshKey Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "stripe-getCurrentPlan",
+		description: "Get current plan (Stripe). [GET /stripe.getCurrentPlan]",
+		tag: "stripe",
+		method: "GET",
+		path: "/stripe.getCurrentPlan",
+		schema: z.object({}),
+		annotations: {
+			title: "Stripe GetCurrentPlan",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "stripe-getBillingStatus",
+		description: "Get billing status (Stripe). [GET /stripe.getBillingStatus]",
+		tag: "stripe",
+		method: "GET",
+		path: "/stripe.getBillingStatus",
+		schema: z.object({}),
+		annotations: {
+			title: "Stripe GetBillingStatus",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "stripe-startFreeTrial",
+		description:
+			"Start free trial (Stripe). Requires: tier. [POST /stripe.startFreeTrial]",
+		tag: "stripe",
+		method: "POST",
+		path: "/stripe.startFreeTrial",
+		schema: z.object({ tier: z.enum(["hobby", "startup"]) }),
+		annotations: {
+			title: "Stripe StartFreeTrial",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "stripe-getProducts",
+		description: "Get products (Stripe). [GET /stripe.getProducts]",
+		tag: "stripe",
+		method: "GET",
+		path: "/stripe.getProducts",
+		schema: z.object({}),
+		annotations: {
+			title: "Stripe GetProducts",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "stripe-createCheckoutSession",
+		description:
+			"Create checkout session (Stripe). Requires: tier, productId, serverQuantity, isAnnual. [POST /stripe.createCheckoutSession]",
+		tag: "stripe",
+		method: "POST",
+		path: "/stripe.createCheckoutSession",
+		schema: z.object({
+			tier: z.enum(["legacy", "hobby", "startup"]),
+			productId: z.string(),
+			serverQuantity: z.number().gte(1),
+			isAnnual: z.boolean(),
+		}),
+		annotations: {
+			title: "Stripe CreateCheckoutSession",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "stripe-createCustomerPortalSession",
+		description:
+			"Create customer portal session (Stripe). [POST /stripe.createCustomerPortalSession]",
+		tag: "stripe",
+		method: "POST",
+		path: "/stripe.createCustomerPortalSession",
+		schema: z.object({}),
+		annotations: {
+			title: "Stripe CreateCustomerPortalSession",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "stripe-upgradeSubscription",
+		description:
+			"Upgrade subscription (Stripe). Requires: tier, serverQuantity, isAnnual. [POST /stripe.upgradeSubscription]",
+		tag: "stripe",
+		method: "POST",
+		path: "/stripe.upgradeSubscription",
+		schema: z.object({
+			tier: z.enum(["hobby", "startup"]),
+			serverQuantity: z.number().gte(1),
+			isAnnual: z.boolean(),
+		}),
+		annotations: {
+			title: "Stripe UpgradeSubscription",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "stripe-canCreateMoreServers",
+		description:
+			"Can create more servers (Stripe). [GET /stripe.canCreateMoreServers]",
+		tag: "stripe",
+		method: "GET",
+		path: "/stripe.canCreateMoreServers",
+		schema: z.object({}),
+		annotations: {
+			title: "Stripe CanCreateMoreServers",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "stripe-updateInvoiceNotifications",
+		description:
+			"Update invoice notifications (Stripe). Requires: enabled. [POST /stripe.updateInvoiceNotifications]",
+		tag: "stripe",
+		method: "POST",
+		path: "/stripe.updateInvoiceNotifications",
+		schema: z.object({ enabled: z.boolean() }),
+		annotations: {
+			title: "Stripe UpdateInvoiceNotifications",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "stripe-getInvoices",
+		description: "Get invoices (Stripe). [GET /stripe.getInvoices]",
+		tag: "stripe",
+		method: "GET",
+		path: "/stripe.getInvoices",
+		schema: z.object({}),
+		annotations: {
+			title: "Stripe GetInvoices",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "swarm-getNodes",
+		description: "Get nodes (swarm). [GET /swarm.getNodes]",
+		tag: "swarm",
+		method: "GET",
+		path: "/swarm.getNodes",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Swarm GetNodes",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "swarm-getNodeInfo",
+		description:
+			"Get node info (swarm). Requires: nodeId. [GET /swarm.getNodeInfo]",
+		tag: "swarm",
+		method: "GET",
+		path: "/swarm.getNodeInfo",
+		schema: z.object({ nodeId: z.string(), serverId: z.string().optional() }),
+		annotations: {
+			title: "Swarm GetNodeInfo",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "swarm-getNodeApps",
+		description: "Get node apps (swarm). [GET /swarm.getNodeApps]",
+		tag: "swarm",
+		method: "GET",
+		path: "/swarm.getNodeApps",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Swarm GetNodeApps",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "swarm-getContainerStats",
+		description: "Get container stats (swarm). [GET /swarm.getContainerStats]",
+		tag: "swarm",
+		method: "GET",
+		path: "/swarm.getContainerStats",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Swarm GetContainerStats",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-all",
+		description: "List users. [GET /user.all]",
+		tag: "user",
+		method: "GET",
+		path: "/user.all",
+		schema: z.object({}),
+		annotations: {
+			title: "User All",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-one",
+		description: "Get a user by ID. Requires: userId. [GET /user.one]",
+		tag: "user",
+		method: "GET",
+		path: "/user.one",
+		schema: z.object({ userId: z.string() }),
+		annotations: {
+			title: "User One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-session",
+		description: "Session (user). [GET /user.session]",
+		tag: "user",
+		method: "GET",
+		path: "/user.session",
+		schema: z.object({}),
+		annotations: {
+			title: "User Session",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-get",
+		description: "Get (user). [GET /user.get]",
+		tag: "user",
+		method: "GET",
+		path: "/user.get",
+		schema: z.object({}),
+		annotations: {
+			title: "User Get",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-getPermissions",
+		description: "Get permissions (user). [GET /user.getPermissions]",
+		tag: "user",
+		method: "GET",
+		path: "/user.getPermissions",
+		schema: z.object({}),
+		annotations: {
+			title: "User GetPermissions",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-listPasskeys",
+		description: "List passkeys (user). [GET /user.listPasskeys]",
+		tag: "user",
+		method: "GET",
+		path: "/user.listPasskeys",
+		schema: z.object({}),
+		annotations: {
+			title: "User ListPasskeys",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-haveRootAccess",
+		description: "Have root access (user). [GET /user.haveRootAccess]",
+		tag: "user",
+		method: "GET",
+		path: "/user.haveRootAccess",
+		schema: z.object({}),
+		annotations: {
+			title: "User HaveRootAccess",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-getBackups",
+		description: "Get backups (user). [GET /user.getBackups]",
+		tag: "user",
+		method: "GET",
+		path: "/user.getBackups",
+		schema: z.object({}),
+		annotations: {
+			title: "User GetBackups",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-getServerMetrics",
+		description: "Get server metrics (user). [GET /user.getServerMetrics]",
+		tag: "user",
+		method: "GET",
+		path: "/user.getServerMetrics",
+		schema: z.object({}),
+		annotations: {
+			title: "User GetServerMetrics",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-update",
+		description: "Update a user. [POST /user.update]",
+		tag: "user",
+		method: "POST",
+		path: "/user.update",
+		schema: z.object({
+			id: z.string().min(1).optional(),
+			firstName: z.string().optional(),
+			lastName: z.string().optional(),
+			isRegistered: z.boolean().optional(),
+			expirationDate: z.string().optional(),
+			createdAt2: z.string().optional(),
+			createdAt: z.union([z.string(), z.null()]).optional(),
+			twoFactorEnabled: z.union([z.boolean(), z.null()]).optional(),
+			email: z.email().min(1).optional(),
+			emailVerified: z.boolean().optional(),
+			image: z.union([z.string(), z.null()]).optional(),
+			banned: z.union([z.boolean(), z.null()]).optional(),
+			banReason: z.union([z.string(), z.null()]).optional(),
+			banExpires: z.union([z.string(), z.null()]).optional(),
+			updatedAt: z.string().optional(),
+			enablePaidFeatures: z.boolean().optional(),
+			allowImpersonation: z.boolean().optional(),
+			enableEnterpriseFeatures: z.boolean().optional(),
+			licenseKey: z.union([z.string(), z.null()]).optional(),
+			stripeCustomerId: z.union([z.string(), z.null()]).optional(),
+			stripeSubscriptionId: z.union([z.string(), z.null()]).optional(),
+			serversQuantity: z.number().optional(),
+			sendInvoiceNotifications: z.boolean().optional(),
+			password: z.string().optional(),
+			currentPassword: z.string().optional(),
+		}),
+		annotations: {
+			title: "User Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-listSessions",
+		description: "List sessions (user). [GET /user.listSessions]",
+		tag: "user",
+		method: "GET",
+		path: "/user.listSessions",
+		schema: z.object({}),
+		annotations: {
+			title: "User ListSessions",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-revokeSession",
+		description:
+			"Revoke session (user). Requires: sessionId. [POST /user.revokeSession]",
+		tag: "user",
+		method: "POST",
+		path: "/user.revokeSession",
+		schema: z.object({ sessionId: z.string() }),
+		annotations: {
+			title: "User RevokeSession",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-getUserByToken",
+		description:
+			"Get user by token (user). Requires: token. [GET /user.getUserByToken]",
+		tag: "user",
+		method: "GET",
+		path: "/user.getUserByToken",
+		schema: z.object({ token: z.string().min(1) }),
+		annotations: {
+			title: "User GetUserByToken",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-getMetricsToken",
+		description: "Get metrics token (user). [GET /user.getMetricsToken]",
+		tag: "user",
+		method: "GET",
+		path: "/user.getMetricsToken",
+		schema: z.object({}),
+		annotations: {
+			title: "User GetMetricsToken",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-remove",
+		description: "Delete a user. Requires: userId. [POST /user.remove]",
+		tag: "user",
+		method: "POST",
+		path: "/user.remove",
+		schema: z.object({ userId: z.string() }),
+		annotations: {
+			title: "User Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-assignPermissions",
+		description:
+			"Assign permissions (user). Requires: id, accessedProjects, accessedEnvironments, accessedServices, accessedGitProviders, accessedServers, canCreateProjects, canCreateServices, canDeleteProjects, canDeleteServices, canAccessToDocker, canAccessToTraefikFiles, canAccessToAPI, canAccessToSSHKeys, canAccessToGitProviders, canDeleteEnvironments, canCreateEnvironments. [POST /user.assignPermissions]",
+		tag: "user",
+		method: "POST",
+		path: "/user.assignPermissions",
+		schema: z.object({
+			id: z.string().min(1),
+			accessedProjects: z.array(z.string()),
+			accessedEnvironments: z.array(z.string()),
+			accessedServices: z.array(z.string()),
+			accessedGitProviders: z.array(z.string()),
+			accessedServers: z.array(z.string()),
+			canCreateProjects: z.boolean(),
+			canCreateServices: z.boolean(),
+			canDeleteProjects: z.boolean(),
+			canDeleteServices: z.boolean(),
+			canAccessToDocker: z.boolean(),
+			canAccessToTraefikFiles: z.boolean(),
+			canAccessToAPI: z.boolean(),
+			canAccessToSSHKeys: z.boolean(),
+			canAccessToGitProviders: z.boolean(),
+			canDeleteEnvironments: z.boolean(),
+			canCreateEnvironments: z.boolean(),
+		}),
+		annotations: {
+			title: "User AssignPermissions",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "user-getInvitations",
+		description: "Get invitations (user). [GET /user.getInvitations]",
+		tag: "user",
+		method: "GET",
+		path: "/user.getInvitations",
+		schema: z.object({}),
+		annotations: {
+			title: "User GetInvitations",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-getContainerMetrics",
+		description:
+			"Get container metrics (user). Requires: url, token, appName, dataPoints. [GET /user.getContainerMetrics]",
+		tag: "user",
+		method: "GET",
+		path: "/user.getContainerMetrics",
+		schema: z.object({
+			url: z.string(),
+			token: z.string(),
+			appName: z.string(),
+			dataPoints: z.string(),
+		}),
+		annotations: {
+			title: "User GetContainerMetrics",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-generateToken",
+		description: "Generate token (user). [POST /user.generateToken]",
+		tag: "user",
+		method: "POST",
+		path: "/user.generateToken",
+		schema: z.object({}),
+		annotations: {
+			title: "User GenerateToken",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "user-deleteApiKey",
+		description:
+			"Delete API key (user). Requires: apiKeyId. [POST /user.deleteApiKey]",
+		tag: "user",
+		method: "POST",
+		path: "/user.deleteApiKey",
+		schema: z.object({ apiKeyId: z.string() }),
+		annotations: {
+			title: "User DeleteApiKey",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-createApiKey",
+		description:
+			"Create API key (user). Requires: name, metadata. [POST /user.createApiKey]",
+		tag: "user",
+		method: "POST",
+		path: "/user.createApiKey",
+		schema: z.object({
+			name: z.string().min(1).max(32),
+			prefix: z.string().optional(),
+			expiresIn: z.number().optional(),
+			metadata: z.object({ organizationId: z.string() }),
+			rateLimitEnabled: z.boolean().optional(),
+			rateLimitTimeWindow: z.number().optional(),
+			rateLimitMax: z.number().optional(),
+			remaining: z.number().optional(),
+			refillAmount: z.number().optional(),
+			refillInterval: z.number().optional(),
+		}),
+		annotations: {
+			title: "User CreateApiKey",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "user-checkUserOrganizations",
+		description:
+			"Check user organizations (user). Requires: userId. [GET /user.checkUserOrganizations]",
+		tag: "user",
+		method: "GET",
+		path: "/user.checkUserOrganizations",
+		schema: z.object({ userId: z.string() }),
+		annotations: {
+			title: "User CheckUserOrganizations",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-createUserWithCredentials",
+		description:
+			"Create user with credentials (user). Requires: email, password, role. [POST /user.createUserWithCredentials]",
+		tag: "user",
+		method: "POST",
+		path: "/user.createUserWithCredentials",
+		schema: z.object({
+			email: z.email(),
+			password: z.string().min(8),
+			role: z.string().min(1),
+		}),
+		annotations: {
+			title: "User CreateUserWithCredentials",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "user-sendInvitation",
+		description:
+			"Send invitation (user). Requires: invitationId, notificationId. [POST /user.sendInvitation]",
+		tag: "user",
+		method: "POST",
+		path: "/user.sendInvitation",
+		schema: z.object({
+			invitationId: z.string().min(1),
+			notificationId: z.string().min(1),
+		}),
+		annotations: {
+			title: "User SendInvitation",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "user-getBookmarkedTemplates",
+		description:
+			"Get bookmarked templates (user). [GET /user.getBookmarkedTemplates]",
+		tag: "user",
+		method: "GET",
+		path: "/user.getBookmarkedTemplates",
+		schema: z.object({}),
+		annotations: {
+			title: "User GetBookmarkedTemplates",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "user-toggleTemplateBookmark",
+		description:
+			"Toggle template bookmark (user). Requires: templateId. [POST /user.toggleTemplateBookmark]",
+		tag: "user",
+		method: "POST",
+		path: "/user.toggleTemplateBookmark",
+		schema: z.object({ templateId: z.string().min(1) }),
+		annotations: {
+			title: "User ToggleTemplateBookmark",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "vaultProvider-create",
+		description:
+			"Create a vault provider. Requires: name, config, assignments. [POST /vaultProvider.create]",
+		tag: "vaultProvider",
+		method: "POST",
+		path: "/vaultProvider.create",
+		schema: z.object({
+			name: z.string().min(1).max(64),
+			config: z.union([
+				z.object({
+					providerType: z.literal("hashicorp"),
+					url: z.url(),
+					token: z.string().min(1),
+					namespace: z.string().optional(),
+					mount: z.string().min(1).default("secret"),
+				}),
+				z.object({
+					providerType: z.literal("infisical"),
+					siteUrl: z.url().default("https://app.infisical.com"),
+					clientId: z.string().min(1),
+					clientSecret: z.string().min(1),
+					projectId: z.string().min(1),
+					environmentSlug: z.string().min(1),
+					secretPath: z.string().default("/"),
+				}),
+				z.object({
+					providerType: z.literal("aws"),
+					region: z.string().min(1),
+					accessKeyId: z.string().min(1),
+					secretAccessKey: z.string().min(1),
+					endpoint: z.url().optional(),
+				}),
+				z.object({
+					providerType: z.literal("aws-parameter-store"),
+					region: z.string().min(1),
+					accessKeyId: z.string().min(1),
+					secretAccessKey: z.string().min(1),
+					endpoint: z.url().optional(),
+					parameterPath: z.string().optional(),
+				}),
+				z.object({
+					providerType: z.literal("doppler"),
+					serviceToken: z.string().min(1),
+					project: z.string().optional(),
+					config: z.string().optional(),
+				}),
+				z.object({
+					providerType: z.literal("azure"),
+					vaultUri: z.url(),
+					tenantId: z.string().min(1),
+					clientId: z.string().min(1),
+					clientSecret: z.string().min(1),
+				}),
+				z.object({
+					providerType: z.literal("scaleway"),
+					region: z.string().min(1).default("fr-par"),
+					projectId: z.string().min(1),
+					secretKey: z.string().min(1),
+					apiUrl: z.url().default("https://api.scaleway.com"),
+				}),
+				z.object({
+					providerType: z.literal("phase"),
+					token: z.string().min(1),
+					appId: z.string().min(1),
+					env: z.string().min(1),
+					path: z.string().default("/"),
+					apiUrl: z.url().default("https://api.phase.dev"),
+				}),
+			]),
+			assignments: z.array(
+				z.object({
+					projectId: z.string().min(1),
+					environmentIds: z.array(z.string().min(1)).default([]),
+				}),
+			),
+		}),
+		annotations: {
+			title: "VaultProvider Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "vaultProvider-update",
+		description:
+			"Update a vault provider. Requires: vaultProviderId, name, config, assignments. [POST /vaultProvider.update]",
+		tag: "vaultProvider",
+		method: "POST",
+		path: "/vaultProvider.update",
+		schema: z.object({
+			vaultProviderId: z.string().min(1),
+			name: z.string().min(1).max(64),
+			config: z.union([
+				z.object({
+					providerType: z.literal("hashicorp"),
+					url: z.url(),
+					token: z.string().min(1),
+					namespace: z.string().optional(),
+					mount: z.string().min(1).default("secret"),
+				}),
+				z.object({
+					providerType: z.literal("infisical"),
+					siteUrl: z.url().default("https://app.infisical.com"),
+					clientId: z.string().min(1),
+					clientSecret: z.string().min(1),
+					projectId: z.string().min(1),
+					environmentSlug: z.string().min(1),
+					secretPath: z.string().default("/"),
+				}),
+				z.object({
+					providerType: z.literal("aws"),
+					region: z.string().min(1),
+					accessKeyId: z.string().min(1),
+					secretAccessKey: z.string().min(1),
+					endpoint: z.url().optional(),
+				}),
+				z.object({
+					providerType: z.literal("aws-parameter-store"),
+					region: z.string().min(1),
+					accessKeyId: z.string().min(1),
+					secretAccessKey: z.string().min(1),
+					endpoint: z.url().optional(),
+					parameterPath: z.string().optional(),
+				}),
+				z.object({
+					providerType: z.literal("doppler"),
+					serviceToken: z.string().min(1),
+					project: z.string().optional(),
+					config: z.string().optional(),
+				}),
+				z.object({
+					providerType: z.literal("azure"),
+					vaultUri: z.url(),
+					tenantId: z.string().min(1),
+					clientId: z.string().min(1),
+					clientSecret: z.string().min(1),
+				}),
+				z.object({
+					providerType: z.literal("scaleway"),
+					region: z.string().min(1).default("fr-par"),
+					projectId: z.string().min(1),
+					secretKey: z.string().min(1),
+					apiUrl: z.url().default("https://api.scaleway.com"),
+				}),
+				z.object({
+					providerType: z.literal("phase"),
+					token: z.string().min(1),
+					appId: z.string().min(1),
+					env: z.string().min(1),
+					path: z.string().default("/"),
+					apiUrl: z.url().default("https://api.phase.dev"),
+				}),
+			]),
+			assignments: z.array(
+				z.object({
+					projectId: z.string().min(1),
+					environmentIds: z.array(z.string().min(1)).default([]),
+				}),
+			),
+		}),
+		annotations: {
+			title: "VaultProvider Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "vaultProvider-remove",
+		description:
+			"Delete a vault provider. Requires: vaultProviderId. [POST /vaultProvider.remove]",
+		tag: "vaultProvider",
+		method: "POST",
+		path: "/vaultProvider.remove",
+		schema: z.object({ vaultProviderId: z.string().min(1) }),
+		annotations: {
+			title: "VaultProvider Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "vaultProvider-all",
+		description: "List vault providers. [GET /vaultProvider.all]",
+		tag: "vaultProvider",
+		method: "GET",
+		path: "/vaultProvider.all",
+		schema: z.object({}),
+		annotations: {
+			title: "VaultProvider All",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "vaultProvider-one",
+		description:
+			"Get a vault provider by ID. Requires: vaultProviderId. [GET /vaultProvider.one]",
+		tag: "vaultProvider",
+		method: "GET",
+		path: "/vaultProvider.one",
+		schema: z.object({ vaultProviderId: z.string().min(1) }),
+		annotations: {
+			title: "VaultProvider One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "vaultProvider-testConnection",
+		description:
+			"Test the connection to a vault provider. [POST /vaultProvider.testConnection]",
+		tag: "vaultProvider",
+		method: "POST",
+		path: "/vaultProvider.testConnection",
+		schema: z.object({
+			vaultProviderId: z.string().min(1).optional(),
+			config: z
+				.union([
+					z.object({
+						providerType: z.literal("hashicorp"),
+						url: z.url(),
+						token: z.string().min(1),
+						namespace: z.string().optional(),
+						mount: z.string().min(1).default("secret"),
+					}),
+					z.object({
+						providerType: z.literal("infisical"),
+						siteUrl: z.url().default("https://app.infisical.com"),
+						clientId: z.string().min(1),
+						clientSecret: z.string().min(1),
+						projectId: z.string().min(1),
+						environmentSlug: z.string().min(1),
+						secretPath: z.string().default("/"),
+					}),
+					z.object({
+						providerType: z.literal("aws"),
+						region: z.string().min(1),
+						accessKeyId: z.string().min(1),
+						secretAccessKey: z.string().min(1),
+						endpoint: z.url().optional(),
+					}),
+					z.object({
+						providerType: z.literal("aws-parameter-store"),
+						region: z.string().min(1),
+						accessKeyId: z.string().min(1),
+						secretAccessKey: z.string().min(1),
+						endpoint: z.url().optional(),
+						parameterPath: z.string().optional(),
+					}),
+					z.object({
+						providerType: z.literal("doppler"),
+						serviceToken: z.string().min(1),
+						project: z.string().optional(),
+						config: z.string().optional(),
+					}),
+					z.object({
+						providerType: z.literal("azure"),
+						vaultUri: z.url(),
+						tenantId: z.string().min(1),
+						clientId: z.string().min(1),
+						clientSecret: z.string().min(1),
+					}),
+					z.object({
+						providerType: z.literal("scaleway"),
+						region: z.string().min(1).default("fr-par"),
+						projectId: z.string().min(1),
+						secretKey: z.string().min(1),
+						apiUrl: z.url().default("https://api.scaleway.com"),
+					}),
+					z.object({
+						providerType: z.literal("phase"),
+						token: z.string().min(1),
+						appId: z.string().min(1),
+						env: z.string().min(1),
+						path: z.string().default("/"),
+						apiUrl: z.url().default("https://api.phase.dev"),
+					}),
+				])
+				.optional(),
+		}),
+		annotations: {
+			title: "VaultProvider TestConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "vaultProvider-listSecretNames",
+		description:
+			"List secret names (vault provider). Requires: vaultProviderId, projectId. [GET /vaultProvider.listSecretNames]",
+		tag: "vaultProvider",
+		method: "GET",
+		path: "/vaultProvider.listSecretNames",
+		schema: z.object({
+			vaultProviderId: z.string().min(1),
+			projectId: z.string().min(1),
+			environmentId: z.string().optional(),
+		}),
+		annotations: {
+			title: "VaultProvider ListSecretNames",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "ai-one",
+		description:
+			"Get an AI provider configuration by ID. Requires: aiId. [GET /ai.one]",
+		tag: "ai",
+		method: "GET",
+		path: "/ai.one",
+		schema: z.object({ aiId: z.string() }),
+		annotations: {
+			title: "Ai One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "ai-getModels",
+		description:
+			"Get models (AI provider configuration). Requires: apiUrl, apiKey. [GET /ai.getModels]",
+		tag: "ai",
+		method: "GET",
+		path: "/ai.getModels",
+		schema: z.object({ apiUrl: z.string().min(1), apiKey: z.string() }),
+		annotations: {
+			title: "Ai GetModels",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "ai-create",
+		description:
+			"Create an AI provider configuration. Requires: name, apiUrl, apiKey, model, isEnabled. [POST /ai.create]",
+		tag: "ai",
+		method: "POST",
+		path: "/ai.create",
+		schema: z.object({
+			name: z.string().min(1),
+			apiUrl: z.url(),
+			apiKey: z.string(),
+			model: z.string().min(1),
+			isEnabled: z.boolean(),
+		}),
+		annotations: {
+			title: "Ai Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "ai-update",
+		description:
+			"Update an AI provider configuration. Requires: aiId. [POST /ai.update]",
+		tag: "ai",
+		method: "POST",
+		path: "/ai.update",
+		schema: z.object({
+			aiId: z.string().min(1),
+			name: z.string().min(1).optional(),
+			apiUrl: z.url().optional(),
+			apiKey: z.string().optional(),
+			model: z.string().min(1).optional(),
+			isEnabled: z.boolean().optional(),
+			createdAt: z.string().optional(),
+		}),
+		annotations: {
+			title: "Ai Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "ai-getAll",
+		description: "Get all (AI provider configuration). [GET /ai.getAll]",
+		tag: "ai",
+		method: "GET",
+		path: "/ai.getAll",
+		schema: z.object({}),
+		annotations: {
+			title: "Ai GetAll",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "ai-get",
+		description:
+			"Get (AI provider configuration). Requires: aiId. [GET /ai.get]",
+		tag: "ai",
+		method: "GET",
+		path: "/ai.get",
+		schema: z.object({ aiId: z.string() }),
+		annotations: {
+			title: "Ai Get",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "ai-delete",
+		description:
+			"Delete an AI provider configuration. Requires: aiId. [POST /ai.delete]",
+		tag: "ai",
+		method: "POST",
+		path: "/ai.delete",
+		schema: z.object({ aiId: z.string() }),
+		annotations: {
+			title: "Ai Delete",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "ai-getCustomProviders",
+		description:
+			"Get custom providers (AI provider configuration). [GET /ai.getCustomProviders]",
+		tag: "ai",
+		method: "GET",
+		path: "/ai.getCustomProviders",
+		schema: z.object({}),
+		annotations: {
+			title: "Ai GetCustomProviders",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "ai-saveCustomProviders",
+		description:
+			"Save custom providers (AI provider configuration). Requires: providers. [POST /ai.saveCustomProviders]",
+		tag: "ai",
+		method: "POST",
+		path: "/ai.saveCustomProviders",
+		schema: z.object({
+			providers: z.array(
+				z.object({ name: z.string().min(1), apiUrl: z.url() }),
+			),
+		}),
+		annotations: {
+			title: "Ai SaveCustomProviders",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "ai-getEnabledProviders",
+		description:
+			"Get enabled providers (AI provider configuration). [GET /ai.getEnabledProviders]",
+		tag: "ai",
+		method: "GET",
+		path: "/ai.getEnabledProviders",
+		schema: z.object({}),
+		annotations: {
+			title: "Ai GetEnabledProviders",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "ai-analyzeLogs",
+		description:
+			"Analyze logs (AI provider configuration). Requires: aiId, logs, context. [POST /ai.analyzeLogs]",
+		tag: "ai",
+		method: "POST",
+		path: "/ai.analyzeLogs",
+		schema: z.object({
+			aiId: z.string().min(1),
+			logs: z.string().min(1),
+			context: z.enum(["build", "runtime"]),
+		}),
+		annotations: {
+			title: "Ai AnalyzeLogs",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "ai-testConnection",
+		description:
+			"Test the connection to an AI provider configuration. Requires: apiUrl, apiKey, model. [POST /ai.testConnection]",
+		tag: "ai",
+		method: "POST",
+		path: "/ai.testConnection",
+		schema: z.object({
+			apiUrl: z.string().min(1),
+			apiKey: z.string(),
+			model: z.string().min(1),
+		}),
+		annotations: {
+			title: "Ai TestConnection",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "ai-suggest",
+		description:
+			"Suggest (AI provider configuration). Requires: aiId, input. [POST /ai.suggest]",
+		tag: "ai",
+		method: "POST",
+		path: "/ai.suggest",
+		schema: z.object({
+			aiId: z.string(),
+			input: z.string(),
+			serverId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Ai Suggest",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "ai-deploy",
+		description:
+			"Deploy an AI provider configuration. Requires: environmentId, id, dockerCompose, envVariables, name, description. [POST /ai.deploy]",
+		tag: "ai",
+		method: "POST",
+		path: "/ai.deploy",
+		schema: z.object({
+			environmentId: z.string().min(1),
+			id: z.string().min(1),
+			dockerCompose: z.string().min(1),
+			envVariables: z.string(),
+			serverId: z.string().optional(),
+			name: z.string().min(1),
+			description: z.string(),
+			domains: z
+				.array(
+					z.object({
+						host: z.string().min(1),
+						port: z.number().gte(1),
+						serviceName: z.string().min(1),
+					}),
+				)
+				.optional(),
+			configFiles: z
+				.array(
+					z.object({ filePath: z.string().min(1), content: z.string().min(1) }),
+				)
+				.optional(),
+		}),
+		annotations: {
+			title: "Ai Deploy",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "organization-create",
+		description:
+			"Create an organization. Requires: name. [POST /organization.create]",
+		tag: "organization",
+		method: "POST",
+		path: "/organization.create",
+		schema: z.object({ name: z.string().min(1), logo: z.string().optional() }),
+		annotations: {
+			title: "Organization Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "organization-all",
+		description: "List organizations. [GET /organization.all]",
+		tag: "organization",
+		method: "GET",
+		path: "/organization.all",
+		schema: z.object({}),
+		annotations: {
+			title: "Organization All",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "organization-one",
+		description:
+			"Get an organization by ID. Requires: organizationId. [GET /organization.one]",
+		tag: "organization",
+		method: "GET",
+		path: "/organization.one",
+		schema: z.object({ organizationId: z.string() }),
+		annotations: {
+			title: "Organization One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "organization-update",
+		description:
+			"Update an organization. Requires: organizationId, name. [POST /organization.update]",
+		tag: "organization",
+		method: "POST",
+		path: "/organization.update",
+		schema: z.object({
+			organizationId: z.string(),
+			name: z.string().min(1),
+			logo: z.string().optional(),
+			defaultRole: z.union([z.string().min(1), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Organization Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "organization-delete",
+		description:
+			"Delete an organization. Requires: organizationId. [POST /organization.delete]",
+		tag: "organization",
+		method: "POST",
+		path: "/organization.delete",
+		schema: z.object({ organizationId: z.string() }),
+		annotations: {
+			title: "Organization Delete",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "organization-inviteMember",
+		description:
+			"Invite member (organization). Requires: email, role. [POST /organization.inviteMember]",
+		tag: "organization",
+		method: "POST",
+		path: "/organization.inviteMember",
+		schema: z.object({ email: z.email(), role: z.string().min(1) }),
+		annotations: {
+			title: "Organization InviteMember",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "organization-allInvitations",
+		description:
+			"All invitations (organization). [GET /organization.allInvitations]",
+		tag: "organization",
+		method: "GET",
+		path: "/organization.allInvitations",
+		schema: z.object({}),
+		annotations: {
+			title: "Organization AllInvitations",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "organization-removeInvitation",
+		description:
+			"Remove invitation (organization). Requires: invitationId. [POST /organization.removeInvitation]",
+		tag: "organization",
+		method: "POST",
+		path: "/organization.removeInvitation",
+		schema: z.object({ invitationId: z.string() }),
+		annotations: {
+			title: "Organization RemoveInvitation",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "organization-updateMemberRole",
+		description:
+			"Update member role (organization). Requires: memberId, role. [POST /organization.updateMemberRole]",
+		tag: "organization",
+		method: "POST",
+		path: "/organization.updateMemberRole",
+		schema: z.object({ memberId: z.string(), role: z.string().min(1) }),
+		annotations: {
+			title: "Organization UpdateMemberRole",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "organization-setDefault",
+		description:
+			"Set default (organization). Requires: organizationId. [POST /organization.setDefault]",
+		tag: "organization",
+		method: "POST",
+		path: "/organization.setDefault",
+		schema: z.object({ organizationId: z.string().min(1) }),
+		annotations: {
+			title: "Organization SetDefault",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "organization-active",
+		description: "Active (organization). [GET /organization.active]",
+		tag: "organization",
+		method: "GET",
+		path: "/organization.active",
+		schema: z.object({}),
+		annotations: {
+			title: "Organization Active",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "licenseKey-activate",
+		description:
+			"Activate (license key). Requires: licenseKey. [POST /licenseKey.activate]",
+		tag: "licenseKey",
+		method: "POST",
+		path: "/licenseKey.activate",
+		schema: z.object({ licenseKey: z.string().min(1) }),
+		annotations: {
+			title: "LicenseKey Activate",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "licenseKey-validate",
+		description: "Validate (license key). [POST /licenseKey.validate]",
+		tag: "licenseKey",
+		method: "POST",
+		path: "/licenseKey.validate",
+		schema: z.object({}),
+		annotations: {
+			title: "LicenseKey Validate",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "licenseKey-deactivate",
+		description: "Deactivate (license key). [POST /licenseKey.deactivate]",
+		tag: "licenseKey",
+		method: "POST",
+		path: "/licenseKey.deactivate",
+		schema: z.object({}),
+		annotations: {
+			title: "LicenseKey Deactivate",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "licenseKey-getEnterpriseSettings",
+		description:
+			"Get enterprise settings (license key). [GET /licenseKey.getEnterpriseSettings]",
+		tag: "licenseKey",
+		method: "GET",
+		path: "/licenseKey.getEnterpriseSettings",
+		schema: z.object({}),
+		annotations: {
+			title: "LicenseKey GetEnterpriseSettings",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "licenseKey-haveValidLicenseKey",
+		description:
+			"Have valid license key (license key). [GET /licenseKey.haveValidLicenseKey]",
+		tag: "licenseKey",
+		method: "GET",
+		path: "/licenseKey.haveValidLicenseKey",
+		schema: z.object({}),
+		annotations: {
+			title: "LicenseKey HaveValidLicenseKey",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "licenseKey-updateEnterpriseSettings",
+		description:
+			"Update enterprise settings (license key). [POST /licenseKey.updateEnterpriseSettings]",
+		tag: "licenseKey",
+		method: "POST",
+		path: "/licenseKey.updateEnterpriseSettings",
+		schema: z.object({ enableEnterpriseFeatures: z.boolean().optional() }),
+		annotations: {
+			title: "LicenseKey UpdateEnterpriseSettings",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "sso-showSignInWithSSO",
+		description:
+			"Show sign in with SSO (SSO provider). [GET /sso.showSignInWithSSO]",
+		tag: "sso",
+		method: "GET",
+		path: "/sso.showSignInWithSSO",
+		schema: z.object({}),
+		annotations: {
+			title: "Sso ShowSignInWithSSO",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "sso-enforceSSO",
+		description: "Enforce SSO (SSO provider). [GET /sso.enforceSSO]",
+		tag: "sso",
+		method: "GET",
+		path: "/sso.enforceSSO",
+		schema: z.object({}),
+		annotations: {
+			title: "Sso EnforceSSO",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "sso-listProviders",
+		description: "List providers (SSO provider). [GET /sso.listProviders]",
+		tag: "sso",
+		method: "GET",
+		path: "/sso.listProviders",
+		schema: z.object({}),
+		annotations: {
+			title: "Sso ListProviders",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "sso-getTrustedOrigins",
+		description:
+			"Get trusted origins (SSO provider). [GET /sso.getTrustedOrigins]",
+		tag: "sso",
+		method: "GET",
+		path: "/sso.getTrustedOrigins",
+		schema: z.object({}),
+		annotations: {
+			title: "Sso GetTrustedOrigins",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "sso-one",
+		description:
+			"Get an SSO provider by ID. Requires: providerId. [GET /sso.one]",
+		tag: "sso",
+		method: "GET",
+		path: "/sso.one",
+		schema: z.object({ providerId: z.string().min(1) }),
+		annotations: {
+			title: "Sso One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "sso-update",
+		description:
+			"Update an SSO provider. Requires: providerId, issuer, domains. [POST /sso.update]",
+		tag: "sso",
+		method: "POST",
+		path: "/sso.update",
+		schema: z.object({
+			providerId: z.string(),
+			issuer: z.string(),
+			domains: z.array(z.string()),
+			oidcConfig: z
+				.object({
+					clientId: z.string(),
+					clientSecret: z.string(),
+					authorizationEndpoint: z.string().optional(),
+					tokenEndpoint: z.string().optional(),
+					userInfoEndpoint: z.string().optional(),
+					tokenEndpointAuthentication: z
+						.enum(["client_secret_post", "client_secret_basic"])
+						.optional(),
+					jwksEndpoint: z.string().optional(),
+					discoveryEndpoint: z.string().optional(),
+					skipDiscovery: z.boolean().optional(),
+					scopes: z.array(z.string()).optional(),
+					pkce: z.boolean().default(true),
+					mapping: z
+						.object({
+							id: z.string(),
+							email: z.string(),
+							emailVerified: z.string().optional(),
+							name: z.string(),
+							image: z.string().optional(),
+							extraFields: z.record(z.string(), z.unknown()).optional(),
+						})
+						.optional(),
+				})
+				.optional(),
+			samlConfig: z
+				.object({
+					entryPoint: z.string(),
+					cert: z.string(),
+					callbackUrl: z.string(),
+					audience: z.string().optional(),
+					idpMetadata: z
+						.object({
+							metadata: z.string().optional(),
+							entityID: z.string().optional(),
+							cert: z.string().optional(),
+							privateKey: z.string().optional(),
+							privateKeyPass: z.string().optional(),
+							isAssertionEncrypted: z.boolean().optional(),
+							encPrivateKey: z.string().optional(),
+							encPrivateKeyPass: z.string().optional(),
+							singleSignOnService: z
+								.array(z.object({ Binding: z.string(), Location: z.string() }))
+								.optional(),
+						})
+						.optional(),
+					spMetadata: z.object({
+						metadata: z.string().optional(),
+						entityID: z.string().optional(),
+						binding: z.string().optional(),
+						privateKey: z.string().optional(),
+						privateKeyPass: z.string().optional(),
+						isAssertionEncrypted: z.boolean().optional(),
+						encPrivateKey: z.string().optional(),
+						encPrivateKeyPass: z.string().optional(),
+					}),
+					wantAssertionsSigned: z.boolean().optional(),
+					authnRequestsSigned: z.boolean().optional(),
+					signatureAlgorithm: z.string().optional(),
+					digestAlgorithm: z.string().optional(),
+					identifierFormat: z.string().optional(),
+					privateKey: z.string().optional(),
+					decryptionPvk: z.string().optional(),
+					additionalParams: z.record(z.string(), z.unknown()).optional(),
+					mapping: z
+						.object({
+							id: z.string(),
+							email: z.string(),
+							emailVerified: z.string().optional(),
+							name: z.string(),
+							firstName: z.string().optional(),
+							lastName: z.string().optional(),
+							extraFields: z.record(z.string(), z.unknown()).optional(),
+						})
+						.optional(),
+				})
+				.optional(),
+			organizationId: z.string().optional(),
+			overrideUserInfo: z.boolean().default(false),
+		}),
+		annotations: {
+			title: "Sso Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "sso-deleteProvider",
+		description:
+			"Delete provider (SSO provider). Requires: providerId. [POST /sso.deleteProvider]",
+		tag: "sso",
+		method: "POST",
+		path: "/sso.deleteProvider",
+		schema: z.object({ providerId: z.string().min(1) }),
+		annotations: {
+			title: "Sso DeleteProvider",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "sso-register",
+		description:
+			"Register (SSO provider). Requires: providerId, issuer, domains. [POST /sso.register]",
+		tag: "sso",
+		method: "POST",
+		path: "/sso.register",
+		schema: z.object({
+			providerId: z.string(),
+			issuer: z.string(),
+			domains: z.array(z.string()),
+			oidcConfig: z
+				.object({
+					clientId: z.string(),
+					clientSecret: z.string(),
+					authorizationEndpoint: z.string().optional(),
+					tokenEndpoint: z.string().optional(),
+					userInfoEndpoint: z.string().optional(),
+					tokenEndpointAuthentication: z
+						.enum(["client_secret_post", "client_secret_basic"])
+						.optional(),
+					jwksEndpoint: z.string().optional(),
+					discoveryEndpoint: z.string().optional(),
+					skipDiscovery: z.boolean().optional(),
+					scopes: z.array(z.string()).optional(),
+					pkce: z.boolean().default(true),
+					mapping: z
+						.object({
+							id: z.string(),
+							email: z.string(),
+							emailVerified: z.string().optional(),
+							name: z.string(),
+							image: z.string().optional(),
+							extraFields: z.record(z.string(), z.unknown()).optional(),
+						})
+						.optional(),
+				})
+				.optional(),
+			samlConfig: z
+				.object({
+					entryPoint: z.string(),
+					cert: z.string(),
+					callbackUrl: z.string(),
+					audience: z.string().optional(),
+					idpMetadata: z
+						.object({
+							metadata: z.string().optional(),
+							entityID: z.string().optional(),
+							cert: z.string().optional(),
+							privateKey: z.string().optional(),
+							privateKeyPass: z.string().optional(),
+							isAssertionEncrypted: z.boolean().optional(),
+							encPrivateKey: z.string().optional(),
+							encPrivateKeyPass: z.string().optional(),
+							singleSignOnService: z
+								.array(z.object({ Binding: z.string(), Location: z.string() }))
+								.optional(),
+						})
+						.optional(),
+					spMetadata: z.object({
+						metadata: z.string().optional(),
+						entityID: z.string().optional(),
+						binding: z.string().optional(),
+						privateKey: z.string().optional(),
+						privateKeyPass: z.string().optional(),
+						isAssertionEncrypted: z.boolean().optional(),
+						encPrivateKey: z.string().optional(),
+						encPrivateKeyPass: z.string().optional(),
+					}),
+					wantAssertionsSigned: z.boolean().optional(),
+					authnRequestsSigned: z.boolean().optional(),
+					signatureAlgorithm: z.string().optional(),
+					digestAlgorithm: z.string().optional(),
+					identifierFormat: z.string().optional(),
+					privateKey: z.string().optional(),
+					decryptionPvk: z.string().optional(),
+					additionalParams: z.record(z.string(), z.unknown()).optional(),
+					mapping: z
+						.object({
+							id: z.string(),
+							email: z.string(),
+							emailVerified: z.string().optional(),
+							name: z.string(),
+							firstName: z.string().optional(),
+							lastName: z.string().optional(),
+							extraFields: z.record(z.string(), z.unknown()).optional(),
+						})
+						.optional(),
+				})
+				.optional(),
+			organizationId: z.string().optional(),
+			overrideUserInfo: z.boolean().default(false),
+		}),
+		annotations: {
+			title: "Sso Register",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "sso-addTrustedOrigin",
+		description:
+			"Add trusted origin (SSO provider). Requires: origin. [POST /sso.addTrustedOrigin]",
+		tag: "sso",
+		method: "POST",
+		path: "/sso.addTrustedOrigin",
+		schema: z.object({ origin: z.string().min(1) }),
+		annotations: {
+			title: "Sso AddTrustedOrigin",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "sso-removeTrustedOrigin",
+		description:
+			"Remove trusted origin (SSO provider). Requires: origin. [POST /sso.removeTrustedOrigin]",
+		tag: "sso",
+		method: "POST",
+		path: "/sso.removeTrustedOrigin",
+		schema: z.object({ origin: z.string().min(1) }),
+		annotations: {
+			title: "Sso RemoveTrustedOrigin",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "sso-updateTrustedOrigin",
+		description:
+			"Update trusted origin (SSO provider). Requires: oldOrigin, newOrigin. [POST /sso.updateTrustedOrigin]",
+		tag: "sso",
+		method: "POST",
+		path: "/sso.updateTrustedOrigin",
+		schema: z.object({
+			oldOrigin: z.string().min(1),
+			newOrigin: z.string().min(1),
+		}),
+		annotations: {
+			title: "Sso UpdateTrustedOrigin",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "scim-listProviders",
+		description: "List providers (SCIM). [GET /scim.listProviders]",
+		tag: "scim",
+		method: "GET",
+		path: "/scim.listProviders",
+		schema: z.object({}),
+		annotations: {
+			title: "Scim ListProviders",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "scim-generateToken",
+		description:
+			"Generate token (SCIM). Requires: providerId. [POST /scim.generateToken]",
+		tag: "scim",
+		method: "POST",
+		path: "/scim.generateToken",
+		schema: z.object({ providerId: z.string().min(1).max(64) }),
+		annotations: {
+			title: "Scim GenerateToken",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "scim-deleteProvider",
+		description:
+			"Delete provider (SCIM). Requires: providerId. [POST /scim.deleteProvider]",
+		tag: "scim",
+		method: "POST",
+		path: "/scim.deleteProvider",
+		schema: z.object({ providerId: z.string().min(1).max(64) }),
+		annotations: {
+			title: "Scim DeleteProvider",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "forwardAuth-getAuthDomain",
+		description:
+			"Get auth domain (forward-auth configuration). Requires: serverId. [GET /forwardAuth.getAuthDomain]",
+		tag: "forwardAuth",
+		method: "GET",
+		path: "/forwardAuth.getAuthDomain",
+		schema: z.object({ serverId: z.union([z.string(), z.null()]) }),
+		annotations: {
+			title: "ForwardAuth GetAuthDomain",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "forwardAuth-setAuthDomain",
+		description:
+			"Set auth domain (forward-auth configuration). Requires: serverId, authDomain. [POST /forwardAuth.setAuthDomain]",
+		tag: "forwardAuth",
+		method: "POST",
+		path: "/forwardAuth.setAuthDomain",
+		schema: z.object({
+			serverId: z.union([z.string(), z.null()]),
+			authDomain: z.string(),
+			https: z.boolean().default(true),
+			certificateType: z
+				.enum(["none", "letsencrypt", "custom"])
+				.default("letsencrypt"),
+			customCertResolver: z.string().optional(),
+		}),
+		annotations: {
+			title: "ForwardAuth SetAuthDomain",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "forwardAuth-removeAuthDomain",
+		description:
+			"Remove auth domain (forward-auth configuration). Requires: serverId. [POST /forwardAuth.removeAuthDomain]",
+		tag: "forwardAuth",
+		method: "POST",
+		path: "/forwardAuth.removeAuthDomain",
+		schema: z.object({ serverId: z.union([z.string(), z.null()]) }),
+		annotations: {
+			title: "ForwardAuth RemoveAuthDomain",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "forwardAuth-listProviders",
+		description:
+			"List providers (forward-auth configuration). [GET /forwardAuth.listProviders]",
+		tag: "forwardAuth",
+		method: "GET",
+		path: "/forwardAuth.listProviders",
+		schema: z.object({}),
+		annotations: {
+			title: "ForwardAuth ListProviders",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "forwardAuth-serverStatus",
+		description:
+			"Server status (forward-auth configuration). [GET /forwardAuth.serverStatus]",
+		tag: "forwardAuth",
+		method: "GET",
+		path: "/forwardAuth.serverStatus",
+		schema: z.object({}),
+		annotations: {
+			title: "ForwardAuth ServerStatus",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "forwardAuth-deployOnServer",
+		description:
+			"Deploy on server (forward-auth configuration). Requires: serverId, providerId. [POST /forwardAuth.deployOnServer]",
+		tag: "forwardAuth",
+		method: "POST",
+		path: "/forwardAuth.deployOnServer",
+		schema: z.object({
+			serverId: z.union([z.string(), z.null()]),
+			providerId: z.string().min(1),
+		}),
+		annotations: {
+			title: "ForwardAuth DeployOnServer",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "forwardAuth-removeOnServer",
+		description:
+			"Remove on server (forward-auth configuration). Requires: serverId. [POST /forwardAuth.removeOnServer]",
+		tag: "forwardAuth",
+		method: "POST",
+		path: "/forwardAuth.removeOnServer",
+		schema: z.object({ serverId: z.union([z.string(), z.null()]) }),
+		annotations: {
+			title: "ForwardAuth RemoveOnServer",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "forwardAuth-status",
+		description:
+			"Status (forward-auth configuration). Requires: domainId. [GET /forwardAuth.status]",
+		tag: "forwardAuth",
+		method: "GET",
+		path: "/forwardAuth.status",
+		schema: z.object({ domainId: z.string().min(1) }),
+		annotations: {
+			title: "ForwardAuth Status",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "forwardAuth-enable",
+		description:
+			"Enable (forward-auth configuration). Requires: domainId. [POST /forwardAuth.enable]",
+		tag: "forwardAuth",
+		method: "POST",
+		path: "/forwardAuth.enable",
+		schema: z.object({ domainId: z.string().min(1) }),
+		annotations: {
+			title: "ForwardAuth Enable",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "forwardAuth-disable",
+		description:
+			"Disable (forward-auth configuration). Requires: domainId. [POST /forwardAuth.disable]",
+		tag: "forwardAuth",
+		method: "POST",
+		path: "/forwardAuth.disable",
+		schema: z.object({ domainId: z.string().min(1) }),
+		annotations: {
+			title: "ForwardAuth Disable",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "whitelabeling-get",
+		description: "Get (whitelabeling configuration). [GET /whitelabeling.get]",
+		tag: "whitelabeling",
+		method: "GET",
+		path: "/whitelabeling.get",
+		schema: z.object({}),
+		annotations: {
+			title: "Whitelabeling Get",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "whitelabeling-update",
+		description:
+			"Update a whitelabeling configuration. Requires: whitelabelingConfig. [POST /whitelabeling.update]",
+		tag: "whitelabeling",
+		method: "POST",
+		path: "/whitelabeling.update",
+		schema: z.object({
+			whitelabelingConfig: z.object({
+				appName: z.union([z.string(), z.null()]),
+				appDescription: z.union([z.string(), z.null()]),
+				logoUrl: z.union([z.string(), z.null()]),
+				faviconUrl: z.union([z.string(), z.null()]),
+				customCss: z.union([z.string(), z.null()]),
+				loginLogoUrl: z.union([z.string(), z.null()]),
+				supportUrl: z.union([z.string(), z.null()]),
+				docsUrl: z.union([z.string(), z.null()]),
+				errorPageTitle: z.union([z.string(), z.null()]),
+				errorPageDescription: z.union([z.string(), z.null()]),
+				footerText: z.union([z.string(), z.null()]),
+				ogImageUrl: z.union([z.string(), z.null()]),
+			}),
+		}),
+		annotations: {
+			title: "Whitelabeling Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "whitelabeling-reset",
+		description:
+			"Reset (whitelabeling configuration). [POST /whitelabeling.reset]",
+		tag: "whitelabeling",
+		method: "POST",
+		path: "/whitelabeling.reset",
+		schema: z.object({}),
+		annotations: {
+			title: "Whitelabeling Reset",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "whitelabeling-getPublic",
+		description:
+			"Get public (whitelabeling configuration). [GET /whitelabeling.getPublic]",
+		tag: "whitelabeling",
+		method: "GET",
+		path: "/whitelabeling.getPublic",
+		schema: z.object({}),
+		annotations: {
+			title: "Whitelabeling GetPublic",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "customRole-all",
+		description: "List custom roles. [GET /customRole.all]",
+		tag: "customRole",
+		method: "GET",
+		path: "/customRole.all",
+		schema: z.object({}),
+		annotations: {
+			title: "CustomRole All",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "customRole-create",
+		description:
+			"Create a custom role. Requires: roleName, permissions. [POST /customRole.create]",
+		tag: "customRole",
+		method: "POST",
+		path: "/customRole.create",
+		schema: z.object({
+			roleName: z.string().min(1).max(50),
+			permissions: z.record(z.string(), z.array(z.string())),
+		}),
+		annotations: {
+			title: "CustomRole Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "customRole-update",
+		description:
+			"Update a custom role. Requires: roleName, permissions. [POST /customRole.update]",
+		tag: "customRole",
+		method: "POST",
+		path: "/customRole.update",
+		schema: z.object({
+			roleName: z.string().min(1),
+			newRoleName: z.string().min(1).max(50).optional(),
+			permissions: z.record(z.string(), z.array(z.string())),
+		}),
+		annotations: {
+			title: "CustomRole Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "customRole-remove",
+		description:
+			"Delete a custom role. Requires: roleName. [POST /customRole.remove]",
+		tag: "customRole",
+		method: "POST",
+		path: "/customRole.remove",
+		schema: z.object({ roleName: z.string().min(1) }),
+		annotations: {
+			title: "CustomRole Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "customRole-membersByRole",
+		description:
+			"Members by role (custom role). Requires: roleName. [GET /customRole.membersByRole]",
+		tag: "customRole",
+		method: "GET",
+		path: "/customRole.membersByRole",
+		schema: z.object({ roleName: z.string().min(1) }),
+		annotations: {
+			title: "CustomRole MembersByRole",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "customRole-getStatements",
+		description:
+			"Get statements (custom role). [GET /customRole.getStatements]",
+		tag: "customRole",
+		method: "GET",
+		path: "/customRole.getStatements",
+		schema: z.object({}),
+		annotations: {
+			title: "CustomRole GetStatements",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "auditLog-all",
+		description: "List audit log entries. [GET /auditLog.all]",
+		tag: "auditLog",
+		method: "GET",
+		path: "/auditLog.all",
+		schema: z.object({
+			userId: z.string().optional(),
+			userEmail: z.string().optional(),
+			resourceName: z.string().optional(),
+			action: z
+				.enum([
+					"create",
+					"update",
+					"delete",
+					"deploy",
+					"cancel",
+					"redeploy",
+					"login",
+					"logout",
+				])
+				.optional(),
+			resourceType: z
+				.enum([
+					"project",
+					"service",
+					"environment",
+					"deployment",
+					"user",
+					"customRole",
+					"domain",
+					"certificate",
+					"registry",
+					"server",
+					"sshKey",
+					"gitProvider",
+					"notification",
+					"settings",
+					"session",
+				])
+				.optional(),
+			from: z.string().optional(),
+			to: z.string().optional(),
+			limit: z.number().gte(1).lte(500).default(50),
+			offset: z.number().gte(0).default(0),
+		}),
+		annotations: {
+			title: "AuditLog All",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "schedule-create",
+		description:
+			"Create a scheduled job. Requires: name, cronExpression, command. [POST /schedule.create]",
+		tag: "schedule",
+		method: "POST",
+		path: "/schedule.create",
+		schema: z.object({
+			scheduleId: z.string().optional(),
+			name: z.string(),
+			description: z.union([z.string(), z.null()]).optional(),
+			cronExpression: z.string(),
+			appName: z.string().optional(),
+			serviceName: z.union([z.string(), z.null()]).optional(),
+			shellType: z.enum(["bash", "sh"]).optional(),
+			scheduleType: z
+				.enum(["application", "compose", "server", "dokploy-server"])
+				.optional(),
+			command: z.string(),
+			script: z.union([z.string(), z.null()]).optional(),
+			applicationId: z.union([z.string(), z.null()]).optional(),
+			composeId: z.union([z.string(), z.null()]).optional(),
+			serverId: z.union([z.string(), z.null()]).optional(),
+			organizationId: z.union([z.string(), z.null()]).optional(),
+			enabled: z.boolean().optional(),
+			timezone: z.union([z.string(), z.null()]).optional(),
+			createdAt: z.string().optional(),
+		}),
+		annotations: {
+			title: "Schedule Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "schedule-update",
+		description:
+			"Update a scheduled job. Requires: scheduleId, name, cronExpression, command. [POST /schedule.update]",
+		tag: "schedule",
+		method: "POST",
+		path: "/schedule.update",
+		schema: z.object({
+			scheduleId: z.string().min(1),
+			name: z.string(),
+			description: z.union([z.string(), z.null()]).optional(),
+			cronExpression: z.string(),
+			appName: z.string().optional(),
+			serviceName: z.union([z.string(), z.null()]).optional(),
+			shellType: z.enum(["bash", "sh"]).optional(),
+			scheduleType: z
+				.enum(["application", "compose", "server", "dokploy-server"])
+				.optional(),
+			command: z.string(),
+			script: z.union([z.string(), z.null()]).optional(),
+			applicationId: z.union([z.string(), z.null()]).optional(),
+			composeId: z.union([z.string(), z.null()]).optional(),
+			serverId: z.union([z.string(), z.null()]).optional(),
+			organizationId: z.union([z.string(), z.null()]).optional(),
+			enabled: z.boolean().optional(),
+			timezone: z.union([z.string(), z.null()]).optional(),
+			createdAt: z.string().optional(),
+		}),
+		annotations: {
+			title: "Schedule Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "schedule-delete",
+		description:
+			"Delete a scheduled job. Requires: scheduleId. [POST /schedule.delete]",
+		tag: "schedule",
+		method: "POST",
+		path: "/schedule.delete",
+		schema: z.object({ scheduleId: z.string() }),
+		annotations: {
+			title: "Schedule Delete",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "schedule-list",
+		description:
+			"List scheduled jobs. Requires: id, scheduleType. [GET /schedule.list]",
+		tag: "schedule",
+		method: "GET",
+		path: "/schedule.list",
+		schema: z.object({
+			id: z.string(),
+			scheduleType: z.enum([
+				"application",
+				"compose",
+				"server",
+				"dokploy-server",
+			]),
+		}),
+		annotations: {
+			title: "Schedule List",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "schedule-one",
+		description:
+			"Get a scheduled job by ID. Requires: scheduleId. [GET /schedule.one]",
+		tag: "schedule",
+		method: "GET",
+		path: "/schedule.one",
+		schema: z.object({ scheduleId: z.string() }),
+		annotations: {
+			title: "Schedule One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "schedule-runManually",
+		description:
+			"Run manually (scheduled job). Requires: scheduleId. [POST /schedule.runManually]",
+		tag: "schedule",
+		method: "POST",
+		path: "/schedule.runManually",
+		schema: z.object({ scheduleId: z.string().min(1) }),
+		annotations: {
+			title: "Schedule RunManually",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "rollback-delete",
+		description:
+			"Delete a rollback. Requires: rollbackId. [POST /rollback.delete]",
+		tag: "rollback",
+		method: "POST",
+		path: "/rollback.delete",
+		schema: z.object({ rollbackId: z.string().min(1) }),
+		annotations: {
+			title: "Rollback Delete",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "rollback-rollback",
+		description:
+			"Roll back an application to a previous deployment. Requires: rollbackId. [POST /rollback.rollback]",
+		tag: "rollback",
+		method: "POST",
+		path: "/rollback.rollback",
+		schema: z.object({ rollbackId: z.string().min(1) }),
+		annotations: {
+			title: "Rollback Rollback",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "volumeBackups-list",
+		description:
+			"List volume backups. Requires: id, volumeBackupType. [GET /volumeBackups.list]",
+		tag: "volumeBackups",
+		method: "GET",
+		path: "/volumeBackups.list",
+		schema: z.object({
+			id: z.string().min(1),
+			volumeBackupType: z.enum([
+				"application",
+				"postgres",
+				"mysql",
+				"mariadb",
+				"mongo",
+				"redis",
+				"compose",
+				"libsql",
+			]),
+		}),
+		annotations: {
+			title: "VolumeBackups List",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "volumeBackups-create",
+		description:
+			"Create a volume backup. Requires: name, volumeName, prefix, cronExpression, destinationId. [POST /volumeBackups.create]",
+		tag: "volumeBackups",
+		method: "POST",
+		path: "/volumeBackups.create",
+		schema: z.object({
+			name: z.string(),
+			volumeName: z.string(),
+			prefix: z.string(),
+			serviceType: z
+				.enum([
+					"application",
+					"postgres",
+					"mysql",
+					"mariadb",
+					"mongo",
+					"redis",
+					"compose",
+					"libsql",
+				])
+				.optional(),
+			appName: z.string().optional(),
+			serviceName: z.union([z.string(), z.null()]).optional(),
+			turnOff: z.boolean().optional(),
+			cronExpression: z.string(),
+			keepLatestCount: z.union([z.number(), z.null()]).optional(),
+			enabled: z.union([z.boolean(), z.null()]).optional(),
+			applicationId: z.union([z.string(), z.null()]).optional(),
+			postgresId: z.union([z.string(), z.null()]).optional(),
+			mariadbId: z.union([z.string(), z.null()]).optional(),
+			mongoId: z.union([z.string(), z.null()]).optional(),
+			mysqlId: z.union([z.string(), z.null()]).optional(),
+			redisId: z.union([z.string(), z.null()]).optional(),
+			libsqlId: z.union([z.string(), z.null()]).optional(),
+			composeId: z.union([z.string(), z.null()]).optional(),
+			createdAt: z.string().optional(),
+			destinationId: z.string(),
+		}),
+		annotations: {
+			title: "VolumeBackups Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "volumeBackups-one",
+		description:
+			"Get a volume backup by ID. Requires: volumeBackupId. [GET /volumeBackups.one]",
+		tag: "volumeBackups",
+		method: "GET",
+		path: "/volumeBackups.one",
+		schema: z.object({ volumeBackupId: z.string().min(1) }),
+		annotations: {
+			title: "VolumeBackups One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "volumeBackups-delete",
+		description:
+			"Delete a volume backup. Requires: volumeBackupId. [POST /volumeBackups.delete]",
+		tag: "volumeBackups",
+		method: "POST",
+		path: "/volumeBackups.delete",
+		schema: z.object({ volumeBackupId: z.string().min(1) }),
+		annotations: {
+			title: "VolumeBackups Delete",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "volumeBackups-update",
+		description:
+			"Update a volume backup. Requires: name, volumeName, prefix, cronExpression, destinationId, volumeBackupId. [POST /volumeBackups.update]",
+		tag: "volumeBackups",
+		method: "POST",
+		path: "/volumeBackups.update",
+		schema: z.object({
+			name: z.string(),
+			volumeName: z.string(),
+			prefix: z.string(),
+			serviceType: z
+				.enum([
+					"application",
+					"postgres",
+					"mysql",
+					"mariadb",
+					"mongo",
+					"redis",
+					"compose",
+					"libsql",
+				])
+				.optional(),
+			appName: z.string().optional(),
+			serviceName: z.union([z.string(), z.null()]).optional(),
+			turnOff: z.boolean().optional(),
+			cronExpression: z.string(),
+			keepLatestCount: z.union([z.number(), z.null()]).optional(),
+			enabled: z.union([z.boolean(), z.null()]).optional(),
+			applicationId: z.union([z.string(), z.null()]).optional(),
+			postgresId: z.union([z.string(), z.null()]).optional(),
+			mariadbId: z.union([z.string(), z.null()]).optional(),
+			mongoId: z.union([z.string(), z.null()]).optional(),
+			mysqlId: z.union([z.string(), z.null()]).optional(),
+			redisId: z.union([z.string(), z.null()]).optional(),
+			libsqlId: z.union([z.string(), z.null()]).optional(),
+			composeId: z.union([z.string(), z.null()]).optional(),
+			createdAt: z.string().optional(),
+			destinationId: z.string(),
+			volumeBackupId: z.string().min(1),
+		}),
+		annotations: {
+			title: "VolumeBackups Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "volumeBackups-runManually",
+		description:
+			"Run manually (volume backup). Requires: volumeBackupId. [POST /volumeBackups.runManually]",
+		tag: "volumeBackups",
+		method: "POST",
+		path: "/volumeBackups.runManually",
+		schema: z.object({ volumeBackupId: z.string().min(1) }),
+		annotations: {
+			title: "VolumeBackups RunManually",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "environment-create",
+		description:
+			"Create an environment. Requires: name, projectId. [POST /environment.create]",
+		tag: "environment",
+		method: "POST",
+		path: "/environment.create",
+		schema: z.object({
+			name: z.string().min(1),
+			description: z.string().optional(),
+			projectId: z.string().min(1),
+		}),
+		annotations: {
+			title: "Environment Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "environment-one",
+		description:
+			"Get an environment by ID. Requires: environmentId. [GET /environment.one]",
+		tag: "environment",
+		method: "GET",
+		path: "/environment.one",
+		schema: z.object({ environmentId: z.string().min(1) }),
+		annotations: {
+			title: "Environment One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "environment-byProjectId",
+		description:
+			"By project ID (environment). Requires: projectId. [GET /environment.byProjectId]",
+		tag: "environment",
+		method: "GET",
+		path: "/environment.byProjectId",
+		schema: z.object({ projectId: z.string() }),
+		annotations: {
+			title: "Environment ByProjectId",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "environment-remove",
+		description:
+			"Delete an environment. Requires: environmentId. [POST /environment.remove]",
+		tag: "environment",
+		method: "POST",
+		path: "/environment.remove",
+		schema: z.object({ environmentId: z.string().min(1) }),
+		annotations: {
+			title: "Environment Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "environment-update",
+		description:
+			"Update an environment. Requires: environmentId. [POST /environment.update]",
+		tag: "environment",
+		method: "POST",
+		path: "/environment.update",
+		schema: z.object({
+			environmentId: z.string().min(1),
+			name: z.string().min(1).optional(),
+			description: z.string().optional(),
+			projectId: z.string().optional(),
+			env: z.string().optional(),
+		}),
+		annotations: {
+			title: "Environment Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "environment-duplicate",
+		description:
+			"Duplicate an environment. Requires: environmentId, name. [POST /environment.duplicate]",
+		tag: "environment",
+		method: "POST",
+		path: "/environment.duplicate",
+		schema: z.object({
+			environmentId: z.string().min(1),
+			name: z.string().min(1),
+			description: z.string().optional(),
+		}),
+		annotations: {
+			title: "Environment Duplicate",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "environment-search",
+		description: "Search environments. [GET /environment.search]",
+		tag: "environment",
+		method: "GET",
+		path: "/environment.search",
+		schema: z.object({
+			q: z.string().optional(),
+			name: z.string().optional(),
+			description: z.string().optional(),
+			projectId: z.string().optional(),
+			limit: z.number().gte(1).lte(100).default(20),
+			offset: z.number().gte(0).default(0),
+		}),
+		annotations: {
+			title: "Environment Search",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "tag-create",
+		description: "Create a tag. Requires: name. [POST /tag.create]",
+		tag: "tag",
+		method: "POST",
+		path: "/tag.create",
+		schema: z.object({
+			name: z.string().min(1),
+			color: z.union([z.string(), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Tag Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "tag-all",
+		description: "List tags. [GET /tag.all]",
+		tag: "tag",
+		method: "GET",
+		path: "/tag.all",
+		schema: z.object({}),
+		annotations: {
+			title: "Tag All",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "tag-one",
+		description: "Get a tag by ID. Requires: tagId. [GET /tag.one]",
+		tag: "tag",
+		method: "GET",
+		path: "/tag.one",
+		schema: z.object({ tagId: z.string().min(1) }),
+		annotations: {
+			title: "Tag One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "tag-update",
+		description: "Update a tag. Requires: tagId. [POST /tag.update]",
+		tag: "tag",
+		method: "POST",
+		path: "/tag.update",
+		schema: z.object({
+			tagId: z.string().min(1),
+			name: z.string().min(1).optional(),
+			color: z.union([z.string(), z.null()]).optional(),
+			createdAt: z.string().optional(),
+			organizationId: z.string().optional(),
+		}),
+		annotations: {
+			title: "Tag Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "tag-remove",
+		description: "Delete a tag. Requires: tagId. [POST /tag.remove]",
+		tag: "tag",
+		method: "POST",
+		path: "/tag.remove",
+		schema: z.object({ tagId: z.string().min(1) }),
+		annotations: {
+			title: "Tag Remove",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "tag-assignToProject",
+		description:
+			"Assign to project (tag). Requires: projectId, tagId. [POST /tag.assignToProject]",
+		tag: "tag",
+		method: "POST",
+		path: "/tag.assignToProject",
+		schema: z.object({
+			projectId: z.string().min(1),
+			tagId: z.string().min(1),
+		}),
+		annotations: {
+			title: "Tag AssignToProject",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "tag-removeFromProject",
+		description:
+			"Remove from project (tag). Requires: projectId, tagId. [POST /tag.removeFromProject]",
+		tag: "tag",
+		method: "POST",
+		path: "/tag.removeFromProject",
+		schema: z.object({
+			projectId: z.string().min(1),
+			tagId: z.string().min(1),
+		}),
+		annotations: {
+			title: "Tag RemoveFromProject",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "tag-bulkAssign",
+		description:
+			"Bulk assign (tag). Requires: projectId, tagIds. [POST /tag.bulkAssign]",
+		tag: "tag",
+		method: "POST",
+		path: "/tag.bulkAssign",
+		schema: z.object({
+			projectId: z.string().min(1),
+			tagIds: z.array(z.string().min(1)),
+		}),
+		annotations: {
+			title: "Tag BulkAssign",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "patch-create",
+		description:
+			"Create a patch. Requires: filePath, content. [POST /patch.create]",
+		tag: "patch",
+		method: "POST",
+		path: "/patch.create",
+		schema: z.object({
+			filePath: z.string().min(1),
+			content: z.string(),
+			type: z.enum(["create", "update", "delete"]).optional(),
+			enabled: z.boolean().optional(),
+			applicationId: z.union([z.string(), z.null()]).optional(),
+			composeId: z.union([z.string(), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Patch Create",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "patch-one",
+		description: "Get a patch by ID. Requires: patchId. [GET /patch.one]",
+		tag: "patch",
+		method: "GET",
+		path: "/patch.one",
+		schema: z.object({ patchId: z.string().min(1) }),
+		annotations: {
+			title: "Patch One",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "patch-byEntityId",
+		description:
+			"By entity ID (patch). Requires: id, type. [GET /patch.byEntityId]",
+		tag: "patch",
+		method: "GET",
+		path: "/patch.byEntityId",
+		schema: z.object({
+			id: z.string(),
+			type: z.enum(["application", "compose"]),
+		}),
+		annotations: {
+			title: "Patch ByEntityId",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "patch-update",
+		description: "Update a patch. Requires: patchId. [POST /patch.update]",
+		tag: "patch",
+		method: "POST",
+		path: "/patch.update",
+		schema: z.object({
+			patchId: z.string().min(1),
+			type: z.enum(["create", "update", "delete"]).optional(),
+			filePath: z.string().min(1).optional(),
+			enabled: z.boolean().optional(),
+			content: z.string().optional(),
+			createdAt: z.string().optional(),
+			updatedAt: z.union([z.string(), z.null()]).optional(),
+		}),
+		annotations: {
+			title: "Patch Update",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "patch-delete",
+		description: "Delete a patch. Requires: patchId. [POST /patch.delete]",
+		tag: "patch",
+		method: "POST",
+		path: "/patch.delete",
+		schema: z.object({ patchId: z.string().min(1) }),
+		annotations: {
+			title: "Patch Delete",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "patch-toggleEnabled",
+		description:
+			"Toggle enabled (patch). Requires: patchId, enabled. [POST /patch.toggleEnabled]",
+		tag: "patch",
+		method: "POST",
+		path: "/patch.toggleEnabled",
+		schema: z.object({ patchId: z.string().min(1), enabled: z.boolean() }),
+		annotations: {
+			title: "Patch ToggleEnabled",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "patch-ensureRepo",
+		description:
+			"Ensure repo (patch). Requires: id, type. [POST /patch.ensureRepo]",
+		tag: "patch",
+		method: "POST",
+		path: "/patch.ensureRepo",
+		schema: z.object({
+			id: z.string(),
+			type: z.enum(["application", "compose"]),
+		}),
+		annotations: {
+			title: "Patch EnsureRepo",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "patch-readRepoDirectories",
+		description:
+			"Read repo directories (patch). Requires: id, type, repoPath. [GET /patch.readRepoDirectories]",
+		tag: "patch",
+		method: "GET",
+		path: "/patch.readRepoDirectories",
+		schema: z.object({
+			id: z.string().min(1),
+			type: z.enum(["application", "compose"]),
+			repoPath: z.string(),
+		}),
+		annotations: {
+			title: "Patch ReadRepoDirectories",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "patch-readRepoFile",
+		description:
+			"Read repo file (patch). Requires: id, type, filePath. [GET /patch.readRepoFile]",
+		tag: "patch",
+		method: "GET",
+		path: "/patch.readRepoFile",
+		schema: z.object({
+			id: z.string().min(1),
+			type: z.enum(["application", "compose"]),
+			filePath: z.string(),
+		}),
+		annotations: {
+			title: "Patch ReadRepoFile",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "patch-saveFileAsPatch",
+		description:
+			"Save file as patch (patch). Requires: id, type, filePath, content. [POST /patch.saveFileAsPatch]",
+		tag: "patch",
+		method: "POST",
+		path: "/patch.saveFileAsPatch",
+		schema: z.object({
+			id: z.string().min(1),
+			type: z.enum(["application", "compose"]),
+			filePath: z.string(),
+			content: z.string(),
+			patchType: z.enum(["create", "update"]).default("update"),
+		}),
+		annotations: {
+			title: "Patch SaveFileAsPatch",
+			...{ idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "patch-markFileForDeletion",
+		description:
+			"Mark file for deletion (patch). Requires: id, type, filePath. [POST /patch.markFileForDeletion]",
+		tag: "patch",
+		method: "POST",
+		path: "/patch.markFileForDeletion",
+		schema: z.object({
+			id: z.string().min(1),
+			type: z.enum(["application", "compose"]),
+			filePath: z.string(),
+		}),
+		annotations: {
+			title: "Patch MarkFileForDeletion",
+			...{ openWorldHint: true },
+		},
+	},
+	{
+		name: "patch-cleanPatchRepos",
+		description: "Clean patch repos (patch). [POST /patch.cleanPatchRepos]",
+		tag: "patch",
+		method: "POST",
+		path: "/patch.cleanPatchRepos",
+		schema: z.object({ serverId: z.string().optional() }),
+		annotations: {
+			title: "Patch CleanPatchRepos",
+			...{ destructiveHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "overview-services",
+		description: "Services (overview). [GET /overview.services]",
+		tag: "overview",
+		method: "GET",
+		path: "/overview.services",
+		schema: z.object({}),
+		annotations: {
+			title: "Overview Services",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "overview-backups",
+		description: "Backups (overview). [GET /overview.backups]",
+		tag: "overview",
+		method: "GET",
+		path: "/overview.backups",
+		schema: z.object({}),
+		annotations: {
+			title: "Overview Backups",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
+	{
+		name: "overview-domains",
+		description: "Domains (overview). [GET /overview.domains]",
+		tag: "overview",
+		method: "GET",
+		path: "/overview.domains",
+		schema: z.object({}),
+		annotations: {
+			title: "Overview Domains",
+			...{ readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+		},
+	},
 ];

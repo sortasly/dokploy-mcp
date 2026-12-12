@@ -6,12 +6,18 @@ node_modules/
 /dist/
 *.tsbuildinfo
 
+# Local data and SQLite databases
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
 # Environment variables
 .env
 .env.local
 .env.*.local
 
-# IDE/Editor files
+# IDE and editor files
 .vscode/
 .idea/
 *.swp
@@ -34,9 +40,5 @@ Thumbs.db
 coverage/
 .nyc_output/
 
-# Package manager
-.npm
-*.tgz
-
-# Generated files
+# Generated temp files
 swagger.json
